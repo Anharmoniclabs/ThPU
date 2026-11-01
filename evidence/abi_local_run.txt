@@ -1,0 +1,8 @@
+Client SHA-256: fc65195b6c7645d988fd5a1d7d27197da9e8502d99aab53a1eb1350e27554d8a
+WARP ASM  N=       1 PASS max_abs=0
+WARP ASM  N=       7 PASS max_abs=0
+WARP ASM  N=       8 PASS max_abs=0
+WARP ASM  N=       9 PASS max_abs=0
+WARP ASM  N=    4099 PASS max_abs=0
+WARP ASM  N= 1048579 PASS max_abs=0
+CPU compatibility gate passed; NVIDIA control pending.
