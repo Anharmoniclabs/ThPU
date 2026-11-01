@@ -1,0 +1,14 @@
+# WARP · Wireless Advanced Processing
+
+WARP explores when software can exploit mathematical structure to reduce computation, memory use, or dependence on CUDA. This repository contains research prototypes, Colab notebooks, raw measurements, and negative results. The CPU service, GPU memory experiments, and CUDA library compatibility demo test different claims.
+
+| Experiment | Result | Reproduce |
+|---|---|---|
+| Prepared Toeplitz FFT | Median 7.72× over dense CPU for one vector. For 512 columns, 3.07× over dense CPU and 2.28× over a prepared FFT CPU baseline. | [A100 notebook](notebooks/WARP_Toeplitz_Replication.ipynb) · [raw evidence](evidence/toeplitz) |
+| Blocked GPU service | At 512 columns, peak PyTorch allocation fell from 168.125 to 56.065 MiB. Median client latency changed from 58.32 to 59.18 ms. | [Runtime journal](notebooks/WARP_Runtime_Journal.ipynb) · [request records](evidence/service) |
+| CUDA library compatibility | One compiled client used either NVIDIA libraries on A100 or x86 assembly on CPU. All six vector lengths matched the reference. | [Compatibility notebook](notebooks/WARP_CUDA_ASM_Gate.ipynb) · [native source](src/abi) |
+| Audio echo | WARP beat dense and SciPy FFT baselines. Direct evaluation of the four nonzero taps was faster. | [CPU experiment](experiments/audio_echo.py) |
+
+Download a notebook, open it in Google Colab, select the indicated runtime, then run all cells. The ABI and service notebooks can exercise their CPU paths without an A100. To run the ABI demo locally on Linux x86-64 with AVX/FMA, GCC and NumPy, use `python src/abi/run.py` in a writable checkout. To reproduce the audio example, install NumPy, SciPy and threadpoolctl and run `python experiments/audio_echo.py`. Timings vary with hardware and thread configuration.
+
+Read the [mathematics and results](docs/findings.md) and [exploratory research log](docs/exploratory.md). Measurements apply to the stated operators and test configurations. Whole-model inference, gameplay, and transparent execution of arbitrary CUDA binaries require additional validation.
