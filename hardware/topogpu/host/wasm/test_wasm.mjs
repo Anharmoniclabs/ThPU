@@ -13,7 +13,7 @@ function q15() { return (randomU32() & 0xffff) - 32768; }
 function saturate(n) { return Math.max(-32768, Math.min(32767, n)); }
 function multiply(a,b) {
   const v=a*b; const magnitude=Math.trunc((Math.abs(v)+16384)/32768);
-  return v<0 ? -magnitude : magnitude;
+  return magnitude===0 ? 0 : (v<0 ? -magnitude : magnitude);
 }
 function expected(op, values) {
   const [a,b,acc,n,s,e,w,wn,ws,we,ww]=values;
