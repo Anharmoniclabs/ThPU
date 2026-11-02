@@ -3,6 +3,7 @@ import argparse
 import os
 from pathlib import Path
 import sys
+import shutil
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,11 +29,17 @@ def main():
   top,sources,test=SUITES[name]
   build=ROOT/'build'/f'{args.sim}_{name}'
   print(f'== AnharmonicLabs {name}: {args.sim} ==',flush=True)
+  # The cocotb embedded Python interpreter starts in the simulator build dir.
+  # Stage the test module and oracle alongside the simulation executable.
+  build.mkdir(parents=True,exist_ok=True)
+  shutil.copy2(TESTS/f'{test}.py',build/f'{test}.py')
+  shutil.copy2(ROOT/'tgpu_reference.py',build/'tgpu_reference.py')
+  os.environ['PYTHONPATH']=os.pathsep.join([str(build),str(TESTS),str(ROOT),os.environ.get('PYTHONPATH','')])
   runner=get_runner(args.sim)
   runner.build(sources=[RTL/x for x in sources],hdl_toplevel=top,
                build_dir=build,always=True,timescale=('1ns','1ps'))
   report=runner.test(hdl_toplevel=top,test_module=test,test_dir=build,
-                     extra_env={'PYTHONPATH':path})
+                     extra_env={'PYTHONPATH':os.environ['PYTHONPATH']})
   tree=ET.parse(report).getroot()
   failures=tree.findall('.//failure')+tree.findall('.//error')
   if failures or not tree.findall('.//testcase'):
