@@ -29,6 +29,8 @@ jobs:
         run: python hardware/topogpu/verify_tgpu.py
       - name: Cocotb RTL simulation
         run: python hardware/topogpu/scripts/run_cocotb.py
+      - name: Strict Verilator width and structural lint
+        run: make -C hardware/topogpu lint
       - name: Yosys generic synthesis
         run: bash hardware/topogpu/scripts/run_synth.sh
       - uses: actions/upload-artifact@v4
