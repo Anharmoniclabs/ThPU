@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "visible_logical_cpus": 5,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "blas_threads": "1 via script env before numpy import",
+  "original_zip_sha256": "097f229c6355f53dc4e060e4fcd89613158081b1c91cddb86a9bbc30aaf08c8d"
+}

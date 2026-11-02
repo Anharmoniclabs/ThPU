@@ -35,6 +35,8 @@ jobs:
         run: bash hardware/topogpu/scripts/run_synth.sh
       - name: On-demand RTL-to-native host bridge and cycle tests
         run: python hardware/topogpu/host/tests/test_native.py
+      - name: Topological GPU host demo
+        run: python hardware/topogpu/host/demo.py
       - name: Host API batching benchmark (informational)
         run: python hardware/topogpu/host/bench_native.py
       - name: WASM functional reference vs independent oracle

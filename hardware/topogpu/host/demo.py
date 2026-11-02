@@ -1,4 +1,10 @@
 """Execute the compiled SystemVerilog tile through its host pin API."""
+from pathlib import Path
+import sys
+
+# Make host and tgpu_reference importable when invoked by absolute file path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from host.driver import TgpuTile, WireInputs
 from host.fabric import Topology
 from tgpu_reference import OPS, encode

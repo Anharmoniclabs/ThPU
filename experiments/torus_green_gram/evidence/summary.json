@@ -1,0 +1,24 @@
+{
+  "description": "Independent AnharmonicLabs WARP implicit torus Green-Gram benchmark",
+  "date": "2026-11-02",
+  "cases": 110,
+  "csvs": [
+    "green_results.csv",
+    "green_high_defect_results.csv",
+    "green_mid_256.csv",
+    "green_mid_1024.csv",
+    "crossover_256.csv",
+    "crossover_1024.csv",
+    "crossover_low_256.csv",
+    "crossover_low_1024.csv"
+  ],
+  "max_relative_error": 8.554815134708341e-16,
+  "max_relative_residual": 7.415212841235832e-16,
+  "max_gram_delta": 5.551115123125783e-17,
+  "notes": [
+    "Torus coordinates supplied; no topology inference",
+    "CPU only, not GPU/CUDA benchmark",
+    "Three or five seeds and repeats depending on CSV",
+    "Runtime varies by environment; do not pool separate runs"
+  ]
+}
