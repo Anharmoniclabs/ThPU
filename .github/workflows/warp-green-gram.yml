@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'experiments/torus_green_gram/**'
+      - 'notebooks/ThPU_CUDA_GreenGram_Journal.ipynb'
       - '.github/workflows/warp-green-gram.yml'
   pull_request:
     paths:
@@ -41,6 +42,31 @@ jobs:
               assert float(row['implicit_relative_error']) < 1e-10
               assert float(row['implicit_relative_residual']) < 1e-10
           print('PASS: 16 Green-Gram CSV configurations; relative errors and residuals below 1e-10')
+          PY
+      - name: Verify standalone CUDA notebook structure and embedded source
+        run: |
+          python - <<'PY'
+          import ast, base64, gzip, hashlib, json, re, subprocess, sys
+          from pathlib import Path
+          nb_path = Path('notebooks/ThPU_CUDA_GreenGram_Journal.ipynb')
+          notebook = json.loads(nb_path.read_text())
+          assert notebook['nbformat'] == 4
+          assert notebook['metadata']['accelerator'] == 'GPU'
+          cells = [c for c in notebook['cells'] if c['cell_type'] == 'code']
+          for c in cells:
+              ast.parse(''.join(c['source']))
+          loader = next(''.join(c['source']) for c in cells if '_EMBEDDED="""' in ''.join(c['source']))
+          embedded = re.search(r'_EMBEDDED="""([A-Za-z0-9+/=]+)"""', loader)
+          assert embedded, 'No embedded source payload found'
+          source = gzip.decompress(base64.b64decode(embedded.group(1))).decode()
+          expected_hash = 'ab62ca44c836ad029d675f88b6621ceb057983dab509e98333ce333ace7c37d1'
+          assert hashlib.sha256(source.encode()).hexdigest() == expected_hash
+          ast.parse(source)
+          command = [sys.executable, 'experiments/torus_green_gram/thpu_cuda_benchmark.py', '--print-source']
+          wrapper_source = subprocess.run(command, check=True, capture_output=True, text=True).stdout.rstrip('\n')
+          assert source.rstrip('\n') == wrapper_source
+          assert 'torch.cuda.is_available()' in source
+          print('PASS: notebook JSON, all code cells AST, embedded SHA256, CLI source identity')
           PY
       - uses: actions/upload-artifact@v4
         if: always()

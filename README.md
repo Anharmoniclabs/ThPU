@@ -1,6 +1,6 @@
-# WARP · Wireless Advanced Processing
+# ThPU · AnharmonicLabs software-defined Topological GPU research
 
-WARP explores when software can exploit mathematical structure to reduce computation, memory use, or dependence on CUDA. This repository contains research prototypes, Colab notebooks, raw measurements, and negative results. The CPU service, GPU memory experiments, and CUDA library compatibility demo test different claims.
+ThPU explores a software-defined topological processing architecture for existing CPUs and laptops, with structural numerical algorithms and experimental hardware/host execution models. WARP is the historical project name retained in earlier experiment filenames. The current work does not yet implement a complete GPU. This repository contains research prototypes, Colab notebooks, raw measurements, and negative results. The CPU service, GPU memory experiments, and CUDA library compatibility demo test different claims.
 
 | Experiment | Result | Reproduce |
 |---|---|---|
@@ -13,3 +13,7 @@ WARP explores when software can exploit mathematical structure to reduce computa
 Download a notebook, open it in Google Colab, select the indicated runtime, then run all cells. The ABI and service notebooks can exercise their CPU paths without an A100. To run the ABI demo locally on Linux x86-64 with AVX/FMA, GCC and NumPy, use `python src/abi/run.py` in a writable checkout. To reproduce the audio example, install NumPy, SciPy and threadpoolctl and run `python experiments/audio_echo.py`. Timings vary with hardware and thread configuration.
 
 Read the [mathematics and results](docs/findings.md) and [exploratory research log](docs/exploratory.md). Measurements apply to the stated operators and test configurations. Whole-model inference, gameplay, and transparent execution of arbitrary CUDA binaries require additional validation.
+
+## Colab CUDA validation journal (ThPU)
+
+The [self-contained CUDA Green-Gram Colab notebook](notebooks/ThPU_CUDA_GreenGram_Journal.ipynb) tests identical complex128 torus systems across CPU sparse LU, CPU Green-Gram, PyTorch CUDA Green-Gram, CUDA explicit Woodbury, and CUDA dense LU. Select a GPU runtime. It saves setup, synchronized solve, transfer, numerical error and hardware metadata to a downloadable journal. The project uses **ThPU** going forward; earlier WARP experiment data remains unchanged for reproducibility.

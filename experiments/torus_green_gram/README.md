@@ -102,3 +102,18 @@ All nine source benchmark CSVs and environment metadata are version-controlled
 under `evidence/`. The geometry validator was adjusted to accept CLI arguments
 and portable output paths; the original numerical benchmark and new solver
 are otherwise retained as separate files for reproducibility.
+
+## ThPU CUDA validation (Google Colab)
+
+Open [ThPU_CUDA_GreenGram_Journal.ipynb](../../notebooks/ThPU_CUDA_GreenGram_Journal.ipynb) in Google Colab (for private GitHub repositories, sign in and grant Colab repository access, or upload the notebook manually). Select **Runtime → Change runtime type → GPU** and run all cells.
+
+The journal is self-contained: it embeds the verified source so no token or private repo clone is needed after the notebook opens. By default it uses a small quick test; change `QUICK = False` to run the full 256/1024-vertex sweep. Results include `results.csv`, `summary.json`, and `environment.json`. The computational backends use **complex128**, synchronization, explicit CPU↔GPU transfers and numerical residual checks. It will fail when CUDA is missing, rather than silently substituting CPU.
+
+The tested CLI source can be inspected with:
+
+```bash
+python experiments/torus_green_gram/thpu_cuda_benchmark.py --print-source > /tmp/thpu_cuda_full_source.py
+python experiments/torus_green_gram/thpu_cuda_benchmark.py --smoke-cpu
+```
+
+The GPU dense-LU baseline is a generic CUDA library reference, not a tuned CUDA sparse-direct implementation. This benchmark does not measure a physical ThPU processor.
