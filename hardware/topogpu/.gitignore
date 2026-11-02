@@ -1,0 +1,10 @@
+.venv/
+.cache/
+build/
+__pycache__/
+.pytest_cache/
+verification_results.json
+alu_vectors.mem
+*.vcd
+*.fst
+*.log

@@ -1,0 +1,11 @@
+{
+  "name": "AnharmonicLabs WARP - Topological GPU",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "bash hardware/topogpu/scripts/setup_codespace.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {"terminal.integrated.defaultProfile.linux": "bash"},
+      "extensions": ["ms-python.python", "mshr-h.veriloghdl"]
+    }
+  }
+}
