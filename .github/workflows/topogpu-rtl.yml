@@ -1,0 +1,38 @@
+name: AnharmonicLabs Topological GPU
+on:
+  push:
+    paths:
+      - 'hardware/topogpu/**'
+      - '.github/workflows/topogpu-rtl.yml'
+  pull_request:
+    paths:
+      - 'hardware/topogpu/**'
+      - '.github/workflows/topogpu-rtl.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install simulator and synthesis dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator yosys
+          python -m pip install -r hardware/topogpu/requirements.txt
+      - name: Mathematical reference
+        run: python hardware/topogpu/verify_tgpu.py
+      - name: Cocotb RTL simulation
+        run: python hardware/topogpu/scripts/run_cocotb.py
+      - name: Yosys generic synthesis
+        run: bash hardware/topogpu/scripts/run_synth.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tgpu-rtl-test-logs
+          path: |
+            hardware/topogpu/build/
+            hardware/topogpu/verification_results.json
+          if-no-files-found: ignore
