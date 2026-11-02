@@ -4,7 +4,7 @@ This isolated folder extends the existing WARP research repository with a **func
 
 ## One-command Codespaces setup
 
-The root `.devcontainer/devcontainer.json` provisions an Ubuntu 24.04 Codespace with Icarus Verilog, Verilator, Yosys, and an isolated Python venv containing cocotb. Open a **new Codespace on the feature branch** to run setup automatically.
+The root `.devcontainer/devcontainer.json` provisions an Ubuntu 24.04 Codespace with Icarus Verilog, Verilator, Yosys, and an isolated Python venv containing cocotb. Open a **new Codespace on the current branch** to run setup automatically.
 
 In the Codespaces terminal:
 
@@ -14,13 +14,27 @@ make doctor
 make all
 ```
 
-To use an **already-open Codespace** after switching to the feature branch:
+To use an **already-open Codespace** after pulling the latest commit:
 
 ```bash
 cd hardware/topogpu
 make setup
 make all
 ```
+
+### Ubuntu 24.04 shared Python dependency
+
+cocotb 2.x embeds Python into the HDL simulator. If you see `ValueError: Unable to find libpython`, install the shared library:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y python3-dev libpython3-dev
+cd hardware/topogpu
+make doctor
+make all
+```
+
+`make setup` now installs both development packages automatically. The doctor and cocotb runner verify that the shared library is discoverable before attempting RTL simulation. This does not require rebuilding the virtual environment.
 
 `make all` performs the mathematical reference, five independent cocotb RTL test suites, and generic Yosys synthesis. A missing tool or failed test causes a nonzero exit. Python and RTL simulation results are never conflated.
 

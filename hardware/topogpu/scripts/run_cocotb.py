@@ -23,6 +23,13 @@ def main():
  parser.add_argument('--only',default='all',choices=['all',*SUITES])
  args=parser.parse_args()
  from cocotb_tools.runner import get_runner
+ # Python headers/venv are not enough: cocotb embeds libpython into Icarus/Verilator.
+ from find_libpython import find_libpython
+ location=os.environ.get('LIBPYTHON_LOC') or find_libpython()
+ if not location or not Path(location).is_file():
+  raise SystemExit("cocotb requires a shared libpython. Fix: sudo apt-get install -y python3-dev libpython3-dev; then make cocotb")
+ os.environ['LIBPYTHON_LOC']=str(Path(location).resolve())
+ print('Using libpython:',os.environ['LIBPYTHON_LOC'],flush=True)
  path=os.pathsep.join([str(ROOT),str(TESTS),os.environ.get('PYTHONPATH','')])
  suites=[args.only] if args.only!='all' else list(SUITES)
  for name in suites:

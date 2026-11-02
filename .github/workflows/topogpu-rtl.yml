@@ -20,8 +20,11 @@ jobs:
       - name: Install simulator and synthesis dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y iverilog verilator yosys
+          sudo apt-get install -y iverilog verilator yosys python3-dev libpython3-dev
           python -m pip install -r hardware/topogpu/requirements.txt
+      - name: Check embeddable libpython for cocotb
+        run: |
+          python -c 'from pathlib import Path; from find_libpython import find_libpython; p=find_libpython(); print("libpython:", p); assert p and Path(p).is_file()'
       - name: Mathematical reference
         run: python hardware/topogpu/verify_tgpu.py
       - name: Cocotb RTL simulation

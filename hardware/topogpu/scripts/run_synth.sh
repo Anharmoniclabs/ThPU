@@ -8,7 +8,7 @@ yosys -Q -T -l "$HERE/build/yosys/synthesis.log" -p "
  hierarchy -check -top tgpu_compute_tile;
  proc; opt; check -assert;
  synth -top tgpu_compute_tile;
- check -assert;stat;
+ check -assert; stat;
  write_json $HERE/build/yosys/tgpu_compute_tile.json;
 "
 echo "PASS: generic RTL synthesis (not timing closure/PPA)"
