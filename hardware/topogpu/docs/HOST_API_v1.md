@@ -1,0 +1,51 @@
+# AnharmonicLabs Topological GPU native host API v1
+
+## What the runtime implements
+
+The source of truth is the existing tgpu_compute_tile SystemVerilog. host/rtl_jit.py calls Verilator only when the generated library does not match the local RTL and host ABI fingerprints; the native C++ library exposes a fixed C ABI. This is on-demand model compilation (JIT-style), not an instruction-level LLVM JIT.
+
+## Mapping from RTL pins to functions
+
+| RTL port | Python/C API | Note |
+| --- | --- | --- |
+| clk and rst_n | TgpuTile.step and TgpuTile.reset | Each step evaluates a rising edge and returns to low clock |
+| valid | WireInputs.valid | Idle cycles clear out_valid; registered result holds |
+| instruction[31:0] | WireInputs.instruction | 32-bit word; upper SIX bits select opcode |
+| a, b, acc | WireInputs.a, b, acc | Signed Q1.15 operands |
+| north/south/east/west | Same-named WireInputs fields | Graph neighbor values |
+| wn/ws/we/ww | Same-named WireInputs fields | Graph weights |
+| result, saturation, illegal, out_valid | TileOutput fields | Registered results from actual Verilated RTL |
+
+ABI input structure: 28 bytes (32-bit instruction, eleven signed 16-bit operands, 8-bit valid and padding). ABI output: 16 bytes (16-bit result, 8-bit flags and padding, 64-bit cycle index). The native library uses compile-time layout assertions; the Python wrapper validates input ranges.
+
+## Run from a Codespace
+
+    cd /workspaces/warp/hardware/topogpu
+    make setup
+    make host
+    make demo
+    make wasm
+
+Example Python API:
+
+    from host.driver import TgpuTile, WireInputs
+    from tgpu_reference import encode, OPS
+    with TgpuTile() as tile:
+        print(tile.step(WireInputs(instruction=encode(OPS['QADD']), a=8192, b=4096)))
+        print(tile.graph_step([8192,0,0,0,0,8192,8192,8192,8192]))
+
+graph_step unpacks nine values from an ordered buffer to the nine RTL ports. A contiguous numpy int16 array is accepted, but this is not zero-copy DMA or direct SRAM. No instruction fetch, register file, or global scheduler is simulated.
+
+## Meaning of simulated cycles
+
+Each TgpuTile.step drives pins while the clock is low, evaluates combinational logic, raises the clock, evaluates RTL registers, snapshots outputs, then returns the clock to low. The cycle field counts rising edges, NOT wall-clock time or an achieved silicon frequency. TgpuFabric clocks independent tile models with a host graph descriptor. Inter-tile NoC handshakes and timing are not implemented; routes are functional.
+
+## Separate WebAssembly reference
+
+make wasm uses Clang to compile host/wasm/tgpu_wasm_ref.c into a standalone portable .wasm mathematical reference with exported tgpu_wasm_eval. Its return word holds signed result bits [15:0], saturation bit 16 and illegal bit 17. The Node suite checks independently computed Q1.15 results and flags. Wasm is combinational and not generated from the RTL.
+
+## Verification gates
+
+make reference: math and ISA checks. make cocotb: simulator-backed RTL. make lint: strict width diagnostics. make synth: Yosys generic synthesis. make host: Verilator native shared library and cycle/semantic checks. make wasm: pure integer Wasm reference verified independently using Node.
+
+Neither a fast software model nor a Wasm build establishes quantum speedup, GPU replacement, physical timing, or superior performance.

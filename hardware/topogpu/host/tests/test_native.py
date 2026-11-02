@@ -1,0 +1,119 @@
+"""Native RTL-on-demand compiler + ctypes wire mapping regression."""
+import ctypes
+import random
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from host.rtl_jit import build_native
+from host.driver import TgpuTile, WireInputs, _Input, _Output
+from host.fabric import Topology, TgpuFabric
+from tgpu_reference import alu, graph_accum, encode, OPS
+
+
+class NativeTgpuTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.library = build_native()
+        print("Native RTL shared library:", cls.library, flush=True)
+
+    def setUp(self):
+        self.tile = TgpuTile(library=self.library)
+
+    def tearDown(self):
+        self.tile.close()
+
+    def test_abi_layout_and_code_cache(self):
+        self.assertEqual(ctypes.sizeof(_Input), 28)
+        self.assertEqual(ctypes.sizeof(_Output), 16)
+        self.assertEqual(build_native(), self.library)
+
+    def test_scalar_rtl_equivalence(self):
+        rng = random.Random(8001)
+        boundaries = (-32768, -32767, -1, 0, 1, 32766, 32767)
+        cases = [(a, b, 100) for a in boundaries for b in boundaries]
+        cases += [(rng.randrange(-32768, 32768),
+                   rng.randrange(-32768, 32768),
+                   rng.randrange(-32768, 32768)) for _ in range(500)]
+        cycle = 0
+        for op in (OPS["QADD"], OPS["QSUB"], OPS["QMUL"],
+                   OPS["GDIFF"], OPS["GACC"]):
+            for a, b, acc in cases:
+                cycle += 1
+                out = self.tile.step(
+                    WireInputs(instruction=encode(op), a=a, b=b, acc=acc)
+                )
+                result, saturated = alu(op, a, b, acc)
+                self.assertEqual((out.result, out.saturation,
+                                  out.illegal, out.out_valid, out.cycle),
+                                 (result, saturated, False, True, cycle))
+
+    def test_graph_rtl_equivalence(self):
+        rng = random.Random(8012)
+        edge = [
+            [32767, -32768, -32768, -32768, -32768,
+             32767, 32767, 32767, 32767],
+            [-32768, 32767, 32767, 32767, 32767,
+             -32768, -32768, -32768, -32768],
+            [0, -32768, 32767, -32768, 32767,
+             -32768, 32767, 32767, -32768],
+        ]
+        edge += [[rng.randrange(-32768, 32768) for _ in range(9)]
+                 for _ in range(600)]
+        for count, values in enumerate(edge, 1):
+            out = self.tile.graph_step(values)
+            result, saturated = graph_accum(values[0], values[1:5], values[5:])
+            self.assertEqual((out.result, out.saturation,
+                              out.out_valid, out.illegal, out.cycle),
+                             (result, saturated, True, False, count))
+
+    def test_invalid_hold_reset_and_illegal(self):
+        first = self.tile.step(WireInputs(instruction=encode(OPS["QADD"]),
+                                          a=2000, b=4000))
+        self.assertEqual((first.result, first.cycle), (6000, 1))
+        idle = self.tile.step(WireInputs(valid=0))
+        self.assertEqual((idle.result, idle.out_valid, idle.cycle),
+                         (6000, False, 2))
+        illegal = self.tile.step(WireInputs(instruction=encode(OPS["BRAID1"])))
+        self.assertTrue(illegal.illegal)
+        self.assertEqual((illegal.result, illegal.cycle), (0, 3))
+        self.tile.reset()
+        reset_result = self.tile.step(WireInputs(valid=0))
+        self.assertEqual((reset_result.result, reset_result.out_valid,
+                          reset_result.illegal, reset_result.cycle),
+                         (0, False, False, 1))
+
+    def test_input_validation(self):
+        with self.assertRaises(ValueError):
+            self.tile.step(WireInputs(a=40000))
+        with self.assertRaises(ValueError):
+            self.tile.step(WireInputs(instruction=2**32))
+        with self.assertRaises(ValueError):
+            self.tile.graph_step([0] * 8)
+
+    def test_multiple_tile_independence_and_routes(self):
+        for torus in (True, False):
+            top = Topology(4, 4, torus)
+            for start, finish in ((0, 15), (5, 7), (3, 12)):
+                path = top.route(start, finish)
+                self.assertEqual((path[0], path[-1]), (start, finish))
+                for u, v in zip(path, path[1:]):
+                    self.assertIn(v, top.neighbors(u).values())
+        with TgpuFabric(Topology(2, 2), library=self.library) as fabric:
+            out = fabric.tick({
+                0: WireInputs(instruction=encode(OPS["QADD"]), a=100, b=200),
+                3: WireInputs(instruction=encode(OPS["QMUL"]),
+                              a=16384, b=16384),
+            })
+            self.assertEqual([x.result for x in out], [300, 0, 0, 8192])
+            self.assertEqual([x.out_valid for x in out], [True, False, False, True])
+            self.assertEqual([x.cycle for x in out], [1, 1, 1, 1])
+            out = fabric.tick()
+            self.assertEqual([x.cycle for x in out], [2, 2, 2, 2])
+            self.assertTrue(all(not x.out_valid for x in out))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

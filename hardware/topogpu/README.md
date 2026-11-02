@@ -82,6 +82,18 @@ The graph ALU must sign-extend 17-bit neighbor differences before Q1.15 weighted
 
 Run `make lint && make cocotb && make synth` after any signed-width RTL edit. Boundary test vectors for the graph unit include +/-32768 saturation, mixed-sign neighbors, and mixed-sign edge weights.
 
+## RTL-native software driver and portable WebAssembly reference
+
+An on-demand content-addressed Verilator compiler now generates a shared C ABI model of the registered compute tile. The native backend is cycle-edge faithful to that RTL tile, not to a full GPU or a NoC. Python can call individual tiles with typed Q1.15 pins; the topology fabric is a functional graph descriptor, not interconnect RTL.
+
+    make host        # Build/load RTL-native library and verify cycle-level outputs
+    make demo        # Demonstrate top-level wire mapping in Python
+    make wasm        # Compile independent integer math to Wasm and test with Node
+
+The native library is cached by source and compiler fingerprints. This is JIT-style on-demand model compilation, not per-instruction JIT machine-code optimization. The Wasm backend is a separate functional reference with no clock.
+
+See docs/HOST_API_v1.md for ABI layouts, tick behavior, supported opcodes and limitations.
+
 ## Architecture status and boundaries
 
 - `tgpu_reference.py`: Python mathematical oracle. Its braid matrices are classical simulations of established Fibonacci-anyon representations, **not** physical qubits.
