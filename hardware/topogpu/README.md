@@ -76,6 +76,12 @@ make openroad
 
 This points OpenROAD Flow Scripts at `openroad/config.mk` with Nangate45 and a *research-only* 20ns clock constraint. Only the `tgpu_compute_tile` is placed/routed, not a 64-tile GPU. OpenROAD tools are not automatically built by Codespaces. Reference: https://openroad-flow-scripts.readthedocs.io/en/latest/user/BuildWithPrebuilt.html
 
+## Strict lint and graph width regression
+
+The graph ALU must sign-extend 17-bit neighbor differences before Q1.15 weighted multiplication, preserve the sign when promoting rounded terms to a **35-bit accumulator**, and saturate **only once** at the final Q1.15 output. Verilator warnings such as `WIDTHTRUNC` and `WIDTHEXPAND` are correctness risks, not diagnostics to suppress. The `make lint` target now uses strict Verilator warnings and is part of `make all`; CI runs it independently as a regression gate.
+
+Run `make lint && make cocotb && make synth` after any signed-width RTL edit. Boundary test vectors for the graph unit include +/-32768 saturation, mixed-sign neighbors, and mixed-sign edge weights.
+
 ## Architecture status and boundaries
 
 - `tgpu_reference.py`: Python mathematical oracle. Its braid matrices are classical simulations of established Fibonacci-anyon representations, **not** physical qubits.
