@@ -21,7 +21,7 @@ RTL_FILES = (
     ROOT / "rtl/tgpu_graph_accum.sv",
     ROOT / "rtl/tgpu_compute_tile.sv",
 )
-HOST_FILES = (ROOT / "host/native/tgpu_host.cpp", ROOT / "host/native/tgpu_host.h")
+HOST_FILES = (ROOT / "host/native/tgpu_host.cpp", ROOT / "host/native/tgpu_host.h", ROOT / "host/rtl_jit.py")
 
 
 def _run(command: list[str], *, cwd: Path, log: Path) -> str:
@@ -82,12 +82,18 @@ def build_native(*, rebuild: bool = False) -> Path:
     cmd = ["verilator", "--cc", "--top-module", "tgpu_compute_tile",
            "--Mdir", str(objdir), *[str(p) for p in RTL_FILES]]
     _run(cmd, cwd=ROOT, log=log)
-    generated = objdir / "Vtgpu_compute_tile__ALL.cpp"
-    if not generated.is_file():
-        raise RuntimeError("Verilator did not generate " + str(generated))
+    # Verilator 5.020 can emit several .cpp units and no __ALL.cpp until make.
+    # Newer versions may generate a compiled amalgamation. Support both.
+    amalgamated = objdir / "Vtgpu_compute_tile__ALL.cpp"
+    if amalgamated.is_file():
+        model_sources = [amalgamated]
+    else:
+        model_sources = sorted(objdir.glob("Vtgpu_compute_tile*.cpp"))
+    if not model_sources:
+        raise RuntimeError("No generated Verilator C++ model sources in " + str(objdir))
     include = _root_from_verilator() / "include"
     sources = [
-        HOST_FILES[0], generated, include / "verilated.cpp",
+        HOST_FILES[0], *model_sources, include / "verilated.cpp",
     ]
     # Verilator versions may refer to their thread support in verilated.cpp.
     threaded = include / "verilated_threads.cpp"
