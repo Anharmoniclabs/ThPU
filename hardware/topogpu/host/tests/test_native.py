@@ -93,6 +93,28 @@ class NativeTgpuTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.tile.graph_step([0] * 8)
 
+    def test_batch_native_matches_individual_clock_edges(self):
+        rng = random.Random(1708)
+        cases = [
+            WireInputs(instruction=encode(OPS["QADD"]),
+                       a=rng.randrange(-32768, 32768),
+                       b=rng.randrange(-32768, 32768))
+            for _ in range(700)
+        ]
+        cases += [WireInputs(valid=0),
+                  WireInputs(instruction=encode(OPS["BRAID1"])),
+                  WireInputs(instruction=encode(OPS["QMUL"]),
+                             a=-32768, b=-32768)]
+        with TgpuTile(library=self.library) as serial:
+            expected = [serial.step(item) for item in cases]
+        actual = self.tile.step_many(cases)
+        self.assertEqual(actual, expected)
+        self.assertEqual(self.tile.step_many([]), [])
+        self.assertEqual(self.tile.step(WireInputs(valid=0)).cycle, len(cases) + 1)
+        with self.assertRaises(ValueError):
+            self.tile.step_many([WireInputs(a=50000)])
+        self.assertEqual(self.tile.step(WireInputs(valid=0)).cycle, len(cases) + 2)
+
     def test_multiple_tile_independence_and_routes(self):
         for torus in (True, False):
             top = Topology(4, 4, torus)

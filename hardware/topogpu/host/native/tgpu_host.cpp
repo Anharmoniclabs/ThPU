@@ -78,6 +78,13 @@ int tgpu_step(void* handle, const tgpu_wire_inputs* in, tgpu_wire_outputs* out) 
     static_cast<TgpuHost*>(handle)->step(*in, *out);
     return 0;
 }
+int tgpu_step_batch(void* handle, const tgpu_wire_inputs* inputs,
+                    tgpu_wire_outputs* outputs, uint32_t count) {
+    if (!handle || count > 1000000 || (count && (!inputs || !outputs))) return -1;
+    TgpuHost* core = static_cast<TgpuHost*>(handle);
+    for (uint32_t i = 0; i < count; ++i) core->step(inputs[i], outputs[i]);
+    return 0;
+}
 void tgpu_destroy(void* handle) { delete static_cast<TgpuHost*>(handle); }
 const char* tgpu_abi_version(void) { return "anharmoniclabs.tgpu.host.1"; }
 }

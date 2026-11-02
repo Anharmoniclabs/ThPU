@@ -89,8 +89,9 @@ An on-demand content-addressed Verilator compiler now generates a shared C ABI m
     make host        # Build/load RTL-native library and verify cycle-level outputs
     make demo        # Demonstrate top-level wire mapping in Python
     make wasm        # Compile independent integer math to Wasm and test with Node
+    make bench-host  # Optional batch-vs-scalar Python/FFI overhead benchmark
 
-The native library is cached by source and compiler fingerprints. This is JIT-style on-demand model compilation, not per-instruction JIT machine-code optimization. The Wasm backend is a separate functional reference with no clock.
+Native step_many executes sequential clock edges through one C ABI call with a contiguous array of instruction/operand records. This reduces Python boundary overhead; it does not execute multiple tile cycles in parallel. The native library is cached by source and compiler fingerprints. This is JIT-style on-demand model compilation, not per-instruction JIT machine-code optimization. The Wasm backend is a separate functional reference with no clock.
 
 See docs/HOST_API_v1.md for ABI layouts, tick behavior, supported opcodes and limitations.
 

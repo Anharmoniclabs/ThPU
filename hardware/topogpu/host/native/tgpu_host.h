@@ -26,6 +26,10 @@ typedef struct tgpu_wire_outputs {
 void* tgpu_create(void);
 int tgpu_reset(void* handle);
 int tgpu_step(void* handle, const tgpu_wire_inputs* input, tgpu_wire_outputs* output);
+// Execute sequential RTL clock edges with one C ABI call (reduces FFI overhead).
+// Each input record still corresponds to exactly one rising edge.
+int tgpu_step_batch(void* handle, const tgpu_wire_inputs* inputs,
+                    tgpu_wire_outputs* outputs, uint32_t count);
 void tgpu_destroy(void* handle);
 const char* tgpu_abi_version(void);
 #ifdef __cplusplus

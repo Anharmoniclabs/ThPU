@@ -49,3 +49,9 @@ make wasm uses Clang to compile host/wasm/tgpu_wasm_ref.c into a standalone port
 make reference: math and ISA checks. make cocotb: simulator-backed RTL. make lint: strict width diagnostics. make synth: Yosys generic synthesis. make host: Verilator native shared library and cycle/semantic checks. make wasm: pure integer Wasm reference verified independently using Node.
 
 Neither a fast software model nor a Wasm build establishes quantum speedup, GPU replacement, physical timing, or superior performance.
+
+## High-throughput host batching
+
+TgpuTile.step_many takes a sequence of WireInputs and invokes tgpu_step_batch through one C ABI boundary. Each element still produces one **sequential** rising edge; output includes per-element cycle index. Full input range-checking happens before any input executes. Batching reduces Python FFI cost, not combinational RTL work or logical cycle count.
+
+Use make bench-host to measure single-step Python calls versus batched native calls on the same workload and verify bit-for-bit output equality. This is a host API overhead benchmark, never a comparison to CUDA or a physical GPU.

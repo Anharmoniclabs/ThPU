@@ -94,6 +94,10 @@ class TgpuTile:
             C.c_void_p, C.POINTER(_Input), C.POINTER(_Output)
         ]
         self._lib.tgpu_step.restype = C.c_int
+        self._lib.tgpu_step_batch.argtypes = [
+            C.c_void_p, C.POINTER(_Input), C.POINTER(_Output), C.c_uint32
+        ]
+        self._lib.tgpu_step_batch.restype = C.c_int
         self._lib.tgpu_abi_version.argtypes = []
         self._lib.tgpu_abi_version.restype = C.c_char_p
         version = self._lib.tgpu_abi_version().decode("ascii")
@@ -117,6 +121,33 @@ class TgpuTile:
         return TileOutput(out.result, bool(out.out_valid),
                           bool(out.saturation), bool(out.illegal),
                           int(out.cycle))
+
+    def step_many(self, commands: Sequence[WireInputs]) -> list[TileOutput]:
+        """Run sequential RTL rising edges with one native C ABI call.
+
+        This cuts Python FFI overhead but does not parallelize clock cycles.
+        Validate all commands before execution, preventing partial side effects.
+        """
+        self._ensure_open()
+        count = len(commands)
+        if not count:
+            return []
+        if count > 1000000:
+            raise ValueError("Maximum 1,000,000 operations per batch")
+        validated = [_validate(command) for command in commands]
+        input_buffer = (_Input * count)(*validated)
+        output_buffer = (_Output * count)()
+        status = self._lib.tgpu_step_batch(
+            self._handle, input_buffer, output_buffer, count
+        )
+        if status:
+            raise RuntimeError("tgpu_step_batch failed")
+        return [
+            TileOutput(value.result, bool(value.out_valid),
+                       bool(value.saturation), bool(value.illegal),
+                       int(value.cycle))
+            for value in output_buffer
+        ]
 
     def graph_step(self, flat_q15: Sequence[int], *,
                    opcode: int = 0x12) -> TileOutput:
