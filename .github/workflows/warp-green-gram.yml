@@ -1,0 +1,50 @@
+name: AnharmonicLabs WARP Green-Gram
+on:
+  push:
+    paths:
+      - 'experiments/torus_green_gram/**'
+      - '.github/workflows/warp-green-gram.yml'
+  pull_request:
+    paths:
+      - 'experiments/torus_green_gram/**'
+      - '.github/workflows/warp-green-gram.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU solver dependencies
+        run: python -m pip install -r experiments/torus_green_gram/requirements.txt
+      - name: Verify explicit, implicit and sparse solvers
+        run: python experiments/torus_green_gram/test_smoke.py
+      - name: Validate coordinate mapping
+        run: |
+          mkdir -p experiments/torus_green_gram/build
+          python experiments/torus_green_gram/validate_geometry.py --sides 8 16 --seeds 37 71 --defects 16 --output experiments/torus_green_gram/build/geometry_smoke.json > /dev/null
+      - name: Run paired setup plus batch timing smoke (informational)
+        run: |
+          python experiments/torus_green_gram/warp_green_implicit.py --sides 8 16 --defects 0 1 4 16 --seeds 37 71 --repeat 1 > experiments/torus_green_gram/build/green_smoke.csv
+          python experiments/torus_green_gram/warp_torus_defects.py --sides 8 --defects 0 1 4 16 --seeds 37 --repeat 1 > experiments/torus_green_gram/build/original_smoke.csv
+      - name: Check CSV accuracy and expected configuration count
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          root=Path('experiments/torus_green_gram/build')
+          rows=list(csv.DictReader((root/'green_smoke.csv').open()))
+          assert len(rows)==16, len(rows)
+          for row in rows:
+              assert float(row['implicit_relative_error']) < 1e-10
+              assert float(row['implicit_relative_residual']) < 1e-10
+          print('PASS: 16 Green-Gram CSV configurations; relative errors and residuals below 1e-10')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: green-gram-cpu-smoke
+          path: experiments/torus_green_gram/build/
+          if-no-files-found: ignore
