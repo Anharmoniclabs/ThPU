@@ -1,0 +1,22 @@
+{
+  "mode": "perturb",
+  "matrix_uniform_calls": 12504,
+  "matrix_values": 200064,
+  "transform_failures": 0,
+  "bit_mismatches": 1002,
+  "numeric_mismatches": 0,
+  "signed_zero_mismatches": 1002,
+  "max_abs_error": 0,
+  "tile_qmuls": [76243, 70054, 70534, 108627],
+  "nontrivial_products": 110926,
+  "draw_elements": 0,
+  "draw_range_elements": 80600,
+  "draw_arrays": 6090,
+  "draw_elements_instanced": 0,
+  "draw_arrays_instanced": 0,
+  "buffer_uploads": 80,
+  "buffer_bytes": 7287302,
+  "shader_compiles": 502,
+  "program_links": 361,
+  "swaps": 256
+}
