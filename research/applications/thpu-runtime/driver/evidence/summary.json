@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "scope": "Mesa GLX final XImage color processing (Linux)",
+  "blender": "5.2.3 LTS",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gain_rgb_q15": [
+    28672,
+    20480,
+    26624
+  ],
+  "poses": [
+    {
+      "pose": 0,
+      "pixels": 332232,
+      "different_from_ungraded": 332232,
+      "different_from_scalar": 0,
+      "different_from_independent_formula": 0,
+      "native_pose_sha256": "eb551ee20f6cfaf62ddad7d0515e79c3c9ec16ca60203731ea8ab070aab7902e",
+      "tile_pose_sha256": "e158bdea9c12edd3ca1988e7546333b0d0e4045a281d24021c499bff43a93d06"
+    },
+    {
+      "pose": 1,
+      "pixels": 332232,
+      "different_from_ungraded": 332232,
+      "different_from_scalar": 0,
+      "different_from_independent_formula": 0,
+      "native_pose_sha256": "34019cb636e91d8e3d53d54e5c7ecaa1306ff00827353177221f417258371a1e",
+      "tile_pose_sha256": "ea85c6ddafca9d04ea357039a1478b6c4d9abeeb3ff97d5c8d40cda34675c466"
+    }
+  ],
+  "tile_totals": {
+    "path": "Mesa drisw GLX to XImage",
+    "mode": "tile",
+    "uploads": 28,
+    "pixels": 13324288,
+    "unsupported_uploads": 0,
+    "errors": 0,
+    "qmuls": [
+      9993216,
+      9993216,
+      9993216,
+      9993216
+    ]
+  },
+  "scalar_totals": {
+    "path": "Mesa drisw GLX to XImage",
+    "mode": "scalar",
+    "uploads": 31,
+    "pixels": 14921728,
+    "unsupported_uploads": 0,
+    "errors": 0,
+    "qmuls": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

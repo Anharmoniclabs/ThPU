@@ -1,0 +1,4 @@
+step	input_tokens	next_token	eog	eval_ns	rotated_pairs	rtl_instructions	scale_ns	rope_ns	tile0	tile1	tile2	tile3
+0	18	30	0	11729478497	0	0	0	0	0	0	0	0
+1	1	21	0	7226562968	0	0	0	0	0	0	0	0
+2	1	255001	1	4687599803	0	0	0	0	0	0	0	0

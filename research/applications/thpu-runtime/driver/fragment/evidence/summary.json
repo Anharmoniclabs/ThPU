@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "platform": "Linux GLX, llvmpipe using LLVM 20.1",
+  "blender": "5.2.3 LTS",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "scope": "selected vector f32 multiply-by-255 sites inside llvmpipe fragment functions",
+  "poses": [
+    {
+      "pose": 0,
+      "pixels": 332232,
+      "native_vs_tile_different_pixels": 0,
+      "tile_vs_perturb_different_pixels": 331376,
+      "ppm_sha256": {
+        "native": "eb551ee20f6cfaf62ddad7d0515e79c3c9ec16ca60203731ea8ab070aab7902e",
+        "tile": "eb551ee20f6cfaf62ddad7d0515e79c3c9ec16ca60203731ea8ab070aab7902e",
+        "perturb": "9d5844debe6ee172d5ece9a7d19a0f118cddb007f620aaa97e1311ca1b121bda"
+      }
+    },
+    {
+      "pose": 1,
+      "pixels": 332232,
+      "native_vs_tile_different_pixels": 0,
+      "tile_vs_perturb_different_pixels": 331376,
+      "ppm_sha256": {
+        "native": "34019cb636e91d8e3d53d54e5c7ecaa1306ff00827353177221f417258371a1e",
+        "tile": "34019cb636e91d8e3d53d54e5c7ecaa1306ff00827353177221f417258371a1e",
+        "perturb": "56a6920d4d0e0c12c501816b18984da954abe14adaf96c594f2c7705f1b738c4"
+      }
+    }
+  ],
+  "work": {
+    "tile": {
+      "lowered_fragment_ir_sites": 247,
+      "perturb": false,
+      "lane_calls": [
+        38572800,
+        38572800,
+        38572800,
+        38572800
+      ],
+      "tile_qmuls": [
+        45269063,
+        45134502,
+        45258169,
+        45135921
+      ]
+    },
+    "perturb": {
+      "lowered_fragment_ir_sites": 247,
+      "perturb": true,
+      "lane_calls": [
+        38572800,
+        38572800,
+        38572800,
+        38572800
+      ],
+      "tile_qmuls": [
+        45721655,
+        45553397,
+        45727478,
+        45577416
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+load: missing pre-tokenizer type, using: 'default'
+load:                                             
+load: ************************************        
+load: GENERATION QUALITY WILL BE DEGRADED!        
+load: CONSIDER REGENERATING THE MODEL             
+load: ************************************        
+load:                                             
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+MODEL params=34980831232 layers=40 vocab=256000 prompt_tokens=17 load_ns=5315545118
+step=0 token=80669 tile_instructions=0
+step=1 token=108616 tile_instructions=0
+step=2 token=1812 tile_instructions=0
+step=3 token=4611 tile_instructions=0
+step=4 token=3787 tile_instructions=0
+step=5 token=1894 tile_instructions=0
+step=6 token=1914 tile_instructions=0
+step=7 token=5405 tile_instructions=0

@@ -1,0 +1,94 @@
+{
+  "model": "karpathy/tinyllamas stories260K",
+  "mode": "tile",
+  "prompt": "One day, a robot",
+  "weight_activation_quantizer": "symmetric \u00b1127",
+  "prompt_tokens": 9,
+  "decisions": 32,
+  "generated_ids": [
+    395,
+    368,
+    414,
+    430,
+    414,
+    263,
+    377,
+    267,
+    265,
+    282,
+    295,
+    433,
+    335,
+    345,
+    357,
+    426,
+    342,
+    394,
+    261,
+    370,
+    259,
+    276,
+    411,
+    335,
+    261,
+    370,
+    268,
+    414,
+    444,
+    426,
+    291,
+    268
+  ],
+  "continuation": " named Bobo went to the park with his mom. They saw a big tree with a big box. The b",
+  "engines": {
+    "tile": {
+      "forward_seconds": 0.112634,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        2593280,
+        2593280,
+        2593280,
+        2593280
+      ]
+    },
+    "integer": {
+      "forward_seconds": 0.009177,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fp32": {
+      "forward_seconds": 0.009098,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "knockout": {
+      "forward_seconds": 0.109079,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        2593280,
+        2593280,
+        2593280,
+        2593280
+      ]
+    }
+  },
+  "verification": {
+    "compared_scores_per_decision": 512,
+    "bit_exact_integer_score_vectors": 32,
+    "fp32_top1_matches": 32,
+    "fp32_mean_relative_l2": 0.013234817076378635,
+    "fp32_max_relative_l2": 0.048615887192750444,
+    "knockout_max_abs_logit_delta": 17.656503677368164,
+    "passed": true
+  }
+}

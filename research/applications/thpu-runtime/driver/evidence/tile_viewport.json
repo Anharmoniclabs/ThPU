@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE",
+  "blender": "5.2.3 LTS",
+  "os": "linux",
+  "mode": "Workbench solid viewport",
+  "frames": [
+    {
+      "file": "view-0.ppm",
+      "width": 654,
+      "height": 508,
+      "sha256": "e158bdea9c12edd3ca1988e7546333b0d0e4045a281d24021c499bff43a93d06",
+      "red_pixels": 14698,
+      "blue_pixels": 5785
+    },
+    {
+      "file": "view-1.ppm",
+      "width": 654,
+      "height": 508,
+      "sha256": "ea85c6ddafca9d04ea357039a1478b6c4d9abeeb3ff97d5c8d40cda34675c466",
+      "red_pixels": 13792,
+      "blue_pixels": 2542
+    }
+  ],
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "vendor": "Mesa",
+  "backend": "OPENGL",
+  "version": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+  "provider": {
+    "wgl_path": null,
+    "wgl_sha256": null
+  },
+  "capture": "X11 client viewport readback",
+  "changed_pixels_ge16": 9777,
+  "red_mask_shift_pixels": 9032
+}

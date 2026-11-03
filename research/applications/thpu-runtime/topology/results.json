@@ -1,0 +1,58 @@
+{
+  "target": "Xilinx 7 series (xc7 family mapping; core only)",
+  "timing": "No clock constraint or place and route; no board Fmax or power measurement.",
+  "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "overlapped_direct": {
+    "grids_checked": 64,
+    "rtl_cycles": 15,
+    "cells": {
+      "CARRY4": 529,
+      "DSP48E1": 8,
+      "FDCE": 415,
+      "FDRE": 192,
+      "INV": 1144,
+      "LUT1": 28,
+      "LUT2": 585,
+      "LUT3": 1017,
+      "LUT4": 126,
+      "LUT5": 179,
+      "LUT6": 698,
+      "MUXF7": 278,
+      "MUXF8": 101,
+      "RAM64M": 28
+    },
+    "LUT1_to_LUT6": 2633,
+    "flip_flops": 607,
+    "DSP48E1": 8,
+    "RAMB18E1": 0,
+    "RAMB36E1": 0,
+    "fixed_wrapper_sha256": "c86e925ca31b6a36a426159241d3fb56e09d1073c3b253852533767ebde4ece8"
+  },
+  "pipelined_shared": {
+    "grids_checked": 64,
+    "rtl_cycles": 22,
+    "cells": {
+      "CARRY4": 509,
+      "DSP48E1": 8,
+      "FDCE": 303,
+      "FDRE": 192,
+      "INV": 1024,
+      "LUT2": 344,
+      "LUT3": 889,
+      "LUT4": 62,
+      "LUT5": 41,
+      "LUT6": 595,
+      "MUXF7": 10,
+      "RAM64M": 35
+    },
+    "LUT1_to_LUT6": 1931,
+    "flip_flops": 495,
+    "DSP48E1": 8,
+    "RAMB18E1": 0,
+    "RAMB36E1": 0,
+    "fixed_wrapper_sha256": "b3fb4d822545970821b9c6c0b855bb7ac83e5cdf7f451d36d05c78250682c694"
+  }
+}

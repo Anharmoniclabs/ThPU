@@ -1,0 +1,110 @@
+{
+  "model": "karpathy/tinyllamas stories260K",
+  "mode": "tile",
+  "prompt": "Once upon a time, a little dog",
+  "weight_activation_quantizer": "symmetric \u00b1127",
+  "prompt_tokens": 10,
+  "decisions": 48,
+  "generated_ids": [
+    395,
+    392,
+    412,
+    444,
+    286,
+    399,
+    344,
+    444,
+    429,
+    275,
+    266,
+    426,
+    346,
+    401,
+    396,
+    267,
+    337,
+    335,
+    345,
+    374,
+    419,
+    322,
+    265,
+    282,
+    295,
+    433,
+    426,
+    385,
+    328,
+    432,
+    392,
+    412,
+    444,
+    394,
+    261,
+    370,
+    268,
+    414,
+    444,
+    322,
+    265,
+    282,
+    295,
+    433,
+    426,
+    346,
+    391,
+    266
+  ],
+  "continuation": " named Max was very excited. He loved to play with his friends in the park. One day, Max saw a big box in the park. He wanted",
+  "engines": {
+    "tile": {
+      "forward_seconds": 0.142412,
+      "dense_matvec_calls": 2052,
+      "retired_qmuls_per_tile": [
+        3695424,
+        3695424,
+        3695424,
+        3695424
+      ]
+    },
+    "integer": {
+      "forward_seconds": 0.010491,
+      "dense_matvec_calls": 2052,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fp32": {
+      "forward_seconds": 0.013093,
+      "dense_matvec_calls": 2052,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "knockout": {
+      "forward_seconds": 0.143473,
+      "dense_matvec_calls": 2052,
+      "retired_qmuls_per_tile": [
+        3695424,
+        3695424,
+        3695424,
+        3695424
+      ]
+    }
+  },
+  "verification": {
+    "compared_scores_per_decision": 512,
+    "bit_exact_integer_score_vectors": 48,
+    "fp32_top1_matches": 47,
+    "fp32_mean_relative_l2": 0.014358806791932412,
+    "fp32_max_relative_l2": 0.04186523329553057,
+    "knockout_max_abs_logit_delta": 23.50527048110962,
+    "passed": true
+  }
+}

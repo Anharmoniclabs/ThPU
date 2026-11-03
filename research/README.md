@@ -2,6 +2,10 @@
 
 AnharmonicLabs is developing a CPU-hosted, software-defined accelerator. Applications can submit work to addressed tile instances, consume their results, and leave other operations with the host. The stock OpenArena test uses a native instruction emulator. The Vulkan and Command-R studies retain the earlier Verilator-backed implementation. The physical design is a separate optional research track.
 
+## Graphics and language runtime
+
+The [four-tile application runtime](applications/thpu-runtime/README.md) adds a Blender mesh/texture render engine, a bundled small-model path, and free-running Command-R 35B inference with checked tile rotary arithmetic. See the [actual topology figure and measured advantages](applications/thpu-runtime/topology/ADVANTAGES.md), [mapped FPGA resources](applications/thpu-runtime/topology/results.json), and [Command-R score comparisons](applications/thpu-runtime/llm/evidence/command-r-report.json).
+
 ## Run an application
 
 | Entry point | What actually executes | Verification and boundary |
