@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ThPU Neon District game package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "seed", "world_extent", "building_count", "road_width", "palette"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "title": {"type": "string", "minLength": 1, "maxLength": 96},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "world_extent": {"type": "number", "minimum": 16, "maximum": 160},
+    "building_count": {"type": "integer", "minimum": 12, "maximum": 512},
+    "road_width": {"type": "number", "minimum": 2, "maximum": 12},
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sky", "ground", "cyan", "magenta", "amber"],
+      "properties": {
+        "sky": {"type": "string", "pattern": "^[0-9a-fA-F]{6}$"},
+        "ground": {"type": "string", "pattern": "^[0-9a-fA-F]{6}$"},
+        "cyan": {"type": "string", "pattern": "^[0-9a-fA-F]{6}$"},
+        "magenta": {"type": "string", "pattern": "^[0-9a-fA-F]{6}$"},
+        "amber": {"type": "string", "pattern": "^[0-9a-fA-F]{6}$"}
+      }
+    }
+  }
+}
+

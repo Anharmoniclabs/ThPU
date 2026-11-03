@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ThPU // Neon District</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header><div><span class="mark">THPU</span><span class="sub">GAME COMPATIBILITY LAB</span></div><div id="status">CONNECTING</div></header>
+    <section class="layout">
+      <div class="screen-wrap"><img id="screen" alt="Live Neon District game frame"><div class="scan"></div><div class="hint">WASD MOVE · Q/E TURN · SPACE SCAN · T BACKEND</div></div>
+      <aside>
+        <h1 id="title">NEON DISTRICT</h1>
+        <p class="kicker">LIVE FOUR-TILE WORKLOAD</p>
+        <div class="mode"><button data-mode="tile" class="active">THPU</button><button data-mode="cpu">CPU MATCH</button></div>
+        <dl>
+          <div><dt>Frame</dt><dd id="frame">—</dd></div>
+          <div><dt>Frame time</dt><dd id="timing">—</dd></div>
+          <div><dt>p95 / p99</dt><dd id="tails">—</dd></div>
+          <div><dt>Vertices</dt><dd id="vertices">—</dd></div>
+          <div><dt>Tile QMUL</dt><dd id="qmuls">—</dd></div>
+        </dl>
+        <div class="tiles"><i></i><i></i><i></i><i></i></div>
+        <p class="truth">ThPU returns world-to-clip coordinates. The host rasterizes and presents this checkpoint.</p>
+        <div class="pad"><button data-key="q">↶</button><button data-key="w">▲</button><button data-key="e">↷</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+      </aside>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
+

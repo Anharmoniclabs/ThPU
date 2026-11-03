@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "package": {
+    "schema_version": 1,
+    "id": "anharmoniclabs.neon-district",
+    "title": "NEON DISTRICT // ThPU",
+    "seed": 4729,
+    "world_extent": 42,
+    "building_count": 84,
+    "road_width": 3.8,
+    "palette": {
+      "sky": "07091c",
+      "ground": "090d18",
+      "cyan": "22e7ff",
+      "magenta": "ff2bb5",
+      "amber": "ffc857"
+    }
+  },
+  "transform": {
+    "vertices": 672,
+    "max_abs_error": 0.0,
+    "mean_abs_error": 0.0,
+    "pixel_exact": true
+  },
+  "causal_consumption": {
+    "perturbed_pixels": 51191,
+    "movement_changed_pixels": 93222
+  },
+  "camera_before": {
+    "x": 0.0,
+    "z": 9.5,
+    "yaw": 0.0
+  },
+  "camera_after": {
+    "x": 0.7872805878099531,
+    "z": 5.10777915784367,
+    "yaw": -0.21750000000000005
+  },
+  "tile_counters_before": {
+    "qmuls_by_tile": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nontrivial_products": 0
+  },
+  "tile_counters_after": {
+    "qmuls_by_tile": [
+      3876,
+      3888,
+      6480,
+      6468
+    ],
+    "nontrivial_products": 1680
+  },
+  "frame_time_ms": {
+    "samples": 24,
+    "median": 5.479929000102857,
+    "p95": 5.687183300960896,
+    "p99": 5.748651241210609
+  },
+  "boundary": {
+    "thpu": "world-to-clip vertex transforms",
+    "host": "game state, clipping, triangle rasterization, UI and presentation"
+  }
+}
