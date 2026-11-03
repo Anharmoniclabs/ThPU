@@ -1,0 +1,14 @@
+test_cleanup_on_exception (test_journal.Checks.test_cleanup_on_exception) ... ok
+test_dolly_groups (test_journal.Checks.test_dolly_groups) ... ok
+test_parity_full_update (test_journal.Checks.test_parity_full_update) ... ok
+test_plan_coverage_and_repeat (test_journal.Checks.test_plan_coverage_and_repeat) ... ok
+test_resume_update_and_corrupt_slot_fallback (test_journal.Checks.test_resume_update_and_corrupt_slot_fallback) ... SAVED update 1 | /tmp/tmpr0lnk6sw/run/checkpoints/u00000001-8485226e2a4eb615ab94c92dd8a572974d3948c4a94050dd2bdbcf2082a2eee2.pt | 8485226e2a4e
+SAVED update 2 | /tmp/tmpr0lnk6sw/run/checkpoints/u00000002-d54b978ff1088bcf8964a0ca2a56f76371cf9b0512c39726772f530b5f01290a.pt | d54b978ff108
+INVALID checkpoint receipt(s): [(1, 'Checksum mismatch')]
+ok
+test_turn_mask_and_eos (test_journal.Checks.test_turn_mask_and_eos) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.543s
+
+OK

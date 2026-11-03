@@ -1,0 +1,194 @@
+[
+  {
+    "vertices": 64,
+    "defects": 0,
+    "backend": "cpu_green_gram",
+    "median_1batch_total_ms": 0.14286800001173106,
+    "speedup_vs_cpu_sparse_lu": 7.990998683405709,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 0,
+    "backend": "cuda_green_gram",
+    "median_1batch_total_ms": 0.7601390000218089,
+    "speedup_vs_cpu_sparse_lu": 1.5019068880320505,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 0,
+    "backend": "cuda_explicit_woodbury",
+    "median_1batch_total_ms": 0.6626019999771415,
+    "speedup_vs_cpu_sparse_lu": 1.7229920827796092,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 0,
+    "backend": "cuda_dense_lu",
+    "median_1batch_total_ms": 1.7276120000815354,
+    "speedup_vs_cpu_sparse_lu": 0.6608300937598655,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 4,
+    "backend": "cpu_green_gram",
+    "median_1batch_total_ms": 0.5771660000277734,
+    "speedup_vs_cpu_sparse_lu": 2.0167300220688733,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 4,
+    "backend": "cuda_green_gram",
+    "median_1batch_total_ms": 2.1750149999775203,
+    "speedup_vs_cpu_sparse_lu": 0.5351632057643029,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 4,
+    "backend": "cuda_explicit_woodbury",
+    "median_1batch_total_ms": 1.6948450000313642,
+    "speedup_vs_cpu_sparse_lu": 0.6867813870600996,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 4,
+    "backend": "cuda_dense_lu",
+    "median_1batch_total_ms": 1.599760999965838,
+    "speedup_vs_cpu_sparse_lu": 0.7276011854259925,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 16,
+    "backend": "cpu_green_gram",
+    "median_1batch_total_ms": 0.7578179999541135,
+    "speedup_vs_cpu_sparse_lu": 1.4218308354722948,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 16,
+    "backend": "cuda_green_gram",
+    "median_1batch_total_ms": 1.9231979999858595,
+    "speedup_vs_cpu_sparse_lu": 0.5602590061026598,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 16,
+    "backend": "cuda_explicit_woodbury",
+    "median_1batch_total_ms": 1.609217999998691,
+    "speedup_vs_cpu_sparse_lu": 0.6695730472885446,
+    "count": 1
+  },
+  {
+    "vertices": 64,
+    "defects": 16,
+    "backend": "cuda_dense_lu",
+    "median_1batch_total_ms": 1.628420000031383,
+    "speedup_vs_cpu_sparse_lu": 0.6616775770316842,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 0,
+    "backend": "cpu_green_gram",
+    "median_1batch_total_ms": 0.16569500002105997,
+    "speedup_vs_cpu_sparse_lu": 13.447985755228261,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 0,
+    "backend": "cuda_green_gram",
+    "median_1batch_total_ms": 0.6695690000810828,
+    "speedup_vs_cpu_sparse_lu": 3.327907952318469,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 0,
+    "backend": "cuda_explicit_woodbury",
+    "median_1batch_total_ms": 0.6264560000204256,
+    "speedup_vs_cpu_sparse_lu": 3.556936161395387,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 0,
+    "backend": "cuda_dense_lu",
+    "median_1batch_total_ms": 5.165074999979424,
+    "speedup_vs_cpu_sparse_lu": 0.4314098052796208,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 4,
+    "backend": "cpu_green_gram",
+    "median_1batch_total_ms": 0.6665139999881831,
+    "speedup_vs_cpu_sparse_lu": 3.1678659413393975,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 4,
+    "backend": "cuda_green_gram",
+    "median_1batch_total_ms": 2.0922979999795643,
+    "speedup_vs_cpu_sparse_lu": 1.0091425791206965,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 4,
+    "backend": "cuda_explicit_woodbury",
+    "median_1batch_total_ms": 1.7227160000743424,
+    "speedup_vs_cpu_sparse_lu": 1.2256384684981947,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 4,
+    "backend": "cuda_dense_lu",
+    "median_1batch_total_ms": 5.857286999969347,
+    "speedup_vs_cpu_sparse_lu": 0.3604786652932497,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 16,
+    "backend": "cpu_green_gram",
+    "median_1batch_total_ms": 1.6018899999608038,
+    "speedup_vs_cpu_sparse_lu": 2.227936999446389,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 16,
+    "backend": "cuda_green_gram",
+    "median_1batch_total_ms": 2.2115589999884833,
+    "speedup_vs_cpu_sparse_lu": 1.6137530131343703,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 16,
+    "backend": "cuda_explicit_woodbury",
+    "median_1batch_total_ms": 1.6938559999175595,
+    "speedup_vs_cpu_sparse_lu": 2.106973674343952,
+    "count": 1
+  },
+  {
+    "vertices": 256,
+    "defects": 16,
+    "backend": "cuda_dense_lu",
+    "median_1batch_total_ms": 5.495810000013535,
+    "speedup_vs_cpu_sparse_lu": 0.6493874424237847,
+    "count": 1
+  }
+]

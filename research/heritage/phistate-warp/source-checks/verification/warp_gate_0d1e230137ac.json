@@ -1,0 +1,81 @@
+{
+  "parity_pass": true,
+  "logits": {
+    "max_abs": 1.430511474609375e-05,
+    "relative_l2": 1.739866862992615e-07
+  },
+  "gradients": {
+    "max_abs": 1.1920928955078125e-06,
+    "relative_l2": 3.858359318120947e-07
+  },
+  "deltas": {
+    "max_abs": 1.1920928955078125e-07,
+    "relative_l2": 7.317978198240626e-06
+  },
+  "device": "cpu",
+  "raw": [
+    {
+      "round": 0,
+      "backend": "warp",
+      "ms": 1500.514920000569,
+      "input_tokens": 1039,
+      "supervised_tokens": 585
+    },
+    {
+      "round": 0,
+      "backend": "native",
+      "ms": 1569.0704910011846,
+      "input_tokens": 1039,
+      "supervised_tokens": 585
+    },
+    {
+      "round": 1,
+      "backend": "native",
+      "ms": 1143.0810969977756,
+      "input_tokens": 618,
+      "supervised_tokens": 314
+    },
+    {
+      "round": 1,
+      "backend": "warp",
+      "ms": 1069.215401999827,
+      "input_tokens": 618,
+      "supervised_tokens": 314
+    },
+    {
+      "round": 2,
+      "backend": "warp",
+      "ms": 1164.409875000274,
+      "input_tokens": 828,
+      "supervised_tokens": 711
+    },
+    {
+      "round": 2,
+      "backend": "native",
+      "ms": 1174.7849029998179,
+      "input_tokens": 828,
+      "supervised_tokens": 711
+    }
+  ],
+  "summary": {
+    "native": {
+      "median_ms": 1174.7849029998179,
+      "p90_ms": 1490.2133734009112,
+      "input_tokens_per_s": 639.3209680051809,
+      "supervised_tokens_per_s": 414.2079511019482
+    },
+    "warp": {
+      "median_ms": 1164.409875000274,
+      "p90_ms": 1433.29391100051,
+      "input_tokens_per_s": 665.4811734160377,
+      "supervised_tokens_per_s": 431.1568165794047
+    }
+  },
+  "throughput_ratio": 1.0409187352207174,
+  "speed_gate_10pct": false,
+  "scope": "synchronized full update including kernel preparation, backward, clipping and optimizer; batches resident",
+  "signature": "9976d5f88a2934223f89608fd8dde3089f8b46e107f7301524885719f624f424",
+  "torch": "2.15.0+cpu",
+  "hardware": "CPU",
+  "cuda_build": null
+}

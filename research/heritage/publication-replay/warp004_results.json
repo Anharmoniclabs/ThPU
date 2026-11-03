@@ -1,0 +1,55 @@
+{
+  "operator_benchmarks": [
+    {
+      "side": 4,
+      "width": 64,
+      "tokens": 128,
+      "dense_ms": 0.341,
+      "stencil_ms": 0.444,
+      "speedup": 0.77,
+      "max_output_error": 2.9802322387695312e-08,
+      "max_input_grad_error": 4.263256414560601e-13
+    },
+    {
+      "side": 8,
+      "width": 128,
+      "tokens": 128,
+      "dense_ms": 0.589,
+      "stencil_ms": 0.64,
+      "speedup": 0.92,
+      "max_output_error": 4.0978193283081055e-08,
+      "max_input_grad_error": 3.410605131648481e-13
+    },
+    {
+      "side": 16,
+      "width": 256,
+      "tokens": 128,
+      "dense_ms": 3.021,
+      "stencil_ms": 1.971,
+      "speedup": 1.53,
+      "max_output_error": 2.9802322387695312e-08,
+      "max_input_grad_error": 1.8474111129762605e-13
+    },
+    {
+      "side": 16,
+      "width": 256,
+      "tokens": 512,
+      "dense_ms": 8.658,
+      "stencil_ms": 5.279,
+      "speedup": 1.64,
+      "max_output_error": 3.3527612686157227e-08,
+      "max_input_grad_error": 4.440892098500626e-14
+    }
+  ],
+  "full_model": {
+    "max_logit_error": 5.245208740234375e-06,
+    "original_ms": 4.209,
+    "optimized_ms": 3.703,
+    "speedup": 1.14
+  },
+  "environment": {
+    "torch": "2.6.0+cpu",
+    "device": "cpu",
+    "threads": 1
+  }
+}

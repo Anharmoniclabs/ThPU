@@ -1,0 +1,9 @@
+{
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "arch": "75",
+  "cuda": "13.0",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "source_sha256": "42141b8dc3bed56170a62f00af4659fbf6f08637a4207f0fdaf746c74984eebb"
+}

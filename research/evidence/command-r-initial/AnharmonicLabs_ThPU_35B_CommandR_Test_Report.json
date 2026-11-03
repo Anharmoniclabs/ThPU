@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-02",
+  "result": "execution_pass_parity_fail",
+  "passed": false,
+  "model": {
+    "name": "C4AI Command-R v01",
+    "architecture": "command-r",
+    "reported_parameters": 34980831232,
+    "reported_parameter_label": "34.98 B",
+    "quantization": "Q2_K",
+    "file_bytes": 13817386816,
+    "file_sha256": "7a1cc81d5f8cd99b11ed92ce1a70dfca257e81f8ace7b391f5a033b4c227a779",
+    "gguf_bpw": 3.16,
+    "layers": 40,
+    "training_context": 131072,
+    "embedding_width": 8192
+  },
+  "runtime": {
+    "cpu": "AMD EPYC 9V74",
+    "logical_cpus_available": 9,
+    "threads_used": 4,
+    "memory_limit_gib": 9.7,
+    "swap_gib": 0,
+    "model_load_mode": "mmap",
+    "cuda_enabled": false,
+    "gpu_layers_offloaded": 0,
+    "context_tokens": 256,
+    "prefill_batch": 256,
+    "microbatch": 64
+  },
+  "prompt": "Reply briefly: what is two plus two?",
+  "generation_tokens": 3,
+  "vocabulary_scores_compared_per_position": 256000,
+  "thpu_run": {
+    "loaded": true,
+    "selected_device": "ThPU",
+    "thpu_rope_calls": 240,
+    "top1_token_ids": [48, 6071, 59076],
+    "text": "I'm sorry",
+    "peak_rss_kib": 8170256,
+    "prompt_plus_generation_seconds": 22.950,
+    "score_file_sha256": "11bcb704256efca5feb88a41aa92cb35cdfb31cf62365d61eeb3635a7d8ce1d2"
+  },
+  "cpu_control": {
+    "loaded": true,
+    "selected_device": "CPU",
+    "thpu_rope_calls": 0,
+    "top1_token_ids": [48, 6071, 59076],
+    "text": "I'm sorry",
+    "peak_rss_kib": 8170584,
+    "prompt_plus_generation_seconds": 20.753,
+    "score_file_sha256": "62cd4fd1db802badf80bf37ee37de681e1a7f683ab1b359a2c75a25a631572b5"
+  },
+  "parity": {
+    "greedy_tokens_match": true,
+    "relative_l2": [0.012313671332135071, 0.03306238412642915, 0.017121133066970426],
+    "max_absolute_error": [0.2475566864013672, 0.20072484016418457, 0.2249431610107422],
+    "exact_score_vectors": [false, false, false],
+    "threshold": 0.000001,
+    "threshold_passed": false,
+    "cpu_repeat_byte_exact": true
+  },
+  "interpretation": {
+    "proven": [
+      "A literal 34.98B-parameter checkpoint loaded within a 9.7 GiB no-swap runtime using memory mapping.",
+      "The model completed templated chat inference while the ThPU device was selected.",
+      "The scheduler dispatched 240 standard-RoPE operations to the ThPU backend.",
+      "The ThPU and CPU runs selected the same three greedy tokens."
+    ],
+    "not_proven": [
+      "Numerical parity for the new Command-R standard-RoPE ThPU kernel.",
+      "Full-model execution on ThPU.",
+      "Dense-layer acceleration for Command-R.",
+      "An end-to-end speed advantage over the CPU control."
+    ]
+  }
+}

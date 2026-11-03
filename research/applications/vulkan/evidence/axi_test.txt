@@ -1,0 +1,1 @@
+AXI4-Lite test passed, four banks, split/simultaneous channels, stalled B/R, strobe rejection, address errors, signatures and tile results.

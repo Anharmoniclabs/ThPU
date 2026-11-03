@@ -1,0 +1,372 @@
+{
+  "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+  "seed": 6377,
+  "stock_module": "torch.nn.TransformerEncoderLayer",
+  "batch": 1,
+  "heads": 8,
+  "hidden_dim": 64,
+  "feedforward_dim": 128,
+  "layers": 1,
+  "tokens": 4096,
+  "dtype": "float32",
+  "dropout": 0.0,
+  "short_oracle": "Independent explicit FP64 attention and encoder equations on CPU",
+  "tolerances": {
+    "rtol": 0.0003,
+    "atol": 3e-05
+  },
+  "rows": [
+    {
+      "arm": "oracle",
+      "device": "cpu",
+      "tokens": 64,
+      "cap_mib": 3072,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float64",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494174720,
+        "requested_headroom_bytes": 3221225472,
+        "limit_bytes": 6715400192,
+        "effective_headroom_bytes": 3221225472
+      },
+      "status": "completed",
+      "elapsed_seconds": 0.012546317999976964,
+      "peak_rss_bytes": 525316096,
+      "phase": "short_oracle"
+    },
+    {
+      "arm": "math",
+      "device": "cpu",
+      "tokens": 64,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494178816,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896832000,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.003297583999994913,
+      "status": "completed",
+      "elapsed_seconds": 0.01465464700001462,
+      "peak_rss_bytes": 525778944,
+      "phase": "short",
+      "parity": {
+        "pass": true,
+        "max_abs": 3.088323032862661e-07,
+        "relative_l2": 6.661193819282347e-08
+      }
+    },
+    {
+      "arm": "auto",
+      "device": "cpu",
+      "tokens": 64,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494174720,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896827904,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.0020472349999920425,
+      "status": "completed",
+      "elapsed_seconds": 0.011796149000019795,
+      "peak_rss_bytes": 524738560,
+      "phase": "short",
+      "parity": {
+        "pass": true,
+        "max_abs": 3.530578305266374e-07,
+        "relative_l2": 6.687052434097611e-08
+      }
+    },
+    {
+      "arm": "fused",
+      "device": "cpu",
+      "tokens": 64,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494174720,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896827904,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.0017852789999892593,
+      "status": "completed",
+      "elapsed_seconds": 0.008942265000001726,
+      "peak_rss_bytes": 524955648,
+      "phase": "short",
+      "parity": {
+        "pass": true,
+        "max_abs": 3.530578305266374e-07,
+        "relative_l2": 6.687052434097611e-08
+      }
+    },
+    {
+      "arm": "thpu",
+      "device": "cpu",
+      "tokens": 64,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494309888,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896963072,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.0033978479999916544,
+      "interception": {
+        "mode": "tiled",
+        "q_tile": 32,
+        "k_tile": 128,
+        "calls": 1,
+        "trace": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "q": [
+              1,
+              8,
+              64,
+              8
+            ],
+            "k": [
+              1,
+              8,
+              64,
+              8
+            ],
+            "v": [
+              1,
+              8,
+              64,
+              8
+            ],
+            "is_causal": true,
+            "enable_gqa": false,
+            "dropout_p": 0.0,
+            "status": "ok",
+            "supplied_mask": null,
+            "mask": "causal_upper_left",
+            "causal_offset": 0,
+            "visited_tiles": 2,
+            "skipped_tiles": 0,
+            "max_score_tile_elements": 16384,
+            "conceptual_score_elements": 32768
+          }
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 1.0900208129999953,
+      "peak_rss_bytes": 643575808,
+      "phase": "short",
+      "parity": {
+        "pass": true,
+        "max_abs": 3.088323032862661e-07,
+        "relative_l2": 6.764306306367411e-08
+      }
+    },
+    {
+      "arm": "math",
+      "device": "cpu",
+      "tokens": 4096,
+      "cap_mib": 3072,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494174720,
+        "requested_headroom_bytes": 3221225472,
+        "limit_bytes": 6715400192,
+        "effective_headroom_bytes": 3221225472
+      },
+      "forward_seconds": 1.5661667720000025,
+      "status": "completed",
+      "elapsed_seconds": 1.5904362960000071,
+      "peak_rss_bytes": 1889234944,
+      "phase": "roomy"
+    },
+    {
+      "arm": "math",
+      "device": "cpu",
+      "tokens": 4096,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494174720,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896827904,
+        "effective_headroom_bytes": 402653184
+      },
+      "status": "out_of_memory",
+      "error_type": "RuntimeError",
+      "error": "[enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 536870912 bytes. Error code 12 (Cannot allocate memory)",
+      "stage": "encoder_forward",
+      "elapsed_seconds": 0.24785290200000532,
+      "peak_rss_bytes": 695287808,
+      "phase": "capped"
+    },
+    {
+      "arm": "auto",
+      "device": "cpu",
+      "tokens": 4096,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494166528,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896819712,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.18173311600000375,
+      "status": "completed",
+      "elapsed_seconds": 0.20596386399998323,
+      "peak_rss_bytes": 613117952,
+      "phase": "capped",
+      "parity": {
+        "pass": true,
+        "max_abs": 4.76837158203125e-07,
+        "relative_l2": 4.89933793462033e-08
+      }
+    },
+    {
+      "arm": "fused",
+      "device": "cpu",
+      "tokens": 4096,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494170624,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896823808,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.18501324700000055,
+      "status": "completed",
+      "elapsed_seconds": 0.2079600419999963,
+      "peak_rss_bytes": 613081088,
+      "phase": "capped",
+      "parity": {
+        "pass": true,
+        "max_abs": 4.76837158203125e-07,
+        "relative_l2": 4.89933793462033e-08
+      }
+    },
+    {
+      "arm": "thpu",
+      "device": "cpu",
+      "tokens": 4096,
+      "cap_mib": 384,
+      "torch": "2.11.0+cu130",
+      "fixture_sha256": "8ff0970cb105600b8b8be3112dacdcb6070c0639c647d129ef2bce14055506a3",
+      "dtype": "float32",
+      "native_mha_fastpath": false,
+      "threads": 1,
+      "cap": {
+        "scope": "Linux RLIMIT_AS for this CPU process",
+        "baseline_bytes": 3494174720,
+        "requested_headroom_bytes": 402653184,
+        "limit_bytes": 3896827904,
+        "effective_headroom_bytes": 402653184
+      },
+      "forward_seconds": 0.5426367669999763,
+      "interception": {
+        "mode": "tiled",
+        "q_tile": 32,
+        "k_tile": 128,
+        "calls": 1,
+        "trace": [
+          {
+            "device": "cpu",
+            "dtype": "torch.float32",
+            "q": [
+              1,
+              8,
+              4096,
+              8
+            ],
+            "k": [
+              1,
+              8,
+              4096,
+              8
+            ],
+            "v": [
+              1,
+              8,
+              4096,
+              8
+            ],
+            "is_causal": true,
+            "enable_gqa": false,
+            "dropout_p": 0.0,
+            "status": "ok",
+            "supplied_mask": null,
+            "mask": "causal_upper_left",
+            "causal_offset": 0,
+            "visited_tiles": 2112,
+            "skipped_tiles": 1984,
+            "max_score_tile_elements": 32768,
+            "conceptual_score_elements": 134217728
+          }
+        ]
+      },
+      "status": "completed",
+      "elapsed_seconds": 1.8719840829999725,
+      "peak_rss_bytes": 733626368,
+      "phase": "capped",
+      "parity": {
+        "pass": true,
+        "max_abs": 4.76837158203125e-07,
+        "relative_l2": 4.8278345131072404e-08
+      }
+    }
+  ],
+  "capacity_against_math": true,
+  "capacity_against_native_auto": false,
+  "native_auto_matches_roomy_reference": true,
+  "native_fused_matches_roomy_reference": true
+}

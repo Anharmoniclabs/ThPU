@@ -1,0 +1,107 @@
+{
+  "pixels": 4194304,
+  "exact": true,
+  "input_sha256": "cb9de12c3bd5c001be89470d8d7c9fb9247b5f71591175e6910eb4fc358f8a0e",
+  "output_sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb",
+  "tile_sha256": "e8371f7c120d0ffa5b64e45b6267797016a44c47b14fb898cb1f2445d7c72572",
+  "cpu": "0",
+  "host": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "trials": [
+    {
+      "CPU": {
+        "ms": 82.477088,
+        "peak_KiB": 3492,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "ThPU": {
+        "ms": 1364.466602,
+        "peak_KiB": 4608,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "ThPU": {
+        "ms": 1365.805648,
+        "peak_KiB": 4736,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "CPU": {
+        "ms": 83.100769,
+        "peak_KiB": 3556,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "CPU": {
+        "ms": 82.774333,
+        "peak_KiB": 3500,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "ThPU": {
+        "ms": 1375.923697,
+        "peak_KiB": 4608,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "ThPU": {
+        "ms": 1375.436532,
+        "peak_KiB": 4736,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "CPU": {
+        "ms": 82.396917,
+        "peak_KiB": 3672,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "CPU": {
+        "ms": 82.457586,
+        "peak_KiB": 3500,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "ThPU": {
+        "ms": 1365.26698,
+        "peak_KiB": 4608,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "ThPU": {
+        "ms": 1362.199441,
+        "peak_KiB": 4608,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "CPU": {
+        "ms": 82.60308,
+        "peak_KiB": 3484,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "CPU": {
+        "ms": 82.51228,
+        "peak_KiB": 3488,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "ThPU": {
+        "ms": 1366.861158,
+        "peak_KiB": 4736,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    },
+    {
+      "ThPU": {
+        "ms": 1368.396221,
+        "peak_KiB": 4608,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      },
+      "CPU": {
+        "ms": 82.960936,
+        "peak_KiB": 3484,
+        "sha256": "263d478a348c007c7656c4aaf64d0acdda3ecf94d8f4daebcdc4b9f8a21a25cb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "padded file spans; scheduled CPU prefix assumes pinned llama.cpp suffix-layer placement. Device allocation is measured separately.",
+  "blocks_mib": {
+    "0": 142.205078125,
+    "1": 142.205078125,
+    "2": 142.205078125,
+    "3": 125.060546875,
+    "4": 125.060546875,
+    "5": 142.205078125,
+    "6": 125.060546875,
+    "7": 125.060546875,
+    "8": 142.205078125,
+    "9": 125.060546875,
+    "10": 125.060546875,
+    "11": 142.205078125,
+    "12": 125.060546875,
+    "13": 125.060546875,
+    "14": 142.205078125,
+    "15": 125.060546875,
+    "16": 125.060546875,
+    "17": 142.205078125,
+    "18": 125.060546875,
+    "19": 125.060546875,
+    "20": 142.205078125,
+    "21": 125.060546875,
+    "22": 125.060546875,
+    "23": 142.205078125,
+    "24": 142.205078125,
+    "25": 142.205078125,
+    "26": 142.205078125,
+    "27": 142.205078125
+  },
+  "nonblock_mib": {
+    "output.weight": 426.357421875,
+    "output_norm.weight": 0.013671875,
+    "token_embd.weight": 292.359375
+  },
+  "largest_tensors": [
+    {
+      "name": "output.weight",
+      "type": 14,
+      "padded_file_bytes": 447068160
+    },
+    {
+      "name": "token_embd.weight",
+      "type": 12,
+      "padded_file_bytes": 306561024
+    },
+    {
+      "name": "blk.0.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.1.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.2.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.5.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.8.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.11.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.14.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    },
+    {
+      "name": "blk.17.ffn_down.weight",
+      "type": 14,
+      "padded_file_bytes": 55695360
+    }
+  ],
+  "planned_prefixes": {
+    "28": {
+      "first_gpu_block": 1,
+      "cpu_prefix_block_file_mib": 142.205078125
+    },
+    "24": {
+      "first_gpu_block": 5,
+      "cpu_prefix_block_file_mib": 676.736328125
+    },
+    "20": {
+      "first_gpu_block": 9,
+      "cpu_prefix_block_file_mib": 1211.267578125
+    },
+    "12": {
+      "first_gpu_block": 17,
+      "cpu_prefix_block_file_mib": 2246.041015625
+    },
+    "8": {
+      "first_gpu_block": 21,
+      "cpu_prefix_block_file_mib": 2780.572265625
+    },
+    "4": {
+      "first_gpu_block": 25,
+      "cpu_prefix_block_file_mib": 3315.103515625
+    }
+  }
+}

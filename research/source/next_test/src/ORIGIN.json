@@ -1,0 +1,19 @@
+{
+  "repo": "Anharmoniclabs/ThPU",
+  "commit": "b843cb324db8c1a8680a6f87a6687491d9fcdf60",
+  "license_note": "No root LICENSE, LICENSE.md, LICENSE.txt, or COPYING was present at this commit in the checked paths. No new license is assigned. Original source headers preserved.",
+  "build": "Install Verilator and g++ (tested upstream with Verilator 5.020). From hardware/topogpu run python -m host.rtl_jit to build libtgpu_host.so. Add that directory to sys.path and use host.driver.TgpuTile().",
+  "git_blob_sha1": {
+    "hardware/topogpu/host/native/tgpu_host.cpp": "3143faedaa9b2d0e55f8da8ade15fccb59101b85",
+    "hardware/topogpu/host/native/tgpu_host.h": "34c16c60bd970edf85fb4963ce2bda81fdb7facb",
+    "hardware/topogpu/host/rtl_jit.py": "49efac1d2ffc2640666a51c084275b8c7e90c434",
+    "hardware/topogpu/host/driver.py": "e882b6893547b37560588b2ee5e07bb73218466c",
+    "hardware/topogpu/host/__init__.py": "e0badfc5eb343a399919ecb17412e1a1206cb0f4",
+    "hardware/topogpu/rtl/tgpu_compute_tile.sv": "ba148d83b9576d5b5de1fe0dfc6e182af4b17cdc",
+    "hardware/topogpu/rtl/tgpu_alu.sv": "367f5923d41171de0967cb69d18dedb530200a19",
+    "hardware/topogpu/rtl/tgpu_decoder.sv": "838d643aba00b23da8485d09e93f2ae9d5ab3c2c",
+    "hardware/topogpu/rtl/tgpu_graph_accum.sv": "546fd557ef8aacf7214f8f91a473f1ffb7c4df18",
+    "hardware/topogpu/docs/HOST_API_v1.md": "1cb8438a0acd2fda444b8639c291c2df545757fb",
+    "hardware/topogpu/tgpu_reference.py": "73cfc5ce132c56c8d1a0f805ed866df18745a7e1"
+  }
+}

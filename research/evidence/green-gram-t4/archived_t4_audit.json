@@ -1,0 +1,144 @@
+{
+  "type": "audit of supplied results; no hardware replay",
+  "archive_sha256": "9131fa48c7718b618e9285eaea4bdac5773499e6ee5a72e97149edddb6004a03",
+  "cuda_device": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "config": {
+    "sides": [
+      8,
+      16
+    ],
+    "defects": [
+      0,
+      4,
+      16
+    ],
+    "seeds": [
+      37
+    ],
+    "rhs": 4,
+    "shift": 0.5,
+    "repeats": 3,
+    "warmups": 1,
+    "reuse_counts": [
+      1,
+      16
+    ],
+    "enable_dense_cuda": true
+  },
+  "rows": 30,
+  "backend_row_counts": {
+    "cpu_sparse_lu": 6,
+    "cpu_green_gram": 6,
+    "cuda_green_gram": 6,
+    "cuda_explicit_woodbury": 6,
+    "cuda_dense_lu": 6
+  },
+  "max_relative_error": 8.045354296380416e-16,
+  "max_relative_residual": 8.160139947114545e-16,
+  "transfer_model": "Setup once + H2D once + batch count times (solve + D2H). Sum of separately timed medians. For distinct inputs supplied by the host add (batch count - 1) additional H2D transfers.",
+  "cases": [
+    {
+      "vertices": 64,
+      "defects": 0,
+      "cuda_gg_ms_over_cpu_gg_ms_one_batch": 4.343518560714306,
+      "cuda_gg_ms_over_cpu_gg_ms_warmed_batch": 1.6541994540748854,
+      "fastest_backends": {
+        "batch_wall_ms": [
+          "cpu_sparse_lu"
+        ],
+        "total_1_batch_ms": [
+          "cpu_green_gram"
+        ],
+        "total_16_batch_ms": [
+          "cpu_sparse_lu"
+        ]
+      }
+    },
+    {
+      "vertices": 64,
+      "defects": 4,
+      "cuda_gg_ms_over_cpu_gg_ms_one_batch": 5.49975351620738,
+      "cuda_gg_ms_over_cpu_gg_ms_warmed_batch": 2.47976680988121,
+      "fastest_backends": {
+        "batch_wall_ms": [
+          "cpu_sparse_lu"
+        ],
+        "total_1_batch_ms": [
+          "cpu_green_gram"
+        ],
+        "total_16_batch_ms": [
+          "cpu_sparse_lu"
+        ]
+      }
+    },
+    {
+      "vertices": 64,
+      "defects": 16,
+      "cuda_gg_ms_over_cpu_gg_ms_one_batch": 2.9429832859167764,
+      "cuda_gg_ms_over_cpu_gg_ms_warmed_batch": 1.812142449091721,
+      "fastest_backends": {
+        "batch_wall_ms": [
+          "cpu_sparse_lu"
+        ],
+        "total_1_batch_ms": [
+          "cpu_green_gram"
+        ],
+        "total_16_batch_ms": [
+          "cpu_sparse_lu"
+        ]
+      }
+    },
+    {
+      "vertices": 256,
+      "defects": 0,
+      "cuda_gg_ms_over_cpu_gg_ms_one_batch": 2.5798432735729233,
+      "cuda_gg_ms_over_cpu_gg_ms_warmed_batch": 0.7272537512083849,
+      "fastest_backends": {
+        "batch_wall_ms": [
+          "cuda_explicit_woodbury"
+        ],
+        "total_1_batch_ms": [
+          "cpu_green_gram"
+        ],
+        "total_16_batch_ms": [
+          "cpu_green_gram"
+        ]
+      }
+    },
+    {
+      "vertices": 256,
+      "defects": 4,
+      "cuda_gg_ms_over_cpu_gg_ms_one_batch": 3.499723367135587,
+      "cuda_gg_ms_over_cpu_gg_ms_warmed_batch": 1.5954635852019878,
+      "fastest_backends": {
+        "batch_wall_ms": [
+          "cpu_sparse_lu"
+        ],
+        "total_1_batch_ms": [
+          "cpu_green_gram"
+        ],
+        "total_16_batch_ms": [
+          "cpu_sparse_lu"
+        ]
+      }
+    },
+    {
+      "vertices": 256,
+      "defects": 16,
+      "cuda_gg_ms_over_cpu_gg_ms_one_batch": 2.563098843356004,
+      "cuda_gg_ms_over_cpu_gg_ms_warmed_batch": 1.3446729668334974,
+      "fastest_backends": {
+        "batch_wall_ms": [
+          "cpu_sparse_lu"
+        ],
+        "total_1_batch_ms": [
+          "cpu_green_gram"
+        ],
+        "total_16_batch_ms": [
+          "cpu_sparse_lu"
+        ]
+      }
+    }
+  ]
+}

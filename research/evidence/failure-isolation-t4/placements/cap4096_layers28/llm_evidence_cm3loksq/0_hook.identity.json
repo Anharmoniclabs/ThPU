@@ -1,0 +1,17 @@
+{
+  "pid": 27836,
+  "binaries": {
+    "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+    "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+    "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+    "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+    "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+  },
+  "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+  "execution": {
+    "GGML_CUDA_DISABLE_GRAPHS": "1",
+    "GGML_CUDA_DISABLE_FUSION": "1",
+    "THPU_HOOK_MODE": "on",
+    "THPU_HOOK_VALIDATE": null
+  }
+}

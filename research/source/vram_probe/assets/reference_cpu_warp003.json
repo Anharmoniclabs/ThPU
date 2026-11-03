@@ -1,0 +1,50 @@
+{
+  "model": "WARP-003 char LM",
+  "checkpoint_sha256": "00d5383d48af8886372cd239af3dcdaacdeee7d4a7ce324fd78a2b598a4d01f2",
+  "source_sha256": "82525102ad8188d15d06917f5dcbbaeb91cd526da77c64206771c8bfd8144dfe",
+  "requested_device": "cpu",
+  "input_source": "uniform random token IDs in [0, 30)",
+  "seed": 731,
+  "context": 48,
+  "batches": 8,
+  "batch_size": 4,
+  "warmup_batches": 2,
+  "token_ids_sha256": "271e4ecf52691cb3dc20e8698646d9aea7a7a51df200e077a4535f5709900c00",
+  "variants": [
+    {
+      "variant": "dense",
+      "device": "cpu",
+      "torch": "2.11.0+cpu",
+      "cuda_runtime": null,
+      "parameters": 115786,
+      "dtype": "torch.float32",
+      "live_after_model_load_bytes": null,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "median_forward_wall_ms_excluding_transfers": 1.744179499837628
+    },
+    {
+      "variant": "edge",
+      "device": "cpu",
+      "torch": "2.11.0+cpu",
+      "cuda_runtime": null,
+      "parameters": 115786,
+      "dtype": "torch.float32",
+      "live_after_model_load_bytes": null,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "median_forward_wall_ms_excluding_transfers": 2.19058749917167
+    }
+  ],
+  "metric_scope": "CUDA memory is the PyTorch allocator high-water mark from model placement through all forwards, including warmups. Process/driver memory is not sampled here.",
+  "max_abs_logit_error": 4.887580871582031e-06,
+  "worst_position_relative_logit_l2": 6.994818808268846e-07,
+  "top1_matches": 1536,
+  "positions": 1536,
+  "parity_tolerances": {
+    "max_abs_logit_error": 0.0001,
+    "worst_position_relative_logit_l2": 1e-05,
+    "top1_matches": "all"
+  },
+  "status": "parity_pass"
+}

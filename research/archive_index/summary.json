@@ -1,0 +1,21 @@
+{
+ "distinct_archives": 36,
+ "loose_collections": 9,
+ "original_zip_copies": 43,
+ "unique_preserved_objects": 912,
+ "transport_shards": 51,
+ "compressed_bytes": 404665108,
+ "exclusion_categories": {
+  "excluded_rebuild": 162
+ },
+ "member_categories": {
+  "trace": 319,
+  "report_or_text": 380,
+  "scores_or_numeric_data": 973,
+  "media": 48,
+  "nested_archive": 4,
+  "source": 293,
+  "excluded_rebuild": 162,
+  "other": 17
+ }
+}

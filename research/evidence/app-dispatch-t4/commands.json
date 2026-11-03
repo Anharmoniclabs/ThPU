@@ -1,0 +1,159 @@
+[
+  {
+    "stage": "dependencies",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "--disable-pip-version-check",
+      "install",
+      "numpy>=1.24",
+      "scipy>=1.12",
+      "pytest>=7",
+      "threadpoolctl>=3"
+    ]
+  },
+  {
+    "stage": "torch_probe",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import json, importlib.util\nif importlib.util.find_spec('torch'):\n import torch\n ok=torch.cuda.is_available()\n print(json.dumps(dict(torch=str(torch.__version__),gpu=(torch.cuda.get_device_name(0) if ok else None),\n    arch=(''.join(map(str,torch.cuda.get_device_capability(0))) if ok else None),cuda=torch.version.cuda)))\nelse: print(json.dumps(dict(torch=None,gpu=None,arch=None,cuda=None)))\n"
+    ]
+  },
+  {
+    "stage": "unit_checks",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "test_llm_run.py",
+      "attention/test_runtime.py"
+    ]
+  },
+  {
+    "stage": "compiled_rope",
+    "argv": [
+      "/usr/bin/python3",
+      "ggml_hook/test_host.py",
+      "--json",
+      "/content/thpu_application_journals/ThPU_DISPATCH_20261102T165022Z_ctaxjl13/compiled_rope.json"
+    ]
+  },
+  {
+    "stage": "stock_ffmpeg",
+    "argv": [
+      "/usr/bin/python3",
+      "graphics/run_graphics.py",
+      "--out",
+      "/content/thpu_application_journals/ThPU_DISPATCH_20261102T165022Z_ctaxjl13/ffmpeg"
+    ]
+  },
+  {
+    "stage": "scipy_cg",
+    "argv": [
+      "/usr/bin/python3",
+      "cap/run.py",
+      "--out",
+      "/content/thpu_application_journals/ThPU_DISPATCH_20261102T165022Z_ctaxjl13/denoising"
+    ]
+  },
+  {
+    "stage": "encoder_cpu",
+    "argv": [
+      "/usr/bin/python3",
+      "attention/application.py",
+      "--device",
+      "cpu",
+      "--out",
+      "/content/thpu_application_journals/ThPU_DISPATCH_20261102T165022Z_ctaxjl13/encoder"
+    ]
+  },
+  {
+    "stage": "encoder_cuda",
+    "argv": [
+      "/usr/bin/python3",
+      "attention/application.py",
+      "--device",
+      "cuda",
+      "--out",
+      "/content/thpu_application_journals/ThPU_DISPATCH_20261102T165022Z_ctaxjl13/encoder"
+    ]
+  },
+  {
+    "stage": "cuda-wheel-build",
+    "argv": [
+      "/usr/bin/python3",
+      "ggml_hook/build_hook.py",
+      "--work",
+      "/content/thpu_application_journals/build_cache/fd840e2ae9981beb23e8/thpu_build__ne2mlso/build",
+      "--cuda-arch",
+      "75"
+    ]
+  },
+  {
+    "stage": "binding-dependencies",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "diskcache",
+      "jinja2",
+      "typing-extensions"
+    ]
+  },
+  {
+    "stage": "install-verified-wheel",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "--no-deps",
+      "--target",
+      "/tmp/thpu_patched_binding_4z4k9zx6",
+      "/content/thpu_application_journals/build_cache/fd840e2ae9981beb23e8/llama_cpp_python-0.3.36-py3-none-linux_x86_64.whl"
+    ]
+  },
+  {
+    "stage": "verify-binding",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import sys, llama_cpp as lc; from pathlib import Path; assert Path(lc.__file__).resolve().is_relative_to(Path(sys.argv[1])); assert lc.__version__=='0.3.36'; lc.llama_backend_init(); assert lc.llama_supports_gpu_offload(); print(lc.__file__)",
+      "/tmp/thpu_patched_binding_4z4k9zx6"
+    ]
+  },
+  {
+    "stage": "hub_dependency",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "huggingface-hub>=0.25"
+    ]
+  },
+  {
+    "stage": "same_7b",
+    "argv": [
+      "/usr/bin/python3",
+      "llm_run.py",
+      "--model",
+      "/root/.cache/huggingface/hub/models--bartowski--DeepSeek-R1-Distill-Qwen-7B-GGUF/snapshots/361004151d4f4f6b446dc5e6d46fbf4422a80d5f/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+      "--out",
+      "/content/thpu_application_journals/ThPU_DISPATCH_20261102T165022Z_ctaxjl13/gguf/llm.json",
+      "--budgets-mib",
+      "0",
+      "8192",
+      "5120",
+      "4864",
+      "4096",
+      "2048",
+      "--layers",
+      "-1"
+    ]
+  }
+]

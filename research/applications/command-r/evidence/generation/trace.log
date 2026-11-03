@@ -1,0 +1,26 @@
+load: missing pre-tokenizer type, using: 'default'
+load:                                             
+load: ************************************        
+load: GENERATION QUALITY WILL BE DEGRADED!        
+load: CONSIDER REGENERATING THE MODEL             
+load: ************************************        
+load:                                             
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+Input: 1 token(s). Each token evaluation dispatches 7 matrix projection(s) to the emulated tile.
+Prompt token 1/1
+THPU_VPROJ mode=T name=blk.0.attn_q.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17343028 nonzero_before_control=8192 ms=3576.277210
+THPU_VPROJ mode=T name=blk.0.attn_v.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17006840 nonzero_before_control=8192 ms=3709.032790
+THPU_VPROJ mode=T name=blk.0.attn_k.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17321340 nonzero_before_control=8192 ms=3521.464649
+THPU_VPROJ mode=T name=blk.0.ffn_gate.weight width=8192 rows=22528 tokens=1 products=184549376 instructions=47041880 nonzero_before_control=22528 ms=9773.233974
+THPU_VPROJ mode=T name=blk.0.ffn_up.weight width=8192 rows=22528 tokens=1 products=184549376 instructions=47013432 nonzero_before_control=22528 ms=10413.356607
+THPU_VPROJ mode=T name=blk.0.ffn_down.weight width=22528 rows=8192 tokens=1 products=184549376 instructions=46382544 nonzero_before_control=8192 ms=10256.463286
+THPU_VPROJ mode=T name=blk.0.attn_output.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17189928 nonzero_before_control=8192 ms=3754.043882
+THPU_VPROJ mode=T name=blk.0.attn_q.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17406148 nonzero_before_control=8192 ms=3557.516385
+THPU_VPROJ mode=T name=blk.0.attn_v.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=16977188 nonzero_before_control=8192 ms=3514.370836
+THPU_VPROJ mode=T name=blk.0.attn_k.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17392448 nonzero_before_control=8192 ms=3361.615555
+THPU_VPROJ mode=T name=blk.0.ffn_gate.weight width=8192 rows=22528 tokens=1 products=184549376 instructions=46959788 nonzero_before_control=22528 ms=9220.930525
+THPU_VPROJ mode=T name=blk.0.ffn_up.weight width=8192 rows=22528 tokens=1 products=184549376 instructions=46922672 nonzero_before_control=22528 ms=9615.504209
+THPU_VPROJ mode=T name=blk.0.ffn_down.weight width=22528 rows=8192 tokens=1 products=184549376 instructions=46282784 nonzero_before_control=8192 ms=9731.345559
+THPU_VPROJ mode=T name=blk.0.attn_output.weight width=8192 rows=8192 tokens=1 products=67108864 instructions=17175052 nonzero_before_control=8192 ms=3694.503801
+
+Generated 2 token(s), evaluated 2 token(s), completed 14 ThPU projections in 96.98 seconds.

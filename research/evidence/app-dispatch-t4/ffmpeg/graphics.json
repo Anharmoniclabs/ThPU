@@ -1,0 +1,298 @@
+{
+  "application": "stock ffmpeg binary, unchanged",
+  "ffmpeg_sha256": "ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41",
+  "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "scope": "OpenCL program dispatched to restricted CPU software platform; OS cap is host virtual address space.",
+  "workload": "Two 64x64 grayscale frames filtered with 0.5*(L+0.5I)^(-1) on periodic grid.",
+  "input_sha256": "0202315c9bd6f9659f218ad5222599edd669ac5ed97623e5f7562fb3a055c96d",
+  "oracle_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+  "pixels": 8192,
+  "recognized_program_sha256": "a9790131748eb0d1ad53c89759f47fa001beed8d2031a39c1803a44a3989dbe5",
+  "tight_rlimit_as_mib": 512,
+  "roomy_rlimit_as_mib": 768,
+  "checks": {
+    "roomy_all_match": true,
+    "tight_fft_matches": true,
+    "tight_dense_real_alloc_failure": true,
+    "tight_ordinary_streamed_matches": true,
+    "without_platform_dispatch_fails": true,
+    "unknown_program_is_rejected": true
+  },
+  "passed": true,
+  "trials": [
+    {
+      "tag": "fft_calibration",
+      "mode": "fft",
+      "limit_mib": null,
+      "returncode": 0,
+      "bytes_produced": 8192,
+      "pixel_mismatch": 0,
+      "frame_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        },
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 1,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        }
+      ],
+      "successful_kernel_calls": 2,
+      "start_vm_kib": [
+        459860,
+        468056
+      ],
+      "allocation_denied": false
+    },
+    {
+      "tag": "roomy_fft",
+      "mode": "fft",
+      "limit_mib": 768,
+      "returncode": 0,
+      "bytes_produced": 8192,
+      "pixel_mismatch": 0,
+      "frame_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        },
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 1,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        }
+      ],
+      "successful_kernel_calls": 2,
+      "start_vm_kib": [
+        459860,
+        468056
+      ],
+      "allocation_denied": false
+    },
+    {
+      "tag": "roomy_dense",
+      "mode": "dense",
+      "limit_mib": 768,
+      "returncode": 0,
+      "bytes_produced": 8192,
+      "pixel_mismatch": 0,
+      "frame_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        },
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 1,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        }
+      ],
+      "successful_kernel_calls": 2,
+      "start_vm_kib": [
+        459860,
+        468056
+      ],
+      "allocation_denied": false
+    },
+    {
+      "tag": "roomy_streamed",
+      "mode": "streamed",
+      "limit_mib": 768,
+      "returncode": 0,
+      "bytes_produced": 8192,
+      "pixel_mismatch": 0,
+      "frame_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        },
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 1,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        }
+      ],
+      "successful_kernel_calls": 2,
+      "start_vm_kib": [
+        459860,
+        468056
+      ],
+      "allocation_denied": false
+    },
+    {
+      "tag": "tight_fft",
+      "mode": "fft",
+      "limit_mib": 512,
+      "returncode": 0,
+      "bytes_produced": 8192,
+      "pixel_mismatch": 0,
+      "frame_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        },
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 1,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        }
+      ],
+      "successful_kernel_calls": 2,
+      "start_vm_kib": [
+        394340,
+        402532
+      ],
+      "allocation_denied": false
+    },
+    {
+      "tag": "tight_dense",
+      "mode": "dense",
+      "limit_mib": 512,
+      "returncode": 251,
+      "bytes_produced": 0,
+      "pixel_mismatch": null,
+      "frame_sha256": null,
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": -6
+        }
+      ],
+      "successful_kernel_calls": 0,
+      "start_vm_kib": [
+        459860
+      ],
+      "allocation_denied": true
+    },
+    {
+      "tag": "tight_streamed",
+      "mode": "streamed",
+      "limit_mib": 512,
+      "returncode": 0,
+      "bytes_produced": 8192,
+      "pixel_mismatch": 0,
+      "frame_sha256": "f6b4db3e1d26fb8dd10f3be5f1a8b49579e3a4152e6ee492f7746bb7c117e1f9",
+      "traced_events": [
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 0,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        },
+        {
+          "api": "clEnqueueNDRangeKernel",
+          "kernel": "thpu_green",
+          "index": 1,
+          "global": [
+            64,
+            64
+          ],
+          "status": 0
+        }
+      ],
+      "successful_kernel_calls": 2,
+      "start_vm_kib": [
+        459860,
+        468056
+      ],
+      "allocation_denied": false
+    },
+    {
+      "tag": "no_runtime",
+      "mode": "fft",
+      "limit_mib": 768,
+      "returncode": 237,
+      "bytes_produced": 0,
+      "pixel_mismatch": null,
+      "frame_sha256": null,
+      "traced_events": [],
+      "successful_kernel_calls": 0,
+      "start_vm_kib": [],
+      "allocation_denied": false
+    },
+    {
+      "tag": "unknown_program",
+      "mode": "fft",
+      "limit_mib": 768,
+      "returncode": 251,
+      "bytes_produced": 0,
+      "pixel_mismatch": null,
+      "frame_sha256": null,
+      "traced_events": [],
+      "successful_kernel_calls": 0,
+      "start_vm_kib": [],
+      "allocation_denied": false
+    }
+  ]
+}

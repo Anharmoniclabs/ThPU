@@ -1,0 +1,18 @@
+{
+ "mode":"host-transfer", "perturbation":false,
+ "completed_swaps":87,
+ "draw_elements_calls":16907,
+ "eligible_draws":15507,
+ "transformed_draws":15507,
+ "transformed_vertices":1345886,
+ "transformed_indices":4066488,
+ "original_draws":1400,
+ "skipped_shape":0,
+ "skipped_state":0,
+ "skipped_orthographic":1400,
+ "skipped_frame_window":0,
+ "perturbed_draws":0,
+ "nontrivial_products":0,
+ "submitted_vertex_hash":"6d29b91a8dc36627",
+ "qmuls_by_tile":[0,0,0,0]
+}

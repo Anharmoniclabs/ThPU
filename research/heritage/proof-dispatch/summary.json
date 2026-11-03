@@ -1,0 +1,54 @@
+{
+  "algorithm": "per-(N,k) median calibration, held-out seeded verification",
+  "calibration_seeds": [
+    37,
+    71
+  ],
+  "heldout_seeds": [
+    113,
+    177
+  ],
+  "repeats": 3,
+  "rhs": 4,
+  "shift": 0.5,
+  "thread_count": 1,
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "processor": ""
+  },
+  "methods": {
+    "256:0": "green",
+    "256:4": "green",
+    "256:16": "green",
+    "256:64": "green",
+    "256:128": "lu",
+    "1024:0": "green",
+    "1024:4": "green",
+    "1024:16": "green",
+    "1024:64": "green",
+    "1024:128": "green"
+  },
+  "heldout_cases": 20,
+  "heldout_total_ms": {
+    "always_lu": 71.539668,
+    "always_green": 18.817096,
+    "dispatched": 17.708234,
+    "oracle_lower_bound": 17.708234
+  },
+  "aggregate_speedup_vs_always_lu": 4.039909795635183,
+  "aggregate_speedup_vs_always_green": 1.0626184406643824,
+  "oracle_gap": 1.0,
+  "heldout_wins_vs_lu": 18,
+  "heldout_losses_vs_lu": 0,
+  "max_rel_error": 7.783847123488484e-16,
+  "max_residual": 6.743507740135756e-16,
+  "limitations": [
+    "CPU-only; not GPU or CUDA",
+    "calibration cost not amortized here",
+    "fixed shift and RHS count",
+    "regular 2D torus with known coordinates",
+    "coarse grid of edit counts; no generalization guarantee"
+  ]
+}

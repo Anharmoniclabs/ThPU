@@ -1,0 +1,8 @@
+{
+  "build_key": "3cb11f9a4fa9dd3907908471c0cdf71974c83eb7a2c9422656677e8bc1afe627",
+  "verilator": "rev UNKNOWN.REV",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "library": "/tmp/thpu-notebook-play/anharmonic_thpu_3b_v1/run_sjfcic3n/src/hardware/topogpu/build/native/3cb11f9a4fa9dd390790/libtgpu_host.so",
+  "rtl_top": "tgpu_compute_tile",
+  "native": true
+}

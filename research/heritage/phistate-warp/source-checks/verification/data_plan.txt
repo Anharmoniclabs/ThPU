@@ -1,0 +1,4 @@
+{'chat_first': 2366, 'chat_followup': 1845, 'support': 24156, 'python': 526, 'math': 6873, 'paired_arithmetic': 256, 'paired_grounded': 256, 'paired_string': 256, 'paired_code': 256, 'history_lab': 480, 'raw_code': 100095, 'raw_general': 63331}
+[('dev', 'fa20a021f17353b4dee8088df88f8ff43b4e92b258f7d8c21cfd5715bf051d7d'), ('final', '918fd6a2520c6c013eb8288cd81f425d1330f4880ea0858fd1d70d83ae8aa2de')]
+balanced 3072 Counter({'chat_followup': 576, 'chat_first': 384, 'raw_code': 288, 'raw_general': 288, 'math': 192, 'paired_string': 192, 'python': 192, 'paired_code': 192, 'support': 192, 'paired_arithmetic': 192, 'history_lab': 192, 'paired_grounded': 192})
+coverage 200696 Counter({'raw_code': 100095, 'raw_general': 63331, 'support': 24156, 'math': 6873, 'chat_first': 2366, 'chat_followup': 1845, 'python': 526, 'history_lab': 480, 'paired_arithmetic': 256, 'paired_code': 256, 'paired_string': 256, 'paired_grounded': 256})

@@ -1,0 +1,8 @@
+{
+ "frames_across_modes": 840,
+ "unique_frame_hashes": 840,
+ "uncompressed_frame_bytes": 258048000,
+ "compressed_frame_bytes": 33541691,
+ "shard_count": 9,
+ "other_file_count": 70
+}

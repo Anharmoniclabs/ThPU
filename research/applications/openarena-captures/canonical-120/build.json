@@ -1,0 +1,13 @@
+{
+  "engine": "/tmp/otc-game/sysroot/usr/lib/ioquake3/ioquake3",
+  "engine_sha256": "0183dde7d1be3a7bcd4e7e34c3f9e891fff85e6903f530b7d0db3414dc277220",
+  "renderer": "/tmp/otc-game/sysroot/usr/lib/ioquake3/renderer_opengl1_x86_64.so",
+  "renderer_sha256": "41855f6036a839604d97aea2e65bc9f0d34a4436cbe07b8da2f9447dd3786637",
+  "demo_archive": "/tmp/otc-game/sysroot/usr/lib/openarena/baseoa/pak6-patch088.pk3",
+  "demo_archive_sha256": "e98d5f27b4d7d9704c6b53a74e50a8b3854d9938328d3aca9cda9bbad4abdba3",
+  "emulator_sha256": "12aac7754a1dcb1c93e12f57ffa254e35f95f72c112364f68fcdbad2b3988a98",
+  "driver": "/tmp/otc-standalone-pack/nb/game_b1suwozs/build/libthpu_gl.so",
+  "capture": "/tmp/otc-standalone-pack/nb/game_b1suwozs/build/libthpu_capture.so",
+  "sysroot": "/tmp/otc-game/sysroot",
+  "mode": "CPU-hosted four-tile functional instruction emulation"
+}

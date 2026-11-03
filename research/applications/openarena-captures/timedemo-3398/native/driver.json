@@ -1,0 +1,18 @@
+{
+ "mode":"native", "perturbation":false,
+ "completed_swaps":3436,
+ "draw_elements_calls":1327471,
+ "eligible_draws":1276752,
+ "transformed_draws":0,
+ "transformed_vertices":0,
+ "transformed_indices":0,
+ "original_draws":1327471,
+ "skipped_shape":0,
+ "skipped_state":0,
+ "skipped_orthographic":50719,
+ "skipped_frame_window":0,
+ "perturbed_draws":0,
+ "nontrivial_products":0,
+ "submitted_vertex_hash":"14650fb0739d0383",
+ "qmuls_by_tile":[0,0,0,0]
+}

@@ -1,0 +1,3 @@
+4096 MiB / 28 GPU layers: {'stock': 'device_allocation_failed', 'native_optimized': 'device_allocation_failed', 'hook': 'device_allocation_failed'}
+4096 MiB / 24 GPU layers: {'stock': 'ok', 'native_optimized': 'ok', 'hook': 'ok'}
+2048 MiB / 12 GPU layers: {'stock': 'device_allocation_failed', 'native_optimized': 'device_allocation_failed', 'hook': 'device_allocation_failed'}

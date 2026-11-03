@@ -1,0 +1,18 @@
+{
+  "backend": "NumPy on CPU, two forward transcriptions. No PyTorch replay.",
+  "checkpoint_sha256": "00d5383d48af8886372cd239af3dcdaacdeee7d4a7ce324fd78a2b598a4d01f2",
+  "parameters": 115786,
+  "saved_device": "cpu",
+  "side": 4,
+  "width": 64,
+  "groups": 4,
+  "layers": 2,
+  "heads": 4,
+  "context": 48,
+  "vocab": 30,
+  "cases": 40,
+  "tokens": 1155,
+  "same_token_argmax": 1155,
+  "max_abs_logit_diff": 6.67572021484375e-06,
+  "max_relative_l2_logit_diff": 2.952842237391451e-07
+}

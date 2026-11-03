@@ -1,0 +1,42 @@
+{
+  "python_packages": {
+    "state": "completed",
+    "detail": ""
+  },
+  "harness_unit_tests": {
+    "state": "completed",
+    "detail": ""
+  },
+  "compiled_host_operation": {
+    "state": "completed",
+    "detail": ""
+  },
+  "stock_ffmpeg_dispatch": {
+    "state": "completed",
+    "detail": ""
+  },
+  "scipy_green_gram": {
+    "state": "completed",
+    "detail": ""
+  },
+  "stock_encoder_cpu": {
+    "state": "completed",
+    "detail": ""
+  },
+  "stock_encoder_cuda": {
+    "state": "completed",
+    "detail": ""
+  },
+  "patched_binding": {
+    "state": "completed",
+    "detail": ""
+  },
+  "same_7b_checkpoint": {
+    "state": "failed",
+    "detail": "same_7b exited 1. native MiB stock: ok\nnative MiB native_optimized: ok\nnative MiB hook: ok\nnative MiB validation: ok\n8192 MiB stock: ok\n8192 MiB native_optimized: ok\n8192 MiB hook: ok\n5120 MiB stock: ok\n5120 MiB native_optimized: ok\n5120 MiB hook: ok\n4864 MiB stock: ok\n4864 MiB native_optimized: ok\n4864 MiB hook: ok\n4096 MiB stock: device_allocation_failed\n4096 MiB native_optimized: device_allocation_failed\n4096 MiB hook: device_allocation_failed\n2048 MiB stock: device_allocation_failed\n2048 MiB native_optimized: device_allocation_failed\n2048 MiB hook: device_allocation_failed\n"
+  },
+  "optional_hf_7b": {
+    "state": "skipped",
+    "detail": "disabled or CUDA unavailable"
+  }
+}

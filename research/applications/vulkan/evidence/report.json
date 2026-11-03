@@ -1,0 +1,294 @@
+{
+  "reference": {
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "width": 64,
+    "height": 64,
+    "triangles": 7,
+    "draw_calls": 1
+  },
+  "reference_rgba_sha256": "b7d584256c7c6b9da4d2ea8a5d992539c50929b97298babfa4991456e51c2f19",
+  "runs": [
+    {
+      "client": {
+        "device": "AnharmonicLabs ThPU four-tile emulator (experimental offscreen subset)",
+        "width": 64,
+        "height": 64,
+        "triangles": 7,
+        "draw_calls": 1
+      },
+      "map": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "draw_count": 1,
+      "tiles": [
+        {
+          "candidate_samples": 668,
+          "covered_samples": 208,
+          "edge_qmuls": 3340,
+          "shade_qmuls": 624,
+          "mmio_completed": 3964
+        },
+        {
+          "candidate_samples": 640,
+          "covered_samples": 218,
+          "edge_qmuls": 3200,
+          "shade_qmuls": 654,
+          "mmio_completed": 3854
+        },
+        {
+          "candidate_samples": 1108,
+          "covered_samples": 560,
+          "edge_qmuls": 5540,
+          "shade_qmuls": 1680,
+          "mmio_completed": 7220
+        },
+        {
+          "candidate_samples": 1472,
+          "covered_samples": 936,
+          "edge_qmuls": 7360,
+          "shade_qmuls": 2808,
+          "mmio_completed": 10168
+        }
+      ],
+      "trace": [
+        {
+          "transport": "rtl-emulator",
+          "vertices": 21,
+          "map": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tiles": [
+            {
+              "id": 0,
+              "candidate_samples": 668,
+              "covered_samples": 208,
+              "edge_qmuls": 3340,
+              "shade_qmuls": 624,
+              "mmio_completed": 3964
+            },
+            {
+              "id": 1,
+              "candidate_samples": 640,
+              "covered_samples": 218,
+              "edge_qmuls": 3200,
+              "shade_qmuls": 654,
+              "mmio_completed": 3854
+            },
+            {
+              "id": 2,
+              "candidate_samples": 1108,
+              "covered_samples": 560,
+              "edge_qmuls": 5540,
+              "shade_qmuls": 1680,
+              "mmio_completed": 7220
+            },
+            {
+              "id": 3,
+              "candidate_samples": 1472,
+              "covered_samples": 936,
+              "edge_qmuls": 7360,
+              "shade_qmuls": 2808,
+              "mmio_completed": 10168
+            }
+          ]
+        }
+      ],
+      "rgba_sha256": "27f4493b0f03c6a4c8ccc692fc4e1544139786ba27dc6919eef53367a4744812",
+      "vs_mesa": {
+        "covered_pixels": 1431,
+        "total_pixels": 4096,
+        "different_pixels": 3,
+        "max_channel_delta": 1,
+        "coverage_exact": true
+      }
+    },
+    {
+      "client": {
+        "device": "AnharmonicLabs ThPU four-tile emulator (experimental offscreen subset)",
+        "width": 64,
+        "height": 64,
+        "triangles": 7,
+        "draw_calls": 1
+      },
+      "map": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "draw_count": 1,
+      "tiles": [
+        {
+          "candidate_samples": 640,
+          "covered_samples": 218,
+          "edge_qmuls": 3200,
+          "shade_qmuls": 654,
+          "mmio_completed": 3854
+        },
+        {
+          "candidate_samples": 1472,
+          "covered_samples": 936,
+          "edge_qmuls": 7360,
+          "shade_qmuls": 2808,
+          "mmio_completed": 10168
+        },
+        {
+          "candidate_samples": 668,
+          "covered_samples": 208,
+          "edge_qmuls": 3340,
+          "shade_qmuls": 624,
+          "mmio_completed": 3964
+        },
+        {
+          "candidate_samples": 1108,
+          "covered_samples": 560,
+          "edge_qmuls": 5540,
+          "shade_qmuls": 1680,
+          "mmio_completed": 7220
+        }
+      ],
+      "trace": [
+        {
+          "transport": "rtl-emulator",
+          "vertices": 21,
+          "map": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "tiles": [
+            {
+              "id": 0,
+              "candidate_samples": 640,
+              "covered_samples": 218,
+              "edge_qmuls": 3200,
+              "shade_qmuls": 654,
+              "mmio_completed": 3854
+            },
+            {
+              "id": 1,
+              "candidate_samples": 1472,
+              "covered_samples": 936,
+              "edge_qmuls": 7360,
+              "shade_qmuls": 2808,
+              "mmio_completed": 10168
+            },
+            {
+              "id": 2,
+              "candidate_samples": 668,
+              "covered_samples": 208,
+              "edge_qmuls": 3340,
+              "shade_qmuls": 624,
+              "mmio_completed": 3964
+            },
+            {
+              "id": 3,
+              "candidate_samples": 1108,
+              "covered_samples": 560,
+              "edge_qmuls": 5540,
+              "shade_qmuls": 1680,
+              "mmio_completed": 7220
+            }
+          ]
+        }
+      ],
+      "rgba_sha256": "27f4493b0f03c6a4c8ccc692fc4e1544139786ba27dc6919eef53367a4744812",
+      "vs_mesa": {
+        "covered_pixels": 1431,
+        "total_pixels": 4096,
+        "different_pixels": 3,
+        "max_channel_delta": 1,
+        "coverage_exact": true
+      }
+    }
+  ],
+  "alternate_shader": {
+    "reference": {
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "width": 64,
+      "height": 64,
+      "triangles": 7,
+      "draw_calls": 1
+    },
+    "client": {
+      "device": "AnharmonicLabs ThPU four-tile emulator (experimental offscreen subset)",
+      "width": 64,
+      "height": 64,
+      "triangles": 7,
+      "draw_calls": 1
+    },
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tiles": [
+      {
+        "candidate_samples": 668,
+        "covered_samples": 208,
+        "edge_qmuls": 3340,
+        "shade_qmuls": 624,
+        "mmio_completed": 3964
+      },
+      {
+        "candidate_samples": 640,
+        "covered_samples": 218,
+        "edge_qmuls": 3200,
+        "shade_qmuls": 654,
+        "mmio_completed": 3854
+      },
+      {
+        "candidate_samples": 1108,
+        "covered_samples": 560,
+        "edge_qmuls": 5540,
+        "shade_qmuls": 1680,
+        "mmio_completed": 7220
+      },
+      {
+        "candidate_samples": 1472,
+        "covered_samples": 936,
+        "edge_qmuls": 7360,
+        "shade_qmuls": 2808,
+        "mmio_completed": 10168
+      }
+    ],
+    "rgba_sha256": "0b53530ea97a9a02f166efbeaf32d9e4637ac26f3c8e67787d5f94c6af833de5",
+    "vs_mesa": {
+      "covered_pixels": 1431,
+      "total_pixels": 4096,
+      "different_pixels": 11,
+      "max_channel_delta": 1,
+      "coverage_exact": true
+    }
+  },
+  "rejected_shader": {
+    "rejected": true,
+    "stage": "pipeline",
+    "result": -8
+  },
+  "scope": "Experimental offscreen subset. Four addressed RTL tile endpoints in software emulation.",
+  "fabric_library_sha256": "57ad1e8e7d0c684a6bbe3bba2fd30d6ff70f5d381abbaec02df5c17d407d1119",
+  "icd_library_sha256": "389ef87666e910460128530717793a715a3d1bfe2abd0c72afebe90712f17242",
+  "tile_origin": {
+    "repo": "Anharmoniclabs/ThPU",
+    "commit": "b843cb324db8c1a8680a6f87a6687491d9fcdf60",
+    "license_note": "No root LICENSE, LICENSE.md, LICENSE.txt, or COPYING was present at this commit in the checked paths. No new license is assigned. Original source headers preserved.",
+    "git_blob_sha1": {
+      "host/native/tgpu_host.cpp": "3143faedaa9b2d0e55f8da8ade15fccb59101b85",
+      "host/native/tgpu_host.h": "34c16c60bd970edf85fb4963ce2bda81fdb7facb",
+      "host/rtl_jit.py": "49efac1d2ffc2640666a51c084275b8c7e90c434",
+      "rtl/tgpu_compute_tile.sv": "ba148d83b9576d5b5de1fe0dfc6e182af4b17cdc",
+      "rtl/tgpu_alu.sv": "367f5923d41171de0967cb69d18dedb530200a19",
+      "rtl/tgpu_decoder.sv": "838d643aba00b23da8485d09e93f2ae9d5ab3c2c",
+      "rtl/tgpu_graph_accum.sv": "546fd557ef8aacf7214f8f91a473f1ffb7c4df18"
+    }
+  }
+}

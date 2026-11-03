@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "cases": 64,
+  "pixels_compared": 256,
+  "all_outputs_identical": true,
+  "arithmetic": "identical STENCIL4 Q1.15",
+  "direct": {
+    "cycles_per_2x2_image": 33,
+    "neighbor_packets": 8,
+    "interconnect_bytes": 32,
+    "shared_neighbor_reads": 0,
+    "shared_neighbor_bytes": 0,
+    "implementation": "four real RTL routers, four local SRAMs, four compute tiles, serialized schedule"
+  },
+  "shared": {
+    "cycles_per_2x2_image": 36,
+    "shared_reads_total": 12,
+    "shared_writes_total": 8,
+    "shared_data_bytes_total": 40,
+    "neighbor_read_bytes": 16,
+    "implementation": "one single-ported RTL SRAM, four identical compute tiles"
+  },
+  "cycle_difference_shared_minus_direct": 3,
+  "direct_cycle_reduction_percent": 8.333333333333334,
+  "topology_advantage_observed": true,
+  "interpretation": "A positive cycle difference favors direct neighbor routing. A nonpositive value means this serialized router schedule did not beat the shared-memory baseline.",
+  "cases_file": "fabric_cases.json"
+}

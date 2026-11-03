@@ -1,0 +1,33 @@
+{
+  "status": "RTL bus validation and FPGA technology synthesis completed",
+  "hardware_execution": false,
+  "target": "Xilinx 7-series (xc7), out-of-context, no place-and-route or board timing",
+  "four_original_tiles": "Yosys hierarchy assertion requires exactly four tgpu_compute_tile instances inside thpu_fabric4",
+  "synthesis_tool": "Yosys 0.33 (git sha1 2584903a060)",
+  "top": "thpu_axi_lite",
+  "primitives": {
+    "CARRY4": 824,
+    "DSP48E1": 20,
+    "FDCE": 1251,
+    "INV": 2370,
+    "LUT1": 3,
+    "LUT2": 706,
+    "LUT3": 1051,
+    "LUT4": 177,
+    "LUT5": 243,
+    "LUT6": 950,
+    "MUXF7": 176,
+    "MUXF8": 27
+  },
+  "rtl_input_sha256": {
+    "tgpu_decoder.sv": "f900154490568c47e37abe3c7a4a53a00701fa5f80beec7bec40d0e2da9fe85b",
+    "tgpu_compute_tile.sv": "4ae3800bb25fd82196237cc908d72ba186a04890c6f8a369687b1cfea7ebb868",
+    "tgpu_graph_accum.sv": "f726853e35349f397570d0ac65faf5fa9c3a17b5889a9418b2af39c2db68e089",
+    "tgpu_alu.sv": "34c60d1da0146c81fb09afd23e8995e8d2ff2739e69ce32b2ac1b10db7858d8b",
+    "thpu_fabric4.sv": "856d3776acbbf6563f88df2c10155c101e43a045623d85521284a9860ca90a17",
+    "thpu_axi_lite.sv": "abd37e8179cbf86fab21c25c6bafd26311114e8a7eacfa20f7d56811755debf5"
+  },
+  "axi_result": "AXI4-Lite test passed, four banks, split/simultaneous channels, stalled B/R, strobe rejection, address errors, signatures and tile results.",
+  "register_tests": "512 routed cases; completion counters [133, 116, 121, 102] ; invalid physical selection rejected",
+  "reproduce": "bash hwqa/check.sh tile /tmp/thpu-bus-check"
+}

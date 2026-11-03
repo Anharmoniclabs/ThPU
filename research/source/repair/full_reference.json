@@ -1,0 +1,151 @@
+{
+  "logit_sha256": "c58237988602ab0c81c374d0e4a5ebb11f500c06961b48fd3c4271c16adec3ac",
+  "checkpoint_sha256": "731ece8d06dc7eda6f6572997feb9ee1258db0784827e642909d9b565641937b",
+  "prompts": [
+    {
+      "name": "explanation",
+      "prompt_token_ids": [
+        151646,
+        840,
+        20772,
+        304,
+        1378,
+        22870,
+        3170,
+        10901,
+        2297,
+        1894,
+        304,
+        41674,
+        13
+      ],
+      "forced_token_ids": [
+        1634,
+        52021,
+        2805,
+        724,
+        11,
+        10901
+      ],
+      "greedy_token_ids": [
+        6771,
+        825,
+        11652,
+        387,
+        911,
+        279,
+        43125,
+        315,
+        3100,
+        323,
+        279,
+        1008
+      ],
+      "greedy_text": " Let one sentence be about the absorption of light and the other",
+      "ttft_seconds": 0.11980938600027002,
+      "decode_seconds": 0.33280385999978535,
+      "decode_tokens_per_second": 33.052501254063266
+    },
+    {
+      "name": "arithmetic",
+      "prompt_token_ids": [
+        151646,
+        32,
+        3745,
+        5610,
+        3040,
+        2518,
+        22601,
+        323,
+        2326,
+        6303,
+        22601,
+        13,
+        2585,
+        1657,
+        22601,
+        525,
+        1052,
+        30
+      ],
+      "forced_token_ids": [
+        2619,
+        525,
+        8094,
+        22601,
+        304,
+        279
+      ],
+      "greedy_token_ids": [
+        2014,
+        1477,
+        279,
+        2790,
+        1372,
+        315,
+        22601,
+        11,
+        358,
+        1184,
+        311,
+        912
+      ],
+      "greedy_text": " To find the total number of pens, I need to add",
+      "ttft_seconds": 0.12196321700002954,
+      "decode_seconds": 0.25968648800017036,
+      "decode_tokens_per_second": 42.35876916319491
+    },
+    {
+      "name": "code",
+      "prompt_token_ids": [
+        151646,
+        7812,
+        264,
+        13027,
+        7493,
+        429,
+        4675,
+        279,
+        1537,
+        1509,
+        304,
+        264,
+        1140,
+        6941,
+        3589,
+        13
+      ],
+      "forced_token_ids": [
+        576,
+        7493,
+        374,
+        3589,
+        7609,
+        16
+      ],
+      "greedy_token_ids": [
+        21,
+        13,
+        16,
+        13,
+        16,
+        13,
+        16,
+        13,
+        16,
+        13,
+        16,
+        13
+      ],
+      "greedy_text": "6.1.1.1.1.1.",
+      "ttft_seconds": 0.04863077100026203,
+      "decode_seconds": 0.257307591999961,
+      "decode_tokens_per_second": 42.75039035770723
+    }
+  ],
+  "wheel": {
+    "file": "llama_cpp_python-0.3.36-py3-none-linux_x86_64.whl",
+    "sha256": "5353b86526a12f8129beb97c5d964d931c89fbbc8766f6d18d43934669541060",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n"
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "model": "random tiny Qwen2",
+  "revision": null,
+  "tokens": 55,
+  "quality_thresholds": {
+    "max_relative_l2": 2e-05,
+    "max_mean_nll_delta_nats": 2e-05,
+    "min_argmax_agreement": 1.0
+  },
+  "budgets": [
+    {
+      "budget_mib": 0,
+      "rows": [
+        {
+          "status": "completed",
+          "phase": "complete",
+          "mode": "math",
+          "device": "cpu",
+          "torch": "2.11.0+cpu",
+          "transformers": "4.57.6",
+          "load_seconds": 0.06030673700115585,
+          "state_sha256": "85bcc846a77f3b0259239dfe007bf017cecab06a54768b37d56b312bbe6bd61c",
+          "input_sha256": "6916b4db8b76f3c03424c85cab1e2a1cb79b609d2227402a62ca84ca224e3867",
+          "forward_seconds": 0.0033288380000158213,
+          "dtype": "torch.float32",
+          "positions": [
+            0,
+            2,
+            4,
+            6,
+            9,
+            11,
+            13,
+            16,
+            18,
+            20,
+            23,
+            25,
+            27,
+            29,
+            32,
+            34,
+            36,
+            39,
+            41,
+            43,
+            46,
+            48,
+            50,
+            53
+          ],
+          "teacher_next_ids": [
+            180,
+            170,
+            17,
+            180,
+            206,
+            243,
+            56,
+            47,
+            27,
+            218,
+            222,
+            120,
+            179,
+            212,
+            72,
+            181,
+            16,
+            66,
+            38,
+            64,
+            255,
+            197,
+            1,
+            97
+          ],
+          "top_ids": [
+            120,
+            79,
+            174,
+            252,
+            253,
+            36,
+            240,
+            83,
+            83,
+            250,
+            83,
+            215,
+            142,
+            215,
+            240,
+            241,
+            169,
+            32,
+            74,
+            123,
+            97,
+            31,
+            7,
+            3
+          ],
+          "interception": {
+            "mode": "math",
+            "q_tile": 8,
+            "k_tile": 16,
+            "calls": 2,
+            "trace": [
+              {
+                "device": "cpu",
+                "dtype": "torch.float32",
+                "q": [
+                  1,
+                  4,
+                  55,
+                  16
+                ],
+                "k": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "v": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "is_causal": true,
+                "enable_gqa": true,
+                "dropout_p": 0.0,
+                "status": "ok",
+                "supplied_mask": null
+              },
+              {
+                "device": "cpu",
+                "dtype": "torch.float32",
+                "q": [
+                  1,
+                  4,
+                  55,
+                  16
+                ],
+                "k": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "v": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "is_causal": true,
+                "enable_gqa": true,
+                "dropout_p": 0.0,
+                "status": "ok",
+                "supplied_mask": null
+              }
+            ]
+          },
+          "parity": {
+            "relative_logits_l2": 0.0,
+            "max_abs_logits": 0.0,
+            "mean_abs_teacher_nll_delta_nats": 0.0,
+            "mean_teacher_nll_nats": 5.546742640192612,
+            "reference_mean_teacher_nll_nats": 5.546742640192612,
+            "argmax_agreement": 1.0,
+            "pass": true
+          },
+          "forward_time_vs_roomy_math": 1.0
+        },
+        {
+          "status": "completed",
+          "phase": "complete",
+          "mode": "native",
+          "device": "cpu",
+          "torch": "2.11.0+cpu",
+          "transformers": "4.57.6",
+          "load_seconds": 0.07452595200084033,
+          "state_sha256": "85bcc846a77f3b0259239dfe007bf017cecab06a54768b37d56b312bbe6bd61c",
+          "input_sha256": "6916b4db8b76f3c03424c85cab1e2a1cb79b609d2227402a62ca84ca224e3867",
+          "forward_seconds": 0.0029089929994370323,
+          "dtype": "torch.float32",
+          "positions": [
+            0,
+            2,
+            4,
+            6,
+            9,
+            11,
+            13,
+            16,
+            18,
+            20,
+            23,
+            25,
+            27,
+            29,
+            32,
+            34,
+            36,
+            39,
+            41,
+            43,
+            46,
+            48,
+            50,
+            53
+          ],
+          "teacher_next_ids": [
+            180,
+            170,
+            17,
+            180,
+            206,
+            243,
+            56,
+            47,
+            27,
+            218,
+            222,
+            120,
+            179,
+            212,
+            72,
+            181,
+            16,
+            66,
+            38,
+            64,
+            255,
+            197,
+            1,
+            97
+          ],
+          "top_ids": [
+            120,
+            79,
+            174,
+            252,
+            253,
+            36,
+            240,
+            83,
+            83,
+            250,
+            83,
+            215,
+            142,
+            215,
+            240,
+            241,
+            169,
+            32,
+            74,
+            123,
+            97,
+            31,
+            7,
+            3
+          ],
+          "interception": {
+            "mode": "native",
+            "q_tile": 8,
+            "k_tile": 16,
+            "calls": 2,
+            "trace": [
+              {
+                "device": "cpu",
+                "dtype": "torch.float32",
+                "q": [
+                  1,
+                  4,
+                  55,
+                  16
+                ],
+                "k": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "v": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "is_causal": true,
+                "enable_gqa": true,
+                "dropout_p": 0.0,
+                "status": "ok",
+                "supplied_mask": null
+              },
+              {
+                "device": "cpu",
+                "dtype": "torch.float32",
+                "q": [
+                  1,
+                  4,
+                  55,
+                  16
+                ],
+                "k": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "v": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "is_causal": true,
+                "enable_gqa": true,
+                "dropout_p": 0.0,
+                "status": "ok",
+                "supplied_mask": null
+              }
+            ]
+          },
+          "parity": {
+            "relative_logits_l2": 1.8662337132391468e-07,
+            "max_abs_logits": 1.4901161193847656e-07,
+            "mean_abs_teacher_nll_delta_nats": 2.1984886540889665e-08,
+            "mean_teacher_nll_nats": 5.546742647075106,
+            "reference_mean_teacher_nll_nats": 5.546742640192612,
+            "argmax_agreement": 1.0,
+            "pass": true
+          },
+          "forward_time_vs_roomy_math": 0.8738764095528849
+        },
+        {
+          "status": "completed",
+          "phase": "complete",
+          "mode": "tiled",
+          "device": "cpu",
+          "torch": "2.11.0+cpu",
+          "transformers": "4.57.6",
+          "load_seconds": 0.08044226499987417,
+          "state_sha256": "85bcc846a77f3b0259239dfe007bf017cecab06a54768b37d56b312bbe6bd61c",
+          "input_sha256": "6916b4db8b76f3c03424c85cab1e2a1cb79b609d2227402a62ca84ca224e3867",
+          "forward_seconds": 0.007636971999090747,
+          "dtype": "torch.float32",
+          "positions": [
+            0,
+            2,
+            4,
+            6,
+            9,
+            11,
+            13,
+            16,
+            18,
+            20,
+            23,
+            25,
+            27,
+            29,
+            32,
+            34,
+            36,
+            39,
+            41,
+            43,
+            46,
+            48,
+            50,
+            53
+          ],
+          "teacher_next_ids": [
+            180,
+            170,
+            17,
+            180,
+            206,
+            243,
+            56,
+            47,
+            27,
+            218,
+            222,
+            120,
+            179,
+            212,
+            72,
+            181,
+            16,
+            66,
+            38,
+            64,
+            255,
+            197,
+            1,
+            97
+          ],
+          "top_ids": [
+            120,
+            79,
+            174,
+            252,
+            253,
+            36,
+            240,
+            83,
+            83,
+            250,
+            83,
+            215,
+            142,
+            215,
+            240,
+            241,
+            169,
+            32,
+            74,
+            123,
+            97,
+            31,
+            7,
+            3
+          ],
+          "interception": {
+            "mode": "tiled",
+            "q_tile": 8,
+            "k_tile": 16,
+            "calls": 2,
+            "trace": [
+              {
+                "device": "cpu",
+                "dtype": "torch.float32",
+                "q": [
+                  1,
+                  4,
+                  55,
+                  16
+                ],
+                "k": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "v": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "is_causal": true,
+                "enable_gqa": true,
+                "dropout_p": 0.0,
+                "status": "ok",
+                "supplied_mask": null,
+                "mask": "causal_upper_left",
+                "causal_offset": 0,
+                "visited_tiles": 16,
+                "skipped_tiles": 12,
+                "max_score_tile_elements": 512,
+                "conceptual_score_elements": 12100
+              },
+              {
+                "device": "cpu",
+                "dtype": "torch.float32",
+                "q": [
+                  1,
+                  4,
+                  55,
+                  16
+                ],
+                "k": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "v": [
+                  1,
+                  2,
+                  55,
+                  16
+                ],
+                "is_causal": true,
+                "enable_gqa": true,
+                "dropout_p": 0.0,
+                "status": "ok",
+                "supplied_mask": null,
+                "mask": "causal_upper_left",
+                "causal_offset": 0,
+                "visited_tiles": 16,
+                "skipped_tiles": 12,
+                "max_score_tile_elements": 512,
+                "conceptual_score_elements": 12100
+              }
+            ]
+          },
+          "parity": {
+            "relative_logits_l2": 1.9456002797150318e-07,
+            "max_abs_logits": 1.4901161193847656e-07,
+            "mean_abs_teacher_nll_delta_nats": 2.5530213091743786e-08,
+            "mean_teacher_nll_nats": 5.546742642944639,
+            "reference_mean_teacher_nll_nats": 5.546742640192612,
+            "argmax_agreement": 1.0,
+            "pass": true
+          },
+          "forward_time_vs_roomy_math": 2.2941855383333314
+        }
+      ],
+      "reservation": {
+        "method": "native_capacity"
+      }
+    }
+  ],
+  "verified": true,
+  "scope": "teacher-forced, single prefill, sampled positions; no KV cache, generation, or GGUF comparison"
+}

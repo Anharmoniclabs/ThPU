@@ -1,0 +1,14 @@
+{
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "tokens": 1024,
+  "quality_thresholds": {
+    "max_relative_l2": 0.015,
+    "max_mean_nll_delta_nats": 0.075,
+    "min_argmax_agreement": 0.9
+  },
+  "budgets": [],
+  "verified": false,
+  "scope": "teacher-forced, single prefill, sampled positions; no KV cache, generation, or GGUF comparison",
+  "error": "RuntimeError('CUDA/Transformers/NF4 preflight failed: one visible CUDA device required\\n')"
+}

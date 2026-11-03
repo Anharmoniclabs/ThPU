@@ -1,0 +1,50 @@
+{
+  "count": 4096,
+  "maxima": {
+    "implicit_relative_error": {
+      "value": 6.242340884129294e-16,
+      "case": {
+        "side": 4,
+        "k": 4,
+        "seed": 920
+      }
+    },
+    "implicit_relative_residual": {
+      "value": 7.820243966067267e-16,
+      "case": {
+        "side": 4,
+        "k": 4,
+        "seed": 414
+      }
+    },
+    "explicit_relative_error": {
+      "value": 6.976911469576755e-16,
+      "case": {
+        "side": 4,
+        "k": 4,
+        "seed": 920
+      }
+    },
+    "implicit_gram_max_delta": {
+      "value": 5.551115123125783e-17,
+      "case": {
+        "side": 4,
+        "k": 4,
+        "seed": 1
+      }
+    }
+  },
+  "seed_start": 0,
+  "seed_count": 2048,
+  "sides": [
+    4
+  ],
+  "defects": [
+    0,
+    4
+  ],
+  "rhs": 2,
+  "shift": 0.5,
+  "tolerance": 1e-10,
+  "entry": "warp_green_implicit.run(args)"
+}

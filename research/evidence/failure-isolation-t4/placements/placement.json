@@ -1,0 +1,222 @@
+{
+  "results": [
+    {
+      "budget_mib": 4096,
+      "gpu_layers": 28,
+      "runner_status": "failed_or_incomplete",
+      "returncode": 1,
+      "group_status": "completed",
+      "arms": {
+        "stock": "device_allocation_failed",
+        "native_optimized": "device_allocation_failed",
+        "hook": "device_allocation_failed"
+      },
+      "error": null,
+      "relative_to_full_gpu": {},
+      "relative_to_same_placement_hook_pass": false
+    },
+    {
+      "budget_mib": 4096,
+      "gpu_layers": 24,
+      "runner_status": "failed_or_incomplete",
+      "returncode": 1,
+      "group_status": "completed",
+      "arms": {
+        "stock": "ok",
+        "native_optimized": "ok",
+        "hook": "ok"
+      },
+      "error": null,
+      "relative_to_full_gpu": {
+        "stock": {
+          "passed": false,
+          "same_greedy": false,
+          "worst_relative_l2": 1.0322351659974345,
+          "worst_nll_difference": 0.5025334992979236
+        },
+        "native_optimized": {
+          "passed": false,
+          "same_greedy": false,
+          "worst_relative_l2": 1.0322351659974345,
+          "worst_nll_difference": 0.5025334992979236
+        },
+        "hook": {
+          "passed": false,
+          "same_greedy": false,
+          "worst_relative_l2": 1.0180443214901698,
+          "worst_nll_difference": 0.4706081210614652
+        }
+      },
+      "relative_to_same_placement_hook_pass": false,
+      "measurements": {
+        "stock": {
+          "sampled_pid_peak_vram_mib": 3708,
+          "peak_host_rss_mib": 4820.2109375,
+          "aggregate_decode_tokens_per_second": 7.71137280509832,
+          "placement": {
+            "offloaded_layers": 24,
+            "total_layers": 29,
+            "cuda_model_buffers_mib": [
+              3491.35
+            ]
+          },
+          "trace": {
+            "calls": 0,
+            "rotation_pairs": 0,
+            "transfer_d2h_bytes": 0,
+            "transfer_h2d_bytes": 0
+          }
+        },
+        "native_optimized": {
+          "sampled_pid_peak_vram_mib": 3712,
+          "peak_host_rss_mib": 4820.2890625,
+          "aggregate_decode_tokens_per_second": 8.387945138674324,
+          "placement": {
+            "offloaded_layers": 24,
+            "total_layers": 29,
+            "cuda_model_buffers_mib": [
+              3491.35
+            ]
+          },
+          "trace": {
+            "calls": 0,
+            "rotation_pairs": 0,
+            "transfer_d2h_bytes": 0,
+            "transfer_h2d_bytes": 0
+          }
+        },
+        "hook": {
+          "sampled_pid_peak_vram_mib": 3706,
+          "peak_host_rss_mib": 4820.34375,
+          "aggregate_decode_tokens_per_second": 7.987274453600401,
+          "placement": {
+            "offloaded_layers": 24,
+            "total_layers": 29,
+            "cuda_model_buffers_mib": [
+              3491.35
+            ]
+          },
+          "trace": {
+            "pid": 30657,
+            "calls": 2484,
+            "native_checked": false,
+            "rotation_pairs": 6688768,
+            "transfer_d2h_bytes": 53536272,
+            "transfer_h2d_bytes": 53510144,
+            "max_relative_l2_vs_native": null
+          }
+        }
+      }
+    },
+    {
+      "budget_mib": 2048,
+      "gpu_layers": 12,
+      "runner_status": "failed_or_incomplete",
+      "returncode": 1,
+      "group_status": "completed",
+      "arms": {
+        "stock": "device_allocation_failed",
+        "native_optimized": "device_allocation_failed",
+        "hook": "device_allocation_failed"
+      },
+      "error": null,
+      "relative_to_full_gpu": {},
+      "relative_to_same_placement_hook_pass": false
+    },
+    {
+      "budget_mib": 2048,
+      "gpu_layers": 8,
+      "runner_status": "failed_or_incomplete",
+      "returncode": 1,
+      "group_status": "completed",
+      "arms": {
+        "stock": "ok",
+        "native_optimized": "ok",
+        "hook": "ok"
+      },
+      "error": null,
+      "relative_to_full_gpu": {
+        "stock": {
+          "passed": false,
+          "same_greedy": false,
+          "worst_relative_l2": 1.0208852196100022,
+          "worst_nll_difference": 0.5764605918324897
+        },
+        "native_optimized": {
+          "passed": false,
+          "same_greedy": false,
+          "worst_relative_l2": 1.0208852196100022,
+          "worst_nll_difference": 0.5764605918324897
+        },
+        "hook": {
+          "passed": false,
+          "same_greedy": false,
+          "worst_relative_l2": 1.025106389459507,
+          "worst_nll_difference": 0.6127056969204734
+        }
+      },
+      "relative_to_same_placement_hook_pass": false,
+      "measurements": {
+        "stock": {
+          "sampled_pid_peak_vram_mib": 1588,
+          "peak_host_rss_mib": 4820.37109375,
+          "aggregate_decode_tokens_per_second": 2.3412371571430857,
+          "placement": {
+            "offloaded_layers": 8,
+            "total_layers": 29,
+            "cuda_model_buffers_mib": [
+              1387.52
+            ]
+          },
+          "trace": {
+            "calls": 0,
+            "rotation_pairs": 0,
+            "transfer_d2h_bytes": 0,
+            "transfer_h2d_bytes": 0
+          }
+        },
+        "native_optimized": {
+          "sampled_pid_peak_vram_mib": 1588,
+          "peak_host_rss_mib": 4820.47265625,
+          "aggregate_decode_tokens_per_second": 2.264771812213988,
+          "placement": {
+            "offloaded_layers": 8,
+            "total_layers": 29,
+            "cuda_model_buffers_mib": [
+              1387.52
+            ]
+          },
+          "trace": {
+            "calls": 0,
+            "rotation_pairs": 0,
+            "transfer_d2h_bytes": 0,
+            "transfer_h2d_bytes": 0
+          }
+        },
+        "hook": {
+          "sampled_pid_peak_vram_mib": 1586,
+          "peak_host_rss_mib": 4820.54296875,
+          "aggregate_decode_tokens_per_second": 2.4153595399021532,
+          "placement": {
+            "offloaded_layers": 8,
+            "total_layers": 29,
+            "cuda_model_buffers_mib": [
+              1387.52
+            ]
+          },
+          "trace": {
+            "pid": 41685,
+            "calls": 756,
+            "native_checked": false,
+            "rotation_pairs": 2035712,
+            "transfer_d2h_bytes": 16293648,
+            "transfer_h2d_bytes": 16285696,
+            "max_relative_l2_vs_native": null
+          }
+        }
+      }
+    }
+  ],
+  "classification": "Placement is ordinary llama.cpp offload. Attribute only within-placement differences to the RoPE hook.",
+  "completed": true
+}

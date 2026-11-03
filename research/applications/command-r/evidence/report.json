@@ -1,0 +1,212 @@
+{
+  "checkpoint": "c4ai-command-r-v01-Q2_K.gguf",
+  "checkpoint_sha256": "7a1cc81d5f8cd99b11ed92ce1a70dfca257e81f8ace7b391f5a033b4c227a779",
+  "checkpoint_bytes": 13817386816,
+  "pinned_llama_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e",
+  "tile_source": {
+    "repo": "Anharmoniclabs/ThPU",
+    "commit": "b843cb324db8c1a8680a6f87a6687491d9fcdf60",
+    "license_note": "No root LICENSE, LICENSE.md, LICENSE.txt, or COPYING was present at this commit in the checked paths. No new license is assigned. Original source headers preserved.",
+    "git_blob_sha1": {
+      "host/native/tgpu_host.cpp": "3143faedaa9b2d0e55f8da8ade15fccb59101b85",
+      "host/native/tgpu_host.h": "34c16c60bd970edf85fb4963ce2bda81fdb7facb",
+      "host/rtl_jit.py": "49efac1d2ffc2640666a51c084275b8c7e90c434",
+      "rtl/tgpu_compute_tile.sv": "ba148d83b9576d5b5de1fe0dfc6e182af4b17cdc",
+      "rtl/tgpu_alu.sv": "367f5923d41171de0967cb69d18dedb530200a19",
+      "rtl/tgpu_decoder.sv": "838d643aba00b23da8485d09e93f2ae9d5ab3c2c",
+      "rtl/tgpu_graph_accum.sv": "546fd557ef8aacf7214f8f91a473f1ffb7c4df18"
+    }
+  },
+  "llama_libraries": {
+    "libllama.so": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a",
+    "libggml-cpu.so": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+    "libggml.so": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+    "libggml-base.so": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc"
+  },
+  "tile_sha256": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+  "shim_sha256": "fdae04e54985d8b33636515793e543fde644e1723efc5069e12e31d6b847ac1b",
+  "score_exe_sha256": "b9aa3ff31e99f3ab12ebaecb51e1ed3a8ac86e65fdd949eeb1d7bbb8aa073a1d",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "prompt": "Hello",
+  "input_tokens": 1,
+  "score_positions": 1,
+  "threads": 4,
+  "reference_mode": "A0",
+  "native_vs_v": "T0",
+  "v_return_zero_control": "Z0",
+  "native_vs_all_seven_block0": "T1",
+  "runs": {
+    "A0": {
+      "run": {
+        "mode": "A",
+        "prompt_id": 28339,
+        "top1": 24,
+        "scores_sha256": "5e5575398edff65c3397556c1c6820a3f78a3d2dd8dfff0395489e906145d3ca",
+        "decode_seconds": 3.47544,
+        "peak_rss_kib": 8148756,
+        "offloaded_ops": []
+      },
+      "versus_cpu": {
+        "relative_l2_pct": 0.0,
+        "max_absolute_logit_difference": 0.0,
+        "top1_match": true
+      }
+    },
+    "T0": {
+      "run": {
+        "mode": "T",
+        "prompt_id": 28339,
+        "top1": 24,
+        "scores_sha256": "9c91e89ea472dc9ba4825ebf9e805ef171e9b109517df3dc3df2eeb2c1af049f",
+        "decode_seconds": 9.40432,
+        "peak_rss_kib": 8157480,
+        "offloaded_ops": [
+          {
+            "mode": "T",
+            "name": "blk.0.attn_v.weight",
+            "width": "8192",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "67108864",
+            "instructions": "17006840",
+            "nonzero_before_control": "8192",
+            "ms": "3879.851276"
+          }
+        ]
+      },
+      "versus_cpu": {
+        "relative_l2_pct": 0.40431918344243956,
+        "max_absolute_logit_difference": 0.06728172302246094,
+        "top1_match": true
+      }
+    },
+    "Z0": {
+      "run": {
+        "mode": "Z",
+        "prompt_id": 28339,
+        "top1": 3763,
+        "scores_sha256": "8670e8f54ced4672781decaf268807f5623c000bea8b183452bbeaceee965a0f",
+        "decode_seconds": 8.65483,
+        "peak_rss_kib": 8126248,
+        "offloaded_ops": [
+          {
+            "mode": "Z",
+            "name": "blk.0.attn_v.weight",
+            "width": "8192",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "67108864",
+            "instructions": "17006840",
+            "nonzero_before_control": "8192",
+            "ms": "3727.406432"
+          }
+        ]
+      },
+      "versus_cpu": {
+        "relative_l2_pct": 79.70122185868335,
+        "max_absolute_logit_difference": 9.671923279762268,
+        "top1_match": false
+      },
+      "versus_tile": {
+        "relative_l2_pct": 79.6826121583734,
+        "max_absolute_logit_difference": 9.720076084136963,
+        "top1_match": false
+      }
+    },
+    "T1": {
+      "run": {
+        "mode": "T",
+        "prompt_id": 28339,
+        "top1": 24,
+        "scores_sha256": "6cd286a3797a889f6fa7d52df697dc097b5e4dd8bbfc1544536466280554c797",
+        "decode_seconds": 50.7784,
+        "peak_rss_kib": 8136828,
+        "offloaded_ops": [
+          {
+            "mode": "T",
+            "name": "blk.0.attn_q.weight",
+            "width": "8192",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "67108864",
+            "instructions": "17343028",
+            "nonzero_before_control": "8192",
+            "ms": "3671.269295"
+          },
+          {
+            "mode": "T",
+            "name": "blk.0.attn_v.weight",
+            "width": "8192",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "67108864",
+            "instructions": "17006840",
+            "nonzero_before_control": "8192",
+            "ms": "3911.309107"
+          },
+          {
+            "mode": "T",
+            "name": "blk.0.attn_k.weight",
+            "width": "8192",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "67108864",
+            "instructions": "17321340",
+            "nonzero_before_control": "8192",
+            "ms": "3707.291289"
+          },
+          {
+            "mode": "T",
+            "name": "blk.0.ffn_gate.weight",
+            "width": "8192",
+            "rows": "22528",
+            "tokens": "1",
+            "products": "184549376",
+            "instructions": "47041880",
+            "nonzero_before_control": "22528",
+            "ms": "9557.763754"
+          },
+          {
+            "mode": "T",
+            "name": "blk.0.ffn_up.weight",
+            "width": "8192",
+            "rows": "22528",
+            "tokens": "1",
+            "products": "184549376",
+            "instructions": "47013432",
+            "nonzero_before_control": "22528",
+            "ms": "10548.363937"
+          },
+          {
+            "mode": "T",
+            "name": "blk.0.ffn_down.weight",
+            "width": "22528",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "184549376",
+            "instructions": "46382544",
+            "nonzero_before_control": "8192",
+            "ms": "11131.873904"
+          },
+          {
+            "mode": "T",
+            "name": "blk.0.attn_output.weight",
+            "width": "8192",
+            "rows": "8192",
+            "tokens": "1",
+            "products": "67108864",
+            "instructions": "17189928",
+            "nonzero_before_control": "8192",
+            "ms": "3907.977787"
+          }
+        ]
+      },
+      "versus_cpu": {
+        "relative_l2_pct": 0.25453644972726874,
+        "max_absolute_logit_difference": 0.03871965408325195,
+        "top1_match": true
+      }
+    }
+  },
+  "scope": "All nonselected graph operations execute natively on the CPU. Same one input token (id 28339) and one final token score vector in every process. CPU clock times contain process-specific file/cache effects. Accuracy figures compare to pinned quantized llama.cpp CPU inference."
+}

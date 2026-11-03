@@ -1,5 +1,11 @@
 # ThPU · AnharmonicLabs software-defined Topological GPU research
 
+## Run the ThPU or inspect the results
+
+The [research and application index](research/README.md) connects the original WARP/ThPU studies to runnable CPU-hosted heterogeneous applications. Start with the [stock OpenArena game](research/applications/openarena/AnharmonicLabs_ThPU_OpenArena.ipynb), the [four-tile Vulkan driver](research/applications/vulkan/AnharmonicLabs_ThPU_Vulkan.ipynb), or [Command-R 35B](research/applications/command-r/ThPU_CommandR_Heterogeneous_Inference.ipynb). For the scientific record, see [findings, including failed experiments](research/notes/FINDINGS.md), [original design and predecessor studies](research/heritage/README.md), [journal catalog](research/journals/README.md), [future goals](research/notes/PROJECT_DIRECTION.md), and [raw evidence and verification](research/archive_index/README.md).
+
+The original repository notes below describe the earlier experiments. The dated research index tracks the later software emulator and application builds.
+
 ThPU explores a software-defined topological processing architecture for existing CPUs and laptops, with structural numerical algorithms and experimental hardware/host execution models. WARP is the historical project name retained in earlier experiment filenames. The current work does not yet implement a complete GPU. This repository contains research prototypes, Colab notebooks, raw measurements, and negative results. The CPU service, GPU memory experiments, and CUDA library compatibility demo test different claims.
 
 | Experiment | Result | Reproduce |
@@ -17,3 +23,4 @@ Read the [mathematics and results](docs/findings.md) and [exploratory research l
 ## Colab CUDA validation journal (ThPU)
 
 The [self-contained CUDA Green-Gram Colab notebook](notebooks/ThPU_CUDA_GreenGram_Journal.ipynb) tests identical complex128 torus systems across CPU sparse LU, CPU Green-Gram, PyTorch CUDA Green-Gram, CUDA explicit Woodbury, and CUDA dense LU. Select a GPU runtime. It saves setup, synchronized solve, transfer, numerical error and hardware metadata to a downloadable journal. The project uses **ThPU** going forward; earlier WARP experiment data remains unchanged for reproducibility.
+

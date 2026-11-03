@@ -1,0 +1,81 @@
+{
+  "parity_pass": true,
+  "logits": {
+    "max_abs": 1.430511474609375e-05,
+    "relative_l2": 1.739866862992615e-07
+  },
+  "gradients": {
+    "max_abs": 1.1920928955078125e-06,
+    "relative_l2": 3.858359318120947e-07
+  },
+  "deltas": {
+    "max_abs": 1.1920928955078125e-07,
+    "relative_l2": 7.317978198240626e-06
+  },
+  "device": "cpu",
+  "raw": [
+    {
+      "round": 0,
+      "backend": "warp",
+      "ms": 1482.1836009978142,
+      "input_tokens": 1039,
+      "supervised_tokens": 585
+    },
+    {
+      "round": 0,
+      "backend": "native",
+      "ms": 1424.854654000228,
+      "input_tokens": 1039,
+      "supervised_tokens": 585
+    },
+    {
+      "round": 1,
+      "backend": "native",
+      "ms": 1129.5172940008342,
+      "input_tokens": 618,
+      "supervised_tokens": 314
+    },
+    {
+      "round": 1,
+      "backend": "warp",
+      "ms": 1072.4185609979031,
+      "input_tokens": 618,
+      "supervised_tokens": 314
+    },
+    {
+      "round": 2,
+      "backend": "warp",
+      "ms": 1354.284015000303,
+      "input_tokens": 828,
+      "supervised_tokens": 711
+    },
+    {
+      "round": 2,
+      "backend": "native",
+      "ms": 1391.5156420007406,
+      "input_tokens": 828,
+      "supervised_tokens": 711
+    }
+  ],
+  "summary": {
+    "native": {
+      "median_ms": 1391.5156420007406,
+      "p90_ms": 1418.1868516003306,
+      "input_tokens_per_s": 629.7695875312212,
+      "supervised_tokens_per_s": 408.01973276670674
+    },
+    "warp": {
+      "median_ms": 1354.284015000303,
+      "p90_ms": 1456.603683798312,
+      "input_tokens_per_s": 635.7309697643135,
+      "supervised_tokens_per_s": 411.88203674871016
+    }
+  },
+  "throughput_ratio": 1.0094659735101876,
+  "speed_gate_10pct": false,
+  "scope": "synchronized full update including kernel preparation, backward, clipping and optimizer; batches resident",
+  "signature": "9976d5f88a2934223f89608fd8dde3089f8b46e107f7301524885719f624f424",
+  "torch": "2.15.0+cpu",
+  "hardware": "CPU",
+  "cuda_build": null
+}

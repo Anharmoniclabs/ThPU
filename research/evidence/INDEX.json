@@ -1,0 +1,80 @@
+[
+  {
+    "run": "green-gram-quick",
+    "archive": "thpu_cuda_journal_quick.zip",
+    "sha256": "9131fa48c7718b618e9285eaea4bdac5773499e6ee5a72e97149edddb6004a03",
+    "files_in_readable_extract": 3
+  },
+  {
+    "run": "green-gram-t4",
+    "archive": "ThPU_20261102T162200Z_wj6vdhrv.zip",
+    "sha256": "be0419cc3adf06a67d6b6677dbcbfffd584955affe88ceddeac0649ba73cc65e",
+    "files_in_readable_extract": 16
+  },
+  {
+    "run": "app-dispatch-t4",
+    "archive": "ThPU_DISPATCH_20261102T165022Z_ctaxjl13.zip",
+    "sha256": "9e14b3a411b82a0306aa15e7b3e6168147ead0385146569e5a034050a91e116d",
+    "files_in_readable_extract": 29
+  },
+  {
+    "run": "failure-isolation-t4",
+    "archive": "ThPU_ISOLATION_9us5qt4k.zip",
+    "sha256": "335ec5916aa5ff4f37f4cfe90a6b1780ef18477a3c460db60de9ace13f602830",
+    "files_in_readable_extract": 41
+  },
+  {
+    "run": "device-3b",
+    "archive": "AnharmonicLabs_ThPU_3B_Verified_Evidence.zip",
+    "sha256": "63c54bf97f9dc610e6e57449f1163873cf7e76d734be585e3bce14f95a1b68aa",
+    "files_in_readable_extract": 6
+  },
+  {
+    "run": "command-r-abc",
+    "archive": "evidence.zip",
+    "sha256": "60b8f4eaf6fce57fe01b651adcd36f485f2d0e3352620f912b0eb8fe937a00e4",
+    "files_in_readable_extract": 6
+  },
+  {
+    "run": "command-r-live",
+    "archive": "evidence (1).zip",
+    "sha256": "c44ad80e286a36b00e751535fcf9e5190e4359d6840f09a5b9530c90c45cd225",
+    "files_in_readable_extract": 17
+  },
+  {
+    "run": "topology-precision-incomplete",
+    "archive": "evidence (3).zip",
+    "sha256": "50daa01e4873c5f643eddc480c3c26343554f4ce2ec1f113add1f4004e3ed7bd",
+    "files_in_readable_extract": 1
+  },
+  {
+    "run": "topology-precision",
+    "archive": "evidence (4).zip",
+    "sha256": "4f9fb3dbff7ad9d1de1e7f7bd88fa33727d0597e59a35af07ec09a81094f8a0a",
+    "files_in_readable_extract": 5
+  },
+  {
+    "run": "routing-rope",
+    "archive": "ThPU_matched_evidence.zip",
+    "sha256": "248ca4fb9b28fa9729cc6790bd3b87cbb71e7dde2fdaea22ee63870bc2139116",
+    "files_in_readable_extract": 5
+  },
+  {
+    "run": "command-r-pair-scaling",
+    "archive": "AnharmonicLabs_CommandR_35B_Pair_Scaling_Evidence.zip",
+    "sha256": "7dc7bd9e2eaca46b494be73d1f363acfb5ad881a062dd59e632a668a4ed355cf",
+    "files_in_readable_extract": 16
+  },
+  {
+    "run": "command-r-five-prompts",
+    "archive": "thpu_5x8_3f7shmyg_evidence.zip",
+    "sha256": "3341d6404fc6f32fe986145d82fe102d23a8eea5e759a8f9d8cf94bddf58f4d1",
+    "files_in_readable_extract": 36
+  },
+  {
+    "run": "image-app",
+    "archive": "thpu_image_app_bmi4jm2b_evidence.zip",
+    "sha256": "b291fd0b0f4eff4fc98e377a850d1698a8df14e093dcfa2a64123a903b798d18",
+    "files_in_readable_extract": 1
+  }
+]

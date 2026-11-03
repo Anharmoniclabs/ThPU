@@ -1,0 +1,728 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5",
+  "operator": "model.layers.0.mlp: silu(gate_proj(x)) * up_proj(x)",
+  "dispatch": "Python Qwen2MLP forward -> host RTL bridge -> QMUL",
+  "parameter_count": 3085938688,
+  "dtype": "bfloat16",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.51.3",
+  "threads": 4,
+  "prompt": "Write the output of print(2 + 2). Answer with the number only.",
+  "prompt_ids": [
+    151644,
+    8948,
+    198,
+    2610,
+    525,
+    1207,
+    16948,
+    11,
+    3465,
+    553,
+    54364,
+    14817,
+    13,
+    1446,
+    525,
+    264,
+    10950,
+    17847,
+    13,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    7985,
+    279,
+    2550,
+    315,
+    1173,
+    7,
+    17,
+    488,
+    220,
+    17,
+    568,
+    21806,
+    448,
+    279,
+    1372,
+    1172,
+    13,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ],
+  "native_teacher": [
+    19,
+    151645,
+    198
+  ],
+  "runs": {
+    "native": {
+      "top1": [
+        19,
+        151645,
+        198
+      ],
+      "selected_text": "4\n",
+      "fed_inputs": [
+        [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          7985,
+          279,
+          2550,
+          315,
+          1173,
+          7,
+          17,
+          488,
+          220,
+          17,
+          568,
+          21806,
+          448,
+          279,
+          1372,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        [
+          19
+        ],
+        [
+          151645
+        ]
+      ],
+      "stopped_on_eos": false,
+      "timings_s": [
+        0.820888732000185,
+        0.29034718100001555,
+        0.3143971529998453
+      ],
+      "trace": [],
+      "logits_sha256": "16235dc498b693c603c05843c850e437c012479f48f2d2b0bd7916878f83f09b"
+    },
+    "float_replay": {
+      "top1": [
+        19,
+        151645,
+        198
+      ],
+      "selected_text": "4\n",
+      "fed_inputs": [
+        [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          7985,
+          279,
+          2550,
+          315,
+          1173,
+          7,
+          17,
+          488,
+          220,
+          17,
+          568,
+          21806,
+          448,
+          279,
+          1372,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        [
+          19
+        ],
+        [
+          151645
+        ]
+      ],
+      "stopped_on_eos": false,
+      "timings_s": [
+        0.9055660039998656,
+        0.30160085300030914,
+        0.2888872469998205
+      ],
+      "trace": [],
+      "logits_sha256": "16235dc498b693c603c05843c850e437c012479f48f2d2b0bd7916878f83f09b"
+    },
+    "integer": {
+      "top1": [
+        19,
+        151645,
+        198
+      ],
+      "selected_text": "4\n",
+      "fed_inputs": [
+        [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          7985,
+          279,
+          2550,
+          315,
+          1173,
+          7,
+          17,
+          488,
+          220,
+          17,
+          568,
+          21806,
+          448,
+          279,
+          1372,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        [
+          19
+        ],
+        [
+          151645
+        ]
+      ],
+      "stopped_on_eos": false,
+      "timings_s": [
+        0.9439688689999457,
+        0.28728911999996853,
+        0.294126623000011
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "phase": "prefill",
+          "shape": [
+            1,
+            46,
+            11008
+          ],
+          "elements": 506368,
+          "scale_a": 8.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "ae627d4c37387810ac62b6647df2d076ebc51d08ec978bd333622a1dbc6798bb",
+          "input_b_sha256": "ceca7c0ceebd539ac0e8196588b8159adaf825987b0338166ba0feb3f202ea14",
+          "oracle_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "raw_return_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "consumed_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.003309633789946881
+        },
+        {
+          "step": 1,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "5aa7c8accbf34dd6c0456927c89cc1dfb481d95b1b74a187c3452677e7de05b0",
+          "input_b_sha256": "caeb8727ae3009284b79f69f50f6f54828ef82bd7b09b4907923f4766f69556c",
+          "oracle_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "raw_return_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "consumed_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.0024530111299938405
+        },
+        {
+          "step": 2,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "e0217254e75f4a0f81786ce03f521a9a36c67588cbd9a7eff0dff40054d458ec",
+          "input_b_sha256": "2097fd9c8ca9b0ffde5644182e32719bd01b1251c4863aa0cf18c5e5a99bd2a8",
+          "oracle_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "raw_return_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "consumed_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.0020813767635840343
+        }
+      ],
+      "logits_sha256": "fd6752c3d669657d3753e6aafd7df441091e41811c85070d82e6b8479ede71fa"
+    },
+    "tile": {
+      "top1": [
+        19,
+        151645,
+        198
+      ],
+      "selected_text": "4\n",
+      "fed_inputs": [
+        [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          7985,
+          279,
+          2550,
+          315,
+          1173,
+          7,
+          17,
+          488,
+          220,
+          17,
+          568,
+          21806,
+          448,
+          279,
+          1372,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        [
+          19
+        ],
+        [
+          151645
+        ]
+      ],
+      "stopped_on_eos": false,
+      "timings_s": [
+        1.0427182980001817,
+        0.30710774199997104,
+        0.31381393399988156
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "phase": "prefill",
+          "shape": [
+            1,
+            46,
+            11008
+          ],
+          "elements": 506368,
+          "scale_a": 8.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "ae627d4c37387810ac62b6647df2d076ebc51d08ec978bd333622a1dbc6798bb",
+          "input_b_sha256": "ceca7c0ceebd539ac0e8196588b8159adaf825987b0338166ba0feb3f202ea14",
+          "oracle_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "raw_return_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "consumed_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.003309633789946881
+        },
+        {
+          "step": 1,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "5aa7c8accbf34dd6c0456927c89cc1dfb481d95b1b74a187c3452677e7de05b0",
+          "input_b_sha256": "caeb8727ae3009284b79f69f50f6f54828ef82bd7b09b4907923f4766f69556c",
+          "oracle_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "raw_return_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "consumed_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.0024530111299938405
+        },
+        {
+          "step": 2,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "e0217254e75f4a0f81786ce03f521a9a36c67588cbd9a7eff0dff40054d458ec",
+          "input_b_sha256": "2097fd9c8ca9b0ffde5644182e32719bd01b1251c4863aa0cf18c5e5a99bd2a8",
+          "oracle_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "raw_return_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "consumed_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.0020813767635840343
+        }
+      ],
+      "logits_sha256": "fd6752c3d669657d3753e6aafd7df441091e41811c85070d82e6b8479ede71fa"
+    },
+    "tile_return_zero": {
+      "top1": [
+        19,
+        151645,
+        198
+      ],
+      "selected_text": "4\n",
+      "fed_inputs": [
+        [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          7985,
+          279,
+          2550,
+          315,
+          1173,
+          7,
+          17,
+          488,
+          220,
+          17,
+          568,
+          21806,
+          448,
+          279,
+          1372,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        [
+          19
+        ],
+        [
+          151645
+        ]
+      ],
+      "stopped_on_eos": false,
+      "timings_s": [
+        0.9891898739997487,
+        0.2954556939998838,
+        0.29853019199981645
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "phase": "prefill",
+          "shape": [
+            1,
+            46,
+            11008
+          ],
+          "elements": 506368,
+          "scale_a": 8.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "ae627d4c37387810ac62b6647df2d076ebc51d08ec978bd333622a1dbc6798bb",
+          "input_b_sha256": "ceca7c0ceebd539ac0e8196588b8159adaf825987b0338166ba0feb3f202ea14",
+          "oracle_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "raw_return_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "consumed_sha256": "f87b9bb234dd6053d014abd9b6a046492e705cfb9468276e4779ae69fed27fdc",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 1.0
+        },
+        {
+          "step": 1,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "5aa7c8accbf34dd6c0456927c89cc1dfb481d95b1b74a187c3452677e7de05b0",
+          "input_b_sha256": "caeb8727ae3009284b79f69f50f6f54828ef82bd7b09b4907923f4766f69556c",
+          "oracle_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "raw_return_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "consumed_sha256": "98aa85556c7b888bbe0ed12839fca9bd73c0f02ea1a93ae0985aadc157346a61",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 1.0
+        },
+        {
+          "step": 2,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "e0217254e75f4a0f81786ce03f521a9a36c67588cbd9a7eff0dff40054d458ec",
+          "input_b_sha256": "2097fd9c8ca9b0ffde5644182e32719bd01b1251c4863aa0cf18c5e5a99bd2a8",
+          "oracle_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "raw_return_sha256": "8a072e156cecf4fa095d4f078ed2521e740f5da4191dc23fbc84095027eebf94",
+          "consumed_sha256": "98aa85556c7b888bbe0ed12839fca9bd73c0f02ea1a93ae0985aadc157346a61",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 1.0
+        }
+      ],
+      "logits_sha256": "6f77f99f5cd314c92d14ed13d6acf9de0e3d1df69a2aa57317ee3d039752e1ee"
+    },
+    "tile_free": {
+      "top1": [
+        19,
+        151645
+      ],
+      "selected_text": "4",
+      "fed_inputs": [
+        [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          7985,
+          279,
+          2550,
+          315,
+          1173,
+          7,
+          17,
+          488,
+          220,
+          17,
+          568,
+          21806,
+          448,
+          279,
+          1372,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        [
+          19
+        ]
+      ],
+      "stopped_on_eos": true,
+      "timings_s": [
+        1.029721876000167,
+        0.3106509869999172
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "phase": "prefill",
+          "shape": [
+            1,
+            46,
+            11008
+          ],
+          "elements": 506368,
+          "scale_a": 8.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "ae627d4c37387810ac62b6647df2d076ebc51d08ec978bd333622a1dbc6798bb",
+          "input_b_sha256": "ceca7c0ceebd539ac0e8196588b8159adaf825987b0338166ba0feb3f202ea14",
+          "oracle_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "raw_return_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "consumed_sha256": "eb4b625829b833c558475385198b6fca8b7decf699edd7de79b8119106755b42",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.003309633789946881
+        },
+        {
+          "step": 1,
+          "phase": "decode",
+          "shape": [
+            1,
+            1,
+            11008
+          ],
+          "elements": 11008,
+          "scale_a": 4.0,
+          "scale_b": 4.0,
+          "input_a_sha256": "5aa7c8accbf34dd6c0456927c89cc1dfb481d95b1b74a187c3452677e7de05b0",
+          "input_b_sha256": "caeb8727ae3009284b79f69f50f6f54828ef82bd7b09b4907923f4766f69556c",
+          "oracle_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "raw_return_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "consumed_sha256": "cc8e0c92cf9076bc612921c4f2383a42a1479fd06c66999861d575f5bc5ba957",
+          "integer_mismatches": 0,
+          "rel_l2_before_down_proj": 0.0024530111299938405
+        }
+      ],
+      "logits_sha256": "a9f55b224193ed06b40087e840a27000c1463ccf6ff3c29c40ac96b4f6a4b66a"
+    }
+  },
+  "checks": {
+    "rtl_autoregressive": true,
+    "float_replay_exact": true,
+    "same_integer_inputs": true,
+    "all_device_integers_exact": true,
+    "fixed_cpu_vs_tile_logits_exact": true,
+    "nonzero_tile_results": true,
+    "intervention_changes_first_logits": true
+  },
+  "execution_and_fixedpoint_parity_pass": true,
+  "tile_vs_float_rel_l2": [
+    0.013841135400906436,
+    0.008376487655352172,
+    0.015476721895300518
+  ],
+  "tile_vs_float_top1_matches": true,
+  "float_agreement_at_1e_minus_3": false,
+  "intervention_first_logit_rel_l2": 0.10056566208744822,
+  "timed_steps_include_instrumentation": true,
+  "host_peak_rss_kib": 6469340,
+  "total_inference_wall_s": 9.078798072999689
+}

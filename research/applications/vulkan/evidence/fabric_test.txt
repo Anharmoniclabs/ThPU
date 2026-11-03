@@ -1,0 +1,2 @@
+512 routed cases; completion counters [133, 116, 121, 102] ; invalid physical selection rejected
+ThPU fabric: expected exact /dev/uioN path

@@ -1,0 +1,79 @@
+{
+  "braid_algebra": {
+    "toy_swap_squared_identity_error": 1.6719395200498696e-16,
+    "route_dependent_two_vs_three_hops_state_error": 1.414213562373095,
+    "toy_swap_unitary_error_for_unit_modulus_q": 2.224084707228003e-16,
+    "toy_swap_nonunitary_error_for_q_2": 3.092329219213245,
+    "fibonacci_unitary_error_sigma1": 1.3587500017915898e-17,
+    "fibonacci_unitary_error_sigma2": 2.4862224897251515e-16,
+    "fibonacci_braid_relation_error": 3.597533769998862e-16,
+    "fibonacci_sigma1_squared_identity_error": 2.23606797749979,
+    "fibonacci_braid_word_final_norm": 0.9999999999999999,
+    "braid_word": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ]
+  },
+  "fast_phi_rft": {
+    "n": 64,
+    "max_magnitude_difference_to_dft": 8.881784197001252e-16,
+    "max_unitarity_phase_error": 2.220446049250313e-16
+  },
+  "routing_trials": [
+    {
+      "topology": "mesh",
+      "nodes": 64,
+      "undirected_links": 112,
+      "max_degree": 4,
+      "packet_count": 503,
+      "average_shortest_path_hops": 5.347912524850894,
+      "total_packet_hops": 2690,
+      "toy_cycles_to_finish": 76,
+      "toy_source_queue_stalls": 13167,
+      "model": "unit-hop links; one output departure per node per cycle; unbounded queues; no credit/backpressure"
+    },
+    {
+      "topology": "torus",
+      "nodes": 64,
+      "undirected_links": 128,
+      "max_degree": 4,
+      "packet_count": 503,
+      "average_shortest_path_hops": 4.139165009940358,
+      "total_packet_hops": 2082,
+      "toy_cycles_to_finish": 73,
+      "toy_source_queue_stalls": 9779,
+      "model": "unit-hop links; one output departure per node per cycle; unbounded queues; no credit/backpressure"
+    },
+    {
+      "topology": "hypercube",
+      "nodes": 64,
+      "undirected_links": 192,
+      "max_degree": 6,
+      "packet_count": 503,
+      "average_shortest_path_hops": 3.0536779324055665,
+      "total_packet_hops": 1536,
+      "toy_cycles_to_finish": 84,
+      "toy_source_queue_stalls": 9474,
+      "model": "unit-hop links; one output departure per node per cycle; unbounded queues; no credit/backpressure"
+    }
+  ],
+  "qualification": "Concept consistency only; toy NoC assumptions; not measured GPU speedup, silicon timing or quantum speedup."
+}

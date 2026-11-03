@@ -1,0 +1,137 @@
+[
+  {
+    "name": "dependencies",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "--disable-pip-version-check",
+      "install",
+      "numpy>=1.24",
+      "scipy>=1.10",
+      "threadpoolctl>=3",
+      "pytest>=7"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "runtime_probe",
+    "command": [
+      "/usr/bin/python3",
+      "-c",
+      "\nimport json, platform, sys\nfrom importlib.metadata import version\nfrom thpu_engine import journal\nfrom threadpoolctl import threadpool_info\nt = journal.torch\ngpu = bool(t is not None and t.cuda.is_available())\nprint(json.dumps(dict(platform=platform.platform(), python=sys.version,\n    packages={name:version(name) for name in ('numpy','scipy','pytest','threadpoolctl')},\n    torch=str(t.__version__) if t is not None else None, cuda_available=gpu,\n    cuda_runtime=t.version.cuda if t is not None else None,\n    cuda_device=t.cuda.get_device_name(0) if gpu else None,\n    cuda_capability=t.cuda.get_device_capability(0) if gpu else None,\n    blas=threadpool_info())))\n"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "audit_archive",
+    "command": [
+      "/usr/bin/python3",
+      "benchmarks/audit_journal.py",
+      "evidence/thpu_cuda_journal_quick.zip",
+      "--json",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/archived_t4_audit.json"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "pytest",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "--thpu-seeds",
+      "2048",
+      "--thpu-start-seed",
+      "0",
+      "--thpu-report",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/journal_cpu.json",
+      "--thpu-stabilized-report",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/stabilized_cpu.json"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "conditioning",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "thpu_engine.conditioning",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/conditioning.csv"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "cuda_quick_replay",
+    "command": [
+      "/usr/bin/python3",
+      "-c",
+      "\nimport json, sys, zipfile\nfrom thpu_engine import journal\nwith zipfile.ZipFile('evidence/thpu_cuda_journal_quick.zip') as archive:\n    settings = json.loads(archive.read('environment.json'))['config']\nsettings['out_dir'] = sys.argv[1]\njournal.configure_journal_runtime()\njournal.run_benchmark(journal.Config(**settings), require_cuda=True)\n",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/cuda_quick"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "cuda_seeds",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "thpu_engine.validation",
+      "--backend",
+      "cuda",
+      "--seeds",
+      "2048",
+      "--start-seed",
+      "0",
+      "--report",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/cuda_seeds.json"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "reuse",
+    "command": [
+      "/usr/bin/python3",
+      "benchmarks/cuda_reuse.py",
+      "--sides",
+      "8",
+      "32",
+      "--defects",
+      "0",
+      "16",
+      "--seeds",
+      "37",
+      "71",
+      "--reuse",
+      "1",
+      "16",
+      "--repeats",
+      "3",
+      "--warmups",
+      "1",
+      "--csv",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/reuse_cuda.csv"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "cpu_profiles",
+    "command": [
+      "/usr/bin/python3",
+      "benchmarks/profile_cpu.py",
+      "--out",
+      "/content/thpu_runs/ThPU_20261102T162200Z_wj6vdhrv/cpu_profiles"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  },
+  {
+    "name": "fft_scaling",
+    "command": [
+      "/usr/bin/python3",
+      "benchmarks/geometry_scaling.py"
+    ],
+    "cwd": "/tmp/thpu_source_n9vxfcco/ThPU"
+  }
+]

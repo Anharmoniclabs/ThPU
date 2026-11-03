@@ -1,0 +1,42 @@
+{
+  "map": "Freedoom Phase 2 MAP01",
+  "ticks": 210,
+  "resolution": [
+    320,
+    200
+  ],
+  "measured": "One synchronous native-worker frame request per game tick, excluding startup, capture and hashing. No browser transport.",
+  "cpu_reference": {
+    "median_tick_ms": 0.80575,
+    "total_tick_ms": 209.581412,
+    "distinct_frames": 210,
+    "ammo": [
+      50,
+      42
+    ],
+    "player_end": [
+      33738189,
+      -18167607
+    ],
+    "geometry_products": 0,
+    "qmuls": 0,
+    "stencils": 0
+  },
+  "thpu": {
+    "median_tick_ms": 20.4173295,
+    "total_tick_ms": 4684.84715,
+    "distinct_frames": 210,
+    "ammo": [
+      50,
+      42
+    ],
+    "player_end": [
+      33738189,
+      -18167607
+    ],
+    "geometry_products": 401594,
+    "qmuls": 3895982,
+    "stencils": 13440000
+  },
+  "matched_frames": 210
+}

@@ -1,0 +1,4287 @@
+{
+  "experiment": "same-checkpoint CUDA dispatch with host split-half RoPE",
+  "complete": true,
+  "status": "failed_or_incomplete",
+  "artifact_directory": "llm_evidence_gxpo3i4i",
+  "checkpoint": "/root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2",
+  "budgets_mib": [
+    0,
+    8192,
+    5120,
+    4864,
+    4096,
+    2048
+  ],
+  "max_teacher_logit_relative_l2": 0.001,
+  "max_token_nll_delta_nats": 0.02,
+  "requested_layers": -1,
+  "results": [
+    {
+      "mode": "stock",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_stock.log",
+      "logits_file": "0_stock.npy",
+      "trace_file": "0_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4366,
+      "polls": 61,
+      "longest_poll_gap_seconds": 0.24546398500024225,
+      "preload_identity": {
+        "pid": 20631,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 20631,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 2.479926462000094,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.11980938600027002,
+          "decode_seconds": 0.33280385999978535,
+          "decode_tokens_per_second": 33.052501254063266
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.12196321700002954,
+          "decode_seconds": 0.25968648800017036,
+          "decode_tokens_per_second": 42.35876916319491
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.04863077100026203,
+          "decode_seconds": 0.257307591999961,
+          "decode_tokens_per_second": 42.75039035770723
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 38.83276064425766,
+      "median_ttft_seconds": 0.11980938600027002,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.15234375,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_native_optimized.log",
+      "logits_file": "0_native_optimized.npy",
+      "trace_file": "0_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4370,
+      "polls": 42,
+      "longest_poll_gap_seconds": 0.11847035199980382,
+      "preload_identity": {
+        "pid": 20791,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 20791,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.8733204289997047,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.09345925600018745,
+          "decode_seconds": 0.2787491310000405,
+          "decode_tokens_per_second": 39.46200643042866
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.08057722299963643,
+          "decode_seconds": 0.2523000480000519,
+          "decode_tokens_per_second": 43.598881915384084
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.043077883000023576,
+          "decode_seconds": 0.2529988040000717,
+          "decode_tokens_per_second": 43.478466404121356
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 42.08926075381932,
+      "median_ttft_seconds": 0.08057722299963643,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.46484375,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_hook.log",
+      "logits_file": "0_hook.npy",
+      "trace_file": "0_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4364,
+      "polls": 45,
+      "longest_poll_gap_seconds": 0.15006097599962231,
+      "preload_identity": {
+        "pid": 20898,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 20898,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 2.036112366999987,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.14003550199959136,
+          "decode_seconds": 0.3411139390000244,
+          "decode_tokens_per_second": 32.24728966587089
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.1286708039997393,
+          "decode_seconds": 0.3538852400001815,
+          "decode_tokens_per_second": 31.08352300874249
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.05835544499996104,
+          "decode_seconds": 0.3148977269997886,
+          "decode_tokens_per_second": 34.93197650171475
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 32.676602734339085,
+      "median_ttft_seconds": 0.1286708039997393,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.23828125,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "pid": 20898,
+        "calls": 3024,
+        "native_checked": false,
+        "rotation_pairs": 8142848,
+        "transfer_d2h_bytes": 65174592,
+        "transfer_h2d_bytes": 65142784,
+        "max_relative_l2_vs_native": null
+      }
+    },
+    {
+      "mode": "validation",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_validation.log",
+      "logits_file": "0_validation.npy",
+      "trace_file": "0_validation.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4366,
+      "polls": 46,
+      "longest_poll_gap_seconds": 0.12895369399984702,
+      "preload_identity": {
+        "pid": 21015,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": "1"
+        }
+      },
+      "pid": 21015,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.907629433999773,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.1109989419996964,
+          "decode_seconds": 0.3247174240000277,
+          "decode_tokens_per_second": 33.875607488186596
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.10327407900012986,
+          "decode_seconds": 0.3143592989999888,
+          "decode_tokens_per_second": 34.99180725683063
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.06508295599996927,
+          "decode_seconds": 0.30820756899993285,
+          "decode_tokens_per_second": 35.69023316232184
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 34.83642690868325,
+      "median_ttft_seconds": 0.10327407900012986,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.4140625,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "pid": 21015,
+        "calls": 3024,
+        "native_checked": true,
+        "rotation_pairs": 8142848,
+        "transfer_d2h_bytes": 130317376,
+        "transfer_h2d_bytes": 65142784,
+        "max_relative_l2_vs_native": 1.80798505608e-06
+      }
+    },
+    {
+      "mode": "stock",
+      "budget_mib": 8192,
+      "status": "ok",
+      "worker_log": "8192_stock.log",
+      "logits_file": "8192_stock.npy",
+      "trace_file": "8192_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 8086,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21130": 6824
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4366,
+      "polls": 43,
+      "longest_poll_gap_seconds": 0.13372501300000295,
+      "preload_identity": {
+        "pid": 21141,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21141,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.8910893170000236,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.10029165200012358,
+          "decode_seconds": 0.29444669299982706,
+          "decode_tokens_per_second": 37.35820527624829
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.07645870499982266,
+          "decode_seconds": 0.27389019200018083,
+          "decode_tokens_per_second": 40.16208072172492
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.04500368199978766,
+          "decode_seconds": 0.2618013650003377,
+          "decode_tokens_per_second": 42.01658765219124
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 39.752414733312506,
+      "median_ttft_seconds": 0.07645870499982266,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.62890625,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 8192,
+      "status": "ok",
+      "worker_log": "8192_native_optimized.log",
+      "logits_file": "8192_native_optimized.npy",
+      "trace_file": "8192_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 8086,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21130": 6824
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4370,
+      "polls": 46,
+      "longest_poll_gap_seconds": 0.15461804699998538,
+      "preload_identity": {
+        "pid": 21250,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21250,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 2.3605602719999297,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.1074532980001095,
+          "decode_seconds": 0.309611546999804,
+          "decode_tokens_per_second": 35.52839067726038
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.08007844399980968,
+          "decode_seconds": 0.2556510040003559,
+          "decode_tokens_per_second": 43.02740778590757
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.04395557199995892,
+          "decode_seconds": 0.25324361700040754,
+          "decode_tokens_per_second": 43.43643535932556
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 40.31735042463006,
+      "median_ttft_seconds": 0.08007844399980968,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.53515625,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 8192,
+      "status": "ok",
+      "worker_log": "8192_hook.log",
+      "logits_file": "8192_hook.npy",
+      "trace_file": "8192_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 8086,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21130": 6824
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4364,
+      "polls": 45,
+      "longest_poll_gap_seconds": 0.133644312999877,
+      "preload_identity": {
+        "pid": 21369,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21369,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.936343891999968,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.09917412899994815,
+          "decode_seconds": 0.30832910600020114,
+          "decode_tokens_per_second": 35.67616480551409
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.09244229700016149,
+          "decode_seconds": 0.29441089100009776,
+          "decode_tokens_per_second": 37.36274824152598
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.05579417700027989,
+          "decode_seconds": 0.2952694769996924,
+          "decode_tokens_per_second": 37.25410466321738
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 36.74794192650168,
+      "median_ttft_seconds": 0.09244229700016149,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.16796875,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "pid": 21369,
+        "calls": 3024,
+        "native_checked": false,
+        "rotation_pairs": 8142848,
+        "transfer_d2h_bytes": 65174592,
+        "transfer_h2d_bytes": 65142784,
+        "max_relative_l2_vs_native": null
+      }
+    },
+    {
+      "mode": "stock",
+      "budget_mib": 5120,
+      "status": "ok",
+      "worker_log": "5120_stock.log",
+      "logits_file": "5120_stock.npy",
+      "trace_file": "5120_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 5014,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21489": 9896
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4366,
+      "polls": 43,
+      "longest_poll_gap_seconds": 0.1467297110002619,
+      "preload_identity": {
+        "pid": 21496,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21496,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 2.017305750000105,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.12162637200026438,
+          "decode_seconds": 0.2837146449996908,
+          "decode_tokens_per_second": 38.77135069996823
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.09353138400001626,
+          "decode_seconds": 0.26490905199989356,
+          "decode_tokens_per_second": 41.5236848909354
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.04504742799963424,
+          "decode_seconds": 0.2684696400001485,
+          "decode_tokens_per_second": 40.97297556622758
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 40.38706290418666,
+      "median_ttft_seconds": 0.09353138400001626,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.19140625,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 5120,
+      "status": "ok",
+      "worker_log": "5120_native_optimized.log",
+      "logits_file": "5120_native_optimized.npy",
+      "trace_file": "5120_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 5014,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21489": 9896
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4370,
+      "polls": 42,
+      "longest_poll_gap_seconds": 0.1237574339997991,
+      "preload_identity": {
+        "pid": 21609,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21609,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.8786354710000523,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.07982532400001219,
+          "decode_seconds": 0.2690123250004035,
+          "decode_tokens_per_second": 40.890319802200516
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.07488087499996254,
+          "decode_seconds": 0.2582000170000356,
+          "decode_tokens_per_second": 42.60263081236933
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.04321701600019878,
+          "decode_seconds": 0.2565660410000419,
+          "decode_tokens_per_second": 42.87395150630322
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 42.103738398179004,
+      "median_ttft_seconds": 0.07488087499996254,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.2734375,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 5120,
+      "status": "ok",
+      "worker_log": "5120_hook.log",
+      "logits_file": "5120_hook.npy",
+      "trace_file": "5120_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 5014,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21489": 9896
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4364,
+      "polls": 44,
+      "longest_poll_gap_seconds": 0.12888498600023013,
+      "preload_identity": {
+        "pid": 21716,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21716,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.8676320690001376,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.09644355499995072,
+          "decode_seconds": 0.30912320000015825,
+          "decode_tokens_per_second": 35.584517758597116
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.09442028699959337,
+          "decode_seconds": 0.29886211000030016,
+          "decode_tokens_per_second": 36.80627162803927
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.058404485000210116,
+          "decode_seconds": 0.29710086199975194,
+          "decode_tokens_per_second": 37.02446342955809
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 36.460616702463916,
+      "median_ttft_seconds": 0.09442028699959337,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.265625,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "pid": 21716,
+        "calls": 3024,
+        "native_checked": false,
+        "rotation_pairs": 8142848,
+        "transfer_d2h_bytes": 65174592,
+        "transfer_h2d_bytes": 65142784,
+        "max_relative_l2_vs_native": null
+      }
+    },
+    {
+      "mode": "stock",
+      "budget_mib": 4864,
+      "status": "ok",
+      "worker_log": "4864_stock.log",
+      "logits_file": "4864_stock.npy",
+      "trace_file": "4864_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 4758,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21827": 10152
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4366,
+      "polls": 47,
+      "longest_poll_gap_seconds": 0.15108192500019868,
+      "preload_identity": {
+        "pid": 21838,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21838,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 2.6126747250000335,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.12156224399996063,
+          "decode_seconds": 0.3349730200002341,
+          "decode_tokens_per_second": 32.838465617297516
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.08423750099973404,
+          "decode_seconds": 0.2667188840000563,
+          "decode_tokens_per_second": 41.2419242126016
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.04422184400027618,
+          "decode_seconds": 0.27914065799996024,
+          "decode_tokens_per_second": 39.406656410480934
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 37.46455503990622,
+      "median_ttft_seconds": 0.08423750099973404,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.3359375,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 4864,
+      "status": "ok",
+      "worker_log": "4864_native_optimized.log",
+      "logits_file": "4864_native_optimized.npy",
+      "trace_file": "4864_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 4758,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21827": 10152
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4370,
+      "polls": 42,
+      "longest_poll_gap_seconds": 0.12358094000001074,
+      "preload_identity": {
+        "pid": 21959,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 21959,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.9087787160001426,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.08432760499999858,
+          "decode_seconds": 0.26879589300006046,
+          "decode_tokens_per_second": 40.9232443145905
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.0755863029999091,
+          "decode_seconds": 0.2568196940001144,
+          "decode_tokens_per_second": 42.831606208498556
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.044188931999997294,
+          "decode_seconds": 0.2549424310000177,
+          "decode_tokens_per_second": 43.14699580157074
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 42.277446697103635,
+      "median_ttft_seconds": 0.0755863029999091,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.28515625,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 4864,
+      "status": "ok",
+      "worker_log": "4864_hook.log",
+      "logits_file": "4864_hook.npy",
+      "trace_file": "4864_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 4758,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "21827": 10152
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 4364,
+      "polls": 47,
+      "longest_poll_gap_seconds": 0.1425116230002459,
+      "preload_identity": {
+        "pid": 22070,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 22070,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": -1,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.900077359000079,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            6771,
+            825,
+            11652,
+            387,
+            911,
+            279,
+            43125,
+            315,
+            3100,
+            323,
+            279,
+            1008
+          ],
+          "greedy_text": " Let one sentence be about the absorption of light and the other",
+          "ttft_seconds": 0.11035063200006334,
+          "decode_seconds": 0.33448679599996467,
+          "decode_tokens_per_second": 32.88620098475027
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 0.09427881100009472,
+          "decode_seconds": 0.29422208599999067,
+          "decode_tokens_per_second": 37.386724258356146
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 0.05795693799973378,
+          "decode_seconds": 0.36187511500020264,
+          "decode_tokens_per_second": 30.397226954922946
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 33.31368172707795,
+      "median_ttft_seconds": 0.09427881100009472,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.42578125,
+      "placement": {
+        "offloaded_layers": 29,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          4168.09
+        ]
+      },
+      "trace": {
+        "pid": 22070,
+        "calls": 3024,
+        "native_checked": false,
+        "rotation_pairs": 8142848,
+        "transfer_d2h_bytes": 65174592,
+        "transfer_h2d_bytes": 65142784,
+        "max_relative_l2_vs_native": null
+      }
+    },
+    {
+      "mode": "stock",
+      "budget_mib": 4096,
+      "status": "device_allocation_failed",
+      "worker_log": "4096_stock.log",
+      "logits_file": "4096_stock.npy",
+      "trace_file": "4096_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 3990,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "22187": 10920
+        }
+      },
+      "returncode": 1,
+      "sampled_pid_peak_vram_mib": 102,
+      "polls": 16,
+      "longest_poll_gap_seconds": 0.12428908499987301,
+      "preload_identity": {
+        "pid": 22198,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "error": "cale\ncreate_tensor: loading tensor blk.27.attn_q.input_scale\ncreate_tensor: loading tensor blk.27.attn_k.input_scale\ncreate_tensor: loading tensor blk.27.attn_v.input_scale\ncreate_tensor: loading tensor blk.27.attn_output.input_scale\ncreate_tensor: loading tensor blk.27.ffn_gate.input_scale\ncreate_tensor: loading tensor blk.27.ffn_down.input_scale\ncreate_tensor: loading tensor blk.27.ffn_up.input_scale\ndone_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 0 others) cannot be used with preferred buffer type CUDA_Host, using CPU instead\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 4168.09 MiB on device 0: cudaMalloc failed: out of memory\nalloc_tensor_range: failed to allocate CUDA0 buffer of size 4370558976\nllama_model_load: error loading model: unable to allocate CUDA0 buffer\nllama_model_load_from_file_impl: failed to load model\nTraceback (most recent call last):\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 531, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 525, in main\n    worker(args)\n    ~~~~~~^^^^^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 171, in worker\n    with closing(lc.Llama(model_path=str(args.model), **settings)) as llm:\n                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/llama.py\", line 388, in __init__\n    internals.LlamaModel(\n    ~~~~~~~~~~~~~~~~~~~~^\n        path_model=self.model_path,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        params=self.model_params,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        verbose=self.verbose,\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: /root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2\n"
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 4096,
+      "status": "device_allocation_failed",
+      "worker_log": "4096_native_optimized.log",
+      "logits_file": "4096_native_optimized.npy",
+      "trace_file": "4096_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 3990,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "22187": 10920
+        }
+      },
+      "returncode": 1,
+      "sampled_pid_peak_vram_mib": 102,
+      "polls": 16,
+      "longest_poll_gap_seconds": 0.12130469900012031,
+      "preload_identity": {
+        "pid": 22245,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "error": "cale\ncreate_tensor: loading tensor blk.27.attn_q.input_scale\ncreate_tensor: loading tensor blk.27.attn_k.input_scale\ncreate_tensor: loading tensor blk.27.attn_v.input_scale\ncreate_tensor: loading tensor blk.27.attn_output.input_scale\ncreate_tensor: loading tensor blk.27.ffn_gate.input_scale\ncreate_tensor: loading tensor blk.27.ffn_down.input_scale\ncreate_tensor: loading tensor blk.27.ffn_up.input_scale\ndone_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 0 others) cannot be used with preferred buffer type CUDA_Host, using CPU instead\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 4168.09 MiB on device 0: cudaMalloc failed: out of memory\nalloc_tensor_range: failed to allocate CUDA0 buffer of size 4370558976\nllama_model_load: error loading model: unable to allocate CUDA0 buffer\nllama_model_load_from_file_impl: failed to load model\nTraceback (most recent call last):\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 531, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 525, in main\n    worker(args)\n    ~~~~~~^^^^^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 171, in worker\n    with closing(lc.Llama(model_path=str(args.model), **settings)) as llm:\n                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/llama.py\", line 388, in __init__\n    internals.LlamaModel(\n    ~~~~~~~~~~~~~~~~~~~~^\n        path_model=self.model_path,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        params=self.model_params,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        verbose=self.verbose,\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: /root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2\n"
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 4096,
+      "status": "device_allocation_failed",
+      "worker_log": "4096_hook.log",
+      "logits_file": "4096_hook.npy",
+      "trace_file": "4096_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 3990,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "22187": 10920
+        }
+      },
+      "returncode": 1,
+      "sampled_pid_peak_vram_mib": 102,
+      "polls": 16,
+      "longest_poll_gap_seconds": 0.10952159699991171,
+      "preload_identity": {
+        "pid": 22288,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "error": "cale\ncreate_tensor: loading tensor blk.27.attn_q.input_scale\ncreate_tensor: loading tensor blk.27.attn_k.input_scale\ncreate_tensor: loading tensor blk.27.attn_v.input_scale\ncreate_tensor: loading tensor blk.27.attn_output.input_scale\ncreate_tensor: loading tensor blk.27.ffn_gate.input_scale\ncreate_tensor: loading tensor blk.27.ffn_down.input_scale\ncreate_tensor: loading tensor blk.27.ffn_up.input_scale\ndone_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 0 others) cannot be used with preferred buffer type CUDA_Host, using CPU instead\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 4168.09 MiB on device 0: cudaMalloc failed: out of memory\nalloc_tensor_range: failed to allocate CUDA0 buffer of size 4370558976\nllama_model_load: error loading model: unable to allocate CUDA0 buffer\nllama_model_load_from_file_impl: failed to load model\nTraceback (most recent call last):\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 531, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 525, in main\n    worker(args)\n    ~~~~~~^^^^^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 171, in worker\n    with closing(lc.Llama(model_path=str(args.model), **settings)) as llm:\n                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/llama.py\", line 388, in __init__\n    internals.LlamaModel(\n    ~~~~~~~~~~~~~~~~~~~~^\n        path_model=self.model_path,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        params=self.model_params,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        verbose=self.verbose,\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: /root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2\n"
+    },
+    {
+      "mode": "stock",
+      "budget_mib": 2048,
+      "status": "device_allocation_failed",
+      "worker_log": "2048_stock.log",
+      "logits_file": "2048_stock.npy",
+      "trace_file": "2048_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 1942,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "22331": 12968
+        }
+      },
+      "returncode": 1,
+      "sampled_pid_peak_vram_mib": 102,
+      "polls": 15,
+      "longest_poll_gap_seconds": 0.1110933070003739,
+      "preload_identity": {
+        "pid": 22338,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "error": "cale\ncreate_tensor: loading tensor blk.27.attn_q.input_scale\ncreate_tensor: loading tensor blk.27.attn_k.input_scale\ncreate_tensor: loading tensor blk.27.attn_v.input_scale\ncreate_tensor: loading tensor blk.27.attn_output.input_scale\ncreate_tensor: loading tensor blk.27.ffn_gate.input_scale\ncreate_tensor: loading tensor blk.27.ffn_down.input_scale\ncreate_tensor: loading tensor blk.27.ffn_up.input_scale\ndone_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 0 others) cannot be used with preferred buffer type CUDA_Host, using CPU instead\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 4168.09 MiB on device 0: cudaMalloc failed: out of memory\nalloc_tensor_range: failed to allocate CUDA0 buffer of size 4370558976\nllama_model_load: error loading model: unable to allocate CUDA0 buffer\nllama_model_load_from_file_impl: failed to load model\nTraceback (most recent call last):\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 531, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 525, in main\n    worker(args)\n    ~~~~~~^^^^^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 171, in worker\n    with closing(lc.Llama(model_path=str(args.model), **settings)) as llm:\n                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/llama.py\", line 388, in __init__\n    internals.LlamaModel(\n    ~~~~~~~~~~~~~~~~~~~~^\n        path_model=self.model_path,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        params=self.model_params,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        verbose=self.verbose,\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: /root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2\n"
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 2048,
+      "status": "device_allocation_failed",
+      "worker_log": "2048_native_optimized.log",
+      "logits_file": "2048_native_optimized.npy",
+      "trace_file": "2048_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 1942,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "22331": 12968
+        }
+      },
+      "returncode": 1,
+      "sampled_pid_peak_vram_mib": 102,
+      "polls": 16,
+      "longest_poll_gap_seconds": 0.12858202600000368,
+      "preload_identity": {
+        "pid": 22383,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "error": "cale\ncreate_tensor: loading tensor blk.27.attn_q.input_scale\ncreate_tensor: loading tensor blk.27.attn_k.input_scale\ncreate_tensor: loading tensor blk.27.attn_v.input_scale\ncreate_tensor: loading tensor blk.27.attn_output.input_scale\ncreate_tensor: loading tensor blk.27.ffn_gate.input_scale\ncreate_tensor: loading tensor blk.27.ffn_down.input_scale\ncreate_tensor: loading tensor blk.27.ffn_up.input_scale\ndone_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 0 others) cannot be used with preferred buffer type CUDA_Host, using CPU instead\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 4168.09 MiB on device 0: cudaMalloc failed: out of memory\nalloc_tensor_range: failed to allocate CUDA0 buffer of size 4370558976\nllama_model_load: error loading model: unable to allocate CUDA0 buffer\nllama_model_load_from_file_impl: failed to load model\nTraceback (most recent call last):\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 531, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 525, in main\n    worker(args)\n    ~~~~~~^^^^^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 171, in worker\n    with closing(lc.Llama(model_path=str(args.model), **settings)) as llm:\n                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/llama.py\", line 388, in __init__\n    internals.LlamaModel(\n    ~~~~~~~~~~~~~~~~~~~~^\n        path_model=self.model_path,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        params=self.model_params,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        verbose=self.verbose,\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: /root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2\n"
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 2048,
+      "status": "device_allocation_failed",
+      "worker_log": "2048_hook.log",
+      "logits_file": "2048_hook.npy",
+      "trace_file": "2048_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 1942,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "22331": 12968
+        }
+      },
+      "returncode": 1,
+      "sampled_pid_peak_vram_mib": 102,
+      "polls": 17,
+      "longest_poll_gap_seconds": 0.15410550600017814,
+      "preload_identity": {
+        "pid": 22433,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "error": "cale\ncreate_tensor: loading tensor blk.27.attn_q.input_scale\ncreate_tensor: loading tensor blk.27.attn_k.input_scale\ncreate_tensor: loading tensor blk.27.attn_v.input_scale\ncreate_tensor: loading tensor blk.27.attn_output.input_scale\ncreate_tensor: loading tensor blk.27.ffn_gate.input_scale\ncreate_tensor: loading tensor blk.27.ffn_down.input_scale\ncreate_tensor: loading tensor blk.27.ffn_up.input_scale\ndone_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 0 others) cannot be used with preferred buffer type CUDA_Host, using CPU instead\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 4168.09 MiB on device 0: cudaMalloc failed: out of memory\nalloc_tensor_range: failed to allocate CUDA0 buffer of size 4370558976\nllama_model_load: error loading model: unable to allocate CUDA0 buffer\nllama_model_load_from_file_impl: failed to load model\nTraceback (most recent call last):\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 531, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 525, in main\n    worker(args)\n    ~~~~~~^^^^^^\n  File \"/tmp/thpu_dispatch_src_nb83zlk5/llm_run.py\", line 171, in worker\n    with closing(lc.Llama(model_path=str(args.model), **settings)) as llm:\n                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/llama.py\", line 388, in __init__\n    internals.LlamaModel(\n    ~~~~~~~~~~~~~~~~~~~~^\n        path_model=self.model_path,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        params=self.model_params,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n        verbose=self.verbose,\n        ^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/thpu_patched_binding_4z4k9zx6/llama_cpp/_internals.py\", line 62, in __init__\n    raise ValueError(f\"Failed to load model from file: {path_model}\")\nValueError: Failed to load model from file: /root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2\n"
+    }
+  ],
+  "comparisons": [
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 0,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 0,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 0,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 8192,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 8192,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "native_optimized",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 8192,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 8192,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 5120,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 5120,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "native_optimized",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 5120,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 5120,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 4864,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 4864,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.16893482566999465,
+          "worst_logit_max_abs": 1.9326658248901367,
+          "worst_token_nll_delta_nats": 0.2713970453497634,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.027093962755920107,
+          "worst_logit_max_abs": 0.5747723579406738,
+          "worst_token_nll_delta_nats": 0.291956121756451,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.05639601296513341,
+          "worst_logit_max_abs": 0.5711650848388672,
+          "worst_token_nll_delta_nats": 0.059020356488076686,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "native_optimized",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 4864,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 4864,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "budgets": [
+    {
+      "budget_mib": 0,
+      "status": "completed",
+      "reservation": {
+        "method": "native_capacity"
+      },
+      "initial_free_span_mib": 0,
+      "hook_minus_stock_sampled_pid_peak_vram_mib": -2,
+      "hook_minus_stock_peak_rss_mib": 0.0859375,
+      "hook_over_stock_decode_throughput_ratio": 0.8414699906011213,
+      "hook_minus_native_optimized_sampled_pid_peak_vram_mib": -6,
+      "hook_minus_native_optimized_peak_rss_mib": -0.2265625,
+      "hook_over_native_optimized_decode_throughput_ratio": 0.7763643777320062,
+      "quality_passed": false,
+      "stock_completed": true,
+      "native_optimized_completed": true,
+      "hook_completed": true,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    },
+    {
+      "budget_mib": 8192,
+      "status": "completed",
+      "reservation": {
+        "pid": 21130,
+        "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+        "device_total_bytes": 15637086208,
+        "context_total_bytes": 15637086208,
+        "budget_bytes": 8589934592,
+        "reserved_device_bytes": 7047151616,
+        "free_before_bytes": 15527116800,
+        "free_after_bytes": 8478588928,
+        "physical_capacity_upper_bound_bytes": 8589934592,
+        "method": "separate cuMemAlloc+memset live physical device reservation"
+      },
+      "initial_free_span_mib": 0,
+      "hook_minus_stock_sampled_pid_peak_vram_mib": -2,
+      "hook_minus_stock_peak_rss_mib": -0.4609375,
+      "hook_over_stock_decode_throughput_ratio": 0.9244203697569829,
+      "hook_minus_native_optimized_sampled_pid_peak_vram_mib": -6,
+      "hook_minus_native_optimized_peak_rss_mib": -0.3671875,
+      "hook_over_native_optimized_decode_throughput_ratio": 0.9114671857020692,
+      "quality_passed": false,
+      "stock_completed": true,
+      "native_optimized_completed": true,
+      "hook_completed": true,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    },
+    {
+      "budget_mib": 5120,
+      "status": "completed",
+      "reservation": {
+        "pid": 21489,
+        "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+        "device_total_bytes": 15637086208,
+        "context_total_bytes": 15637086208,
+        "budget_bytes": 5368709120,
+        "reserved_device_bytes": 10268377088,
+        "free_before_bytes": 15527116800,
+        "free_after_bytes": 5257363456,
+        "physical_capacity_upper_bound_bytes": 5368709120,
+        "method": "separate cuMemAlloc+memset live physical device reservation"
+      },
+      "initial_free_span_mib": 0,
+      "hook_minus_stock_sampled_pid_peak_vram_mib": -2,
+      "hook_minus_stock_peak_rss_mib": 0.07421875,
+      "hook_over_stock_decode_throughput_ratio": 0.9027796051661952,
+      "hook_minus_native_optimized_sampled_pid_peak_vram_mib": -6,
+      "hook_minus_native_optimized_peak_rss_mib": -0.0078125,
+      "hook_over_native_optimized_decode_throughput_ratio": 0.865971006129015,
+      "quality_passed": false,
+      "stock_completed": true,
+      "native_optimized_completed": true,
+      "hook_completed": true,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    },
+    {
+      "budget_mib": 4864,
+      "status": "completed",
+      "reservation": {
+        "pid": 21827,
+        "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+        "device_total_bytes": 15637086208,
+        "context_total_bytes": 15637086208,
+        "budget_bytes": 5100273664,
+        "reserved_device_bytes": 10536812544,
+        "free_before_bytes": 15527116800,
+        "free_after_bytes": 4988928000,
+        "physical_capacity_upper_bound_bytes": 5100273664,
+        "method": "separate cuMemAlloc+memset live physical device reservation"
+      },
+      "initial_free_span_mib": 0,
+      "hook_minus_stock_sampled_pid_peak_vram_mib": -2,
+      "hook_minus_stock_peak_rss_mib": 0.08984375,
+      "hook_over_stock_decode_throughput_ratio": 0.889205321979485,
+      "hook_minus_native_optimized_sampled_pid_peak_vram_mib": -6,
+      "hook_minus_native_optimized_peak_rss_mib": 0.140625,
+      "hook_over_native_optimized_decode_throughput_ratio": 0.7879776176114301,
+      "quality_passed": false,
+      "stock_completed": true,
+      "native_optimized_completed": true,
+      "hook_completed": true,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    },
+    {
+      "budget_mib": 4096,
+      "status": "completed",
+      "reservation": {
+        "pid": 22187,
+        "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+        "device_total_bytes": 15637086208,
+        "context_total_bytes": 15637086208,
+        "budget_bytes": 4294967296,
+        "reserved_device_bytes": 11342118912,
+        "free_before_bytes": 15527116800,
+        "free_after_bytes": 4183621632,
+        "physical_capacity_upper_bound_bytes": 4294967296,
+        "method": "separate cuMemAlloc+memset live physical device reservation"
+      },
+      "initial_free_span_mib": 0,
+      "quality_passed": false,
+      "stock_completed": false,
+      "native_optimized_completed": false,
+      "hook_completed": false,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    },
+    {
+      "budget_mib": 2048,
+      "status": "completed",
+      "reservation": {
+        "pid": 22331,
+        "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+        "device_total_bytes": 15637086208,
+        "context_total_bytes": 15637086208,
+        "budget_bytes": 2147483648,
+        "reserved_device_bytes": 13489602560,
+        "free_before_bytes": 15527116800,
+        "free_after_bytes": 2036137984,
+        "physical_capacity_upper_bound_bytes": 2147483648,
+        "method": "separate cuMemAlloc+memset live physical device reservation"
+      },
+      "initial_free_span_mib": 0,
+      "quality_passed": false,
+      "stock_completed": false,
+      "native_optimized_completed": false,
+      "hook_completed": false,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    }
+  ],
+  "prompts": [
+    [
+      "explanation",
+      "Explain in two sentences why leaves change color in autumn.",
+      " As daylight shortens, leaves produce less chlorophyll."
+    ],
+    [
+      "arithmetic",
+      "A box contains four red pens and three blue pens. How many pens are there?",
+      " There are seven pens in the box."
+    ],
+    [
+      "code",
+      "Show a Python expression that returns the last item in a list named items.",
+      " The expression is items[-1]."
+    ]
+  ],
+  "poll_ms_requested": 75,
+  "control_settings": {
+    "stock": "Matched CUDA, graphs/fusion disabled, hook off",
+    "native_optimized": "CUDA graphs/fusion permitted, hook off; same layers, KV and flash_attn=False",
+    "hook": "Graphs/fusion disabled, measured CPU RoPE",
+    "validation": "Same hook plus same-tensor native CUDA parity"
+  },
+  "measurement": "PID GPU memory sampled, not an allocator high-water mark. Worker peak RSS includes mmap resident pages and teacher-logit output buffers. Each mode is a fresh process. TTFT excludes loading and tokenization. Throughput excludes teacher forcing. Physical cap bounds the remaining device memory, not host RAM. CPU rotated tensors still occupy CUDA storage. The parity gate requires identical greedy token sequences and teacher-forced top-1 choices on every tested position plus numerical logit and NLL bounds.",
+  "model_bytes": 4683073504,
+  "sha256": "731ece8d06dc7eda6f6572997feb9ee1258db0784827e642909d9b565641937b",
+  "visible_cuda_device": "0",
+  "gpu_inventory": [
+    [
+      "0",
+      "GPU-4c0db07f-6e52-9ebd-243b-9ab4a97a85a4",
+      "Tesla T4",
+      "15360",
+      "580.82.07"
+    ]
+  ],
+  "cuda_device_identity": {
+    "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+    "device_total_bytes": 15637086208
+  },
+  "nvml_device": "GPU-4c0db07f-6e52-9ebd-243b-9ab4a97a85a4",
+  "file_unchanged": true,
+  "crossing_vs_stock": null,
+  "crossing_vs_native_optimized": null,
+  "unique_crossing_vs_both_controls": null,
+  "crossing_detected": null
+}

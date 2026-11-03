@@ -1,0 +1,15 @@
+{
+  "revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5",
+  "hashes": {
+    "config.json": "d788c54a94283391b471576fac337f4d298d7f7e",
+    "generation_config.json": "c28f9c697cbc09f047434efec57556505af31111",
+    "merges.txt": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+    "model.safetensors.index.json": "f19a6485b4ed2c95c2e34021106b8a80ea1cdaf9",
+    "tokenizer.json": "443909a61d429dff23010e5bddd28ff530edda00",
+    "tokenizer_config.json": "acee076f49bf3c0298e15de0909d1da7b392f0c3",
+    "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569",
+    "LICENSE": "ed317377ac0abff39f17eec693ce664f4b8152af",
+    "model-00001-of-00002.safetensors": "5b684409377e037e5ed75d680a070126e841dab17e8cb9a818868deadf01ab39",
+    "model-00002-of-00002.safetensors": "8bc5227aae6174eaf0b589fd4fbeb0de046a1fc951a67f2d2538acad811e1068"
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "mode":"tile", "perturbation":false,
+ "completed_swaps":160,
+ "draw_elements_calls":55892,
+ "eligible_draws":53497,
+ "transformed_draws":53496,
+ "transformed_vertices":5252356,
+ "transformed_indices":16272147,
+ "original_draws":2395,
+ "skipped_shape":0,
+ "skipped_state":0,
+ "skipped_orthographic":2395,
+ "skipped_frame_window":0,
+ "perturbed_draws":0,
+ "nontrivial_products":42295747,
+ "native_checked_components":21009424,
+ "submitted_vertex_hash":"b7b72abb50edc1ba",
+ "qmuls_by_tile":[68100848,68091183,68102137,68100430]
+}

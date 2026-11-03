@@ -1,0 +1,624 @@
+{
+  "status": "completed",
+  "model_sha256": "7a1cc81d5f8cd99b11ed92ce1a70dfca257e81f8ace7b391f5a033b4c227a779",
+  "expected_parameters": 34980831232,
+  "host": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "order": [
+    "A",
+    "R128",
+    "R2",
+    "T128a",
+    "T2a",
+    "T2b",
+    "T128b"
+  ],
+  "threads": 4,
+  "runs": {
+    "A": {
+      "mode": "A",
+      "width": 128,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 0,
+      "scale_rows": 0,
+      "scale_count": 0,
+      "scale_seconds": 0.0,
+      "rope_seconds": 0.0,
+      "per_step_times": [
+        {
+          "scale_ns": 0,
+          "rope_ns": 0
+        },
+        {
+          "scale_ns": 0,
+          "rope_ns": 0
+        },
+        {
+          "scale_ns": 0,
+          "rope_ns": 0
+        }
+      ],
+      "scale_timer_intervals": 0,
+      "rtl_instructions": 0,
+      "rtl_saturations": 0,
+      "rss_kib": 8017964,
+      "inference_seconds": 20.213,
+      "reply": "I'm sorry"
+    },
+    "R128": {
+      "mode": "R",
+      "width": 128,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 240,
+      "scale_rows": 189440,
+      "scale_count": 189440,
+      "scale_seconds": 0.213576639,
+      "rope_seconds": 0.634320565,
+      "per_step_times": [
+        {
+          "scale_ns": 201216170,
+          "rope_ns": 596690705
+        },
+        {
+          "scale_ns": 6090515,
+          "rope_ns": 18683726
+        },
+        {
+          "scale_ns": 6269954,
+          "rope_ns": 18946134
+        }
+      ],
+      "scale_timer_intervals": 240,
+      "rtl_instructions": 0,
+      "rtl_saturations": 0,
+      "rss_kib": 8008744,
+      "inference_seconds": 23.252,
+      "reply": "I'm sorry"
+    },
+    "R2": {
+      "mode": "R",
+      "width": 2,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 240,
+      "scale_rows": 189440,
+      "scale_count": 12124160,
+      "scale_seconds": 0.54466087,
+      "rope_seconds": 0.93634428,
+      "per_step_times": [
+        {
+          "scale_ns": 512911813,
+          "rope_ns": 878063336
+        },
+        {
+          "scale_ns": 16256926,
+          "rope_ns": 29434758
+        },
+        {
+          "scale_ns": 15492131,
+          "rope_ns": 28846186
+        }
+      ],
+      "scale_timer_intervals": 240,
+      "rtl_instructions": 0,
+      "rtl_saturations": 0,
+      "rss_kib": 8141080,
+      "inference_seconds": 22.122,
+      "reply": "I'm sorry"
+    },
+    "T128a": {
+      "mode": "T",
+      "width": 128,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 240,
+      "scale_rows": 189440,
+      "scale_count": 189440,
+      "scale_seconds": 0.220392036,
+      "rope_seconds": 11.242098362,
+      "per_step_times": [
+        {
+          "scale_ns": 206981119,
+          "rope_ns": 10512108379
+        },
+        {
+          "scale_ns": 7070050,
+          "rope_ns": 368744407
+        },
+        {
+          "scale_ns": 6340867,
+          "rope_ns": 361245576
+        }
+      ],
+      "scale_timer_intervals": 240,
+      "rtl_instructions": 72744960,
+      "rtl_saturations": 0,
+      "rss_kib": 8142444,
+      "inference_seconds": 33.292,
+      "reply": "I'm sorry"
+    },
+    "T2a": {
+      "mode": "T",
+      "width": 2,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 240,
+      "scale_rows": 189440,
+      "scale_count": 12124160,
+      "scale_seconds": 0.573409166,
+      "rope_seconds": 11.501661942,
+      "per_step_times": [
+        {
+          "scale_ns": 542259665,
+          "rope_ns": 10752094945
+        },
+        {
+          "scale_ns": 15674451,
+          "rope_ns": 371109351
+        },
+        {
+          "scale_ns": 15475050,
+          "rope_ns": 378457646
+        }
+      ],
+      "scale_timer_intervals": 240,
+      "rtl_instructions": 72744960,
+      "rtl_saturations": 0,
+      "rss_kib": 8140912,
+      "inference_seconds": 32.842,
+      "reply": "I'm sorry"
+    },
+    "T2b": {
+      "mode": "T",
+      "width": 2,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 240,
+      "scale_rows": 189440,
+      "scale_count": 12124160,
+      "scale_seconds": 0.553847688,
+      "rope_seconds": 11.555354105,
+      "per_step_times": [
+        {
+          "scale_ns": 519463268,
+          "rope_ns": 10737162609
+        },
+        {
+          "scale_ns": 16043229,
+          "rope_ns": 432691904
+        },
+        {
+          "scale_ns": 18341191,
+          "rope_ns": 385499592
+        }
+      ],
+      "scale_timer_intervals": 240,
+      "rtl_instructions": 72744960,
+      "rtl_saturations": 0,
+      "rss_kib": 8143316,
+      "inference_seconds": 36.397,
+      "reply": "I'm sorry"
+    },
+    "T128b": {
+      "mode": "T",
+      "width": 128,
+      "tokens": [
+        48,
+        6071,
+        59076
+      ],
+      "prompt_ids": [
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        5417,
+        206,
+        49700,
+        29684,
+        33,
+        3119,
+        1801,
+        2816,
+        4254,
+        2816,
+        38,
+        35,
+        99,
+        1748,
+        70,
+        1883,
+        99,
+        37,
+        206,
+        35,
+        99,
+        1748,
+        70,
+        6734,
+        99,
+        37,
+        73054,
+        206
+      ],
+      "coverage_nodes": 240,
+      "scale_rows": 189440,
+      "scale_count": 189440,
+      "scale_seconds": 0.21433898,
+      "rope_seconds": 11.274711695,
+      "per_step_times": [
+        {
+          "scale_ns": 201368576,
+          "rope_ns": 10534803249
+        },
+        {
+          "scale_ns": 6818582,
+          "rope_ns": 375702191
+        },
+        {
+          "scale_ns": 6151822,
+          "rope_ns": 364206255
+        }
+      ],
+      "scale_timer_intervals": 240,
+      "rtl_instructions": 72744960,
+      "rtl_saturations": 0,
+      "rss_kib": 8136432,
+      "inference_seconds": 35.951,
+      "reply": "I'm sorry"
+    }
+  },
+  "scope": "One chat prompt, three scored token positions; CPU reference token histories. One simulated tile. Scale time measures host scale computation and stores per routed node, excluding quantization and tile execution. Full inference timing excludes model load and includes simulator verification and instrumentation.",
+  "provenance": {
+    "llama_source": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e",
+    "libs": {
+      "libggml-base.so": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc",
+      "libggml-cpu.so": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+      "libggml.so": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+      "libllama.so": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a"
+    },
+    "tile_sha256": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+    "binary_sha256": "dbcc85dc6fe7cc3e7df20ceea6bec03c7f2aa4ada5e76bc74114dedadb42ef8b"
+  },
+  "score_drift": {
+    "128": {
+      "relative_l2_pct": [
+        1.5938287936313675,
+        3.2696826655382045,
+        2.8012039046898054
+      ],
+      "mean_pct": 2.5549051212864593,
+      "worst_pct": 3.2696826655382045,
+      "greedy_matches": [
+        true,
+        true,
+        true
+      ],
+      "oracle_and_repeats_bit_exact": true
+    },
+    "2": {
+      "relative_l2_pct": [
+        1.9722142806938618,
+        3.049689811827368,
+        1.699140734153063
+      ],
+      "mean_pct": 2.2403482755580977,
+      "worst_pct": 3.049689811827368,
+      "greedy_matches": [
+        true,
+        true,
+        true
+      ],
+      "oracle_and_repeats_bit_exact": true
+    }
+  },
+  "rtl_timing_seconds": {
+    "128": {
+      "scale_seconds": {
+        "repetitions": [
+          0.220392036,
+          0.21433898
+        ],
+        "median": 0.217365508,
+        "minimum": 0.21433898,
+        "maximum": 0.220392036
+      },
+      "rope_seconds": {
+        "repetitions": [
+          11.242098362,
+          11.274711695
+        ],
+        "median": 11.2584050285,
+        "minimum": 11.242098362,
+        "maximum": 11.274711695
+      },
+      "inference_seconds": {
+        "repetitions": [
+          33.292,
+          35.951
+        ],
+        "median": 34.6215,
+        "minimum": 33.292,
+        "maximum": 35.951
+      }
+    },
+    "2": {
+      "scale_seconds": {
+        "repetitions": [
+          0.573409166,
+          0.553847688
+        ],
+        "median": 0.563628427,
+        "minimum": 0.553847688,
+        "maximum": 0.573409166
+      },
+      "rope_seconds": {
+        "repetitions": [
+          11.501661942,
+          11.555354105
+        ],
+        "median": 11.528508023499999,
+        "minimum": 11.501661942,
+        "maximum": 11.555354105
+      },
+      "inference_seconds": {
+        "repetitions": [
+          32.842,
+          36.397
+        ],
+        "median": 34.6195,
+        "minimum": 32.842,
+        "maximum": 36.397
+      }
+    }
+  },
+  "per_pair_mean_drift_lower": true,
+  "per_pair_worst_drift_lower": true,
+  "per_pair_worst_meets_point_one_percent": false,
+  "mean_change_percentage_points": -0.3145568457283616,
+  "scale_time_delta_seconds": 0.34626291900000006
+}

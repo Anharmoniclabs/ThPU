@@ -1,0 +1,6 @@
+{
+  "cpu_unit_tests": "completed",
+  "gpu_setup": "completed",
+  "phase_sweep": "completed",
+  "weight_placement": "completed"
+}

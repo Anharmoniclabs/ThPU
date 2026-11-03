@@ -1,0 +1,5 @@
+Run python warp_torus_defects.py > rerun.csv
+Run recorded on x86_64, Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0.
+Settings: default CLI arguments, one CPU thread, relative error tolerance 1e-10.
+Each apply time is for a batch of four complex right-hand sides.
+Setup includes matrix construction and factorization for sparse LU, and symbol construction and defect-factor setup for Fourier/Woodbury. Graph edit generation and validation are outside both clocks. The permutation controls are untimed.

@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "rtl_commit": "b843cb324db8c1a8680a6f87a6687491d9fcdf60",
+  "topology": {
+    "passed": true,
+    "cases": 64,
+    "pixels_compared": 256,
+    "all_outputs_identical": true,
+    "arithmetic": "identical STENCIL4 Q1.15",
+    "direct": {
+      "cycles_per_2x2_image": 33,
+      "neighbor_packets": 8,
+      "interconnect_bytes": 32,
+      "shared_neighbor_reads": 0,
+      "shared_neighbor_bytes": 0,
+      "implementation": "four real RTL routers, four local SRAMs, four compute tiles, serialized schedule"
+    },
+    "shared": {
+      "cycles_per_2x2_image": 36,
+      "shared_reads_total": 12,
+      "shared_writes_total": 8,
+      "shared_data_bytes_total": 40,
+      "neighbor_read_bytes": 16,
+      "implementation": "one single-ported RTL SRAM, four identical compute tiles"
+    },
+    "cycle_difference_shared_minus_direct": 3,
+    "direct_cycle_reduction_percent": 8.333333333333334,
+    "topology_advantage_observed": true,
+    "interpretation": "A positive cycle difference favors direct neighbor routing. A nonpositive value means this serialized router schedule did not beat the shared-memory baseline.",
+    "cases_file": "fabric_cases.json"
+  },
+  "precision_aggregate": {
+    "q15": {
+      "mean_relative_l2": 0.01136504917057479,
+      "max_relative_l2": 0.015549129312159514,
+      "all_top1_match": true,
+      "score_vectors": 10,
+      "tile_qmul_values": 2388736
+    },
+    "block256_q15": {
+      "mean_relative_l2": 0.011468345565859173,
+      "max_relative_l2": 0.014484693487079314,
+      "all_top1_match": true,
+      "score_vectors": 10,
+      "tile_qmul_values": 2388736
+    },
+    "block64_q15": {
+      "mean_relative_l2": 0.012461661924080861,
+      "max_relative_l2": 0.02329063946015794,
+      "all_top1_match": true,
+      "score_vectors": 10,
+      "tile_qmul_values": 2388736
+    },
+    "dual_q15": {
+      "mean_relative_l2": 0.0112282734137297,
+      "max_relative_l2": 0.01468217605718335,
+      "all_top1_match": true,
+      "score_vectors": 10,
+      "tile_qmul_values": 9554944
+    }
+  },
+  "recommended_for_35b": "dual_q15",
+  "scope": "64 2x2 stencil inputs and five prompts with two score positions each",
+  "best_mean_error_reduction_percent": 1.203477035534665,
+  "best_max_error_reduction_percent": 5.575574281822975
+}

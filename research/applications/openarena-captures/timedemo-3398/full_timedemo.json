@@ -1,0 +1,82 @@
+{
+  "game": "OpenArena 0.8.8, packaged ioquake3",
+  "demo": "demo088-test1 (provided in pak6-patch088.pk3)",
+  "size": [
+    320,
+    240
+  ],
+  "engine_library": "llvmpipe/LLVM 20.1.2, host CPU",
+  "native_vs_tile_mode": "Instrumented native OpenGL versus four-tile functional emulation, full timedemo. No glReadPixels. 2 llvmpipe CPU threads. One sequential sample per mode on this machine. No display latency.",
+  "instrumentation_note": "Benchmark source snapshot predates an optional float-coordinate checker and state-query overhead cleanup. The vertex arithmetic and API transfer are identical to the packaged build.",
+  "hashes": {
+    "game_elf": "0183dde7d1be3a7bcd4e7e34c3f9e891fff85e6903f530b7d0db3414dc277220",
+    "game_renderer": "41855f6036a839604d97aea2e65bc9f0d34a4436cbe07b8da2f9447dd3786637",
+    "tile_fabric": "12aac7754a1dcb1c93e12f57ffa254e35f95f72c112364f68fcdbad2b3988a98",
+    "gl_interposer": "091b085341e4f9c7348a23a0203e4c5493477c2e4423bf44c58315254ab3e78a",
+    "frame_observer": "bd7baadce6bb1b39a3dd73224e3cb8aa9ae515151f70e9b26d2d0ec77adcb5a6"
+  },
+  "runs": {
+    "native": {
+      "timing": {
+        "engine": "3398 frames 26.9 seconds 126.3 fps",
+        "elapsed_with_startup_seconds": 28.538676123000187
+      },
+      "driver": {
+        "mode": "native",
+        "perturbation": false,
+        "completed_swaps": 3436,
+        "draw_elements_calls": 1327471,
+        "eligible_draws": 1276752,
+        "transformed_draws": 0,
+        "transformed_vertices": 0,
+        "transformed_indices": 0,
+        "original_draws": 1327471,
+        "skipped_shape": 0,
+        "skipped_state": 0,
+        "skipped_orthographic": 50719,
+        "skipped_frame_window": 0,
+        "perturbed_draws": 0,
+        "nontrivial_products": 0,
+        "submitted_vertex_hash": "14650fb0739d0383",
+        "qmuls_by_tile": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "exit_code": 0
+    },
+    "tile": {
+      "timing": {
+        "engine": "3398 frames 86.6 seconds 39.2 fps",
+        "elapsed_with_startup_seconds": 87.69871941699967
+      },
+      "driver": {
+        "mode": "tile",
+        "perturbation": false,
+        "completed_swaps": 3436,
+        "draw_elements_calls": 1328252,
+        "eligible_draws": 1277533,
+        "transformed_draws": 1277533,
+        "transformed_vertices": 100128734,
+        "transformed_indices": 311851872,
+        "original_draws": 50719,
+        "skipped_shape": 0,
+        "skipped_state": 0,
+        "skipped_orthographic": 50719,
+        "skipped_frame_window": 0,
+        "perturbed_draws": 0,
+        "nontrivial_products": 799190198,
+        "submitted_vertex_hash": "3f174d33a5e9916b",
+        "qmuls_by_tile": [
+          1353243822,
+          1353350202,
+          1353314443,
+          1353294749
+        ]
+      },
+      "exit_code": 0
+    }
+  }
+}

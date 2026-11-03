@@ -1,0 +1,1 @@
+{"device":"llvmpipe (LLVM 20.1.2, 256 bits)","width":64,"height":64,"triangles":7,"draw_calls":1}

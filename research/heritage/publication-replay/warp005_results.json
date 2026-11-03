@@ -1,0 +1,141 @@
+{
+  "environment": {
+    "torch": "2.6.0+cpu",
+    "cpu": "x86_64",
+    "threads": 1
+  },
+  "trained_model_comparison": [
+    {
+      "batch": 1,
+      "tokens": 16,
+      "latency_ms": {
+        "baseline_linear": 0.5135,
+        "warp_dense": 0.9225,
+        "warp_sparse_incidence": 0.9593,
+        "warp_stencil": 0.9598
+      },
+      "warp_max_abs_logit_error": {
+        "warp_dense": 0.0,
+        "warp_sparse_incidence": 2.682209014892578e-06,
+        "warp_stencil": 2.2649765014648438e-06
+      },
+      "stencil_vs_baseline_speedup": 0.535
+    },
+    {
+      "batch": 1,
+      "tokens": 48,
+      "latency_ms": {
+        "baseline_linear": 0.6273,
+        "warp_dense": 1.2024,
+        "warp_sparse_incidence": 1.3813,
+        "warp_stencil": 1.3243
+      },
+      "warp_max_abs_logit_error": {
+        "warp_dense": 0.0,
+        "warp_sparse_incidence": 3.814697265625e-06,
+        "warp_stencil": 2.86102294921875e-06
+      },
+      "stencil_vs_baseline_speedup": 0.474
+    },
+    {
+      "batch": 8,
+      "tokens": 16,
+      "latency_ms": {
+        "baseline_linear": 1.1598,
+        "warp_dense": 1.7009,
+        "warp_sparse_incidence": 1.9488,
+        "warp_stencil": 1.4764
+      },
+      "warp_max_abs_logit_error": {
+        "warp_dense": 0.0,
+        "warp_sparse_incidence": 3.814697265625e-06,
+        "warp_stencil": 2.9802322387695312e-06
+      },
+      "stencil_vs_baseline_speedup": 0.786
+    },
+    {
+      "batch": 8,
+      "tokens": 48,
+      "latency_ms": {
+        "baseline_linear": 3.514,
+        "warp_dense": 4.1745,
+        "warp_sparse_incidence": 4.8064,
+        "warp_stencil": 4.6824
+      },
+      "warp_max_abs_logit_error": {
+        "warp_dense": 0.0,
+        "warp_sparse_incidence": 7.152557373046875e-06,
+        "warp_stencil": 6.198883056640625e-06
+      },
+      "stencil_vs_baseline_speedup": 0.75
+    },
+    {
+      "batch": 32,
+      "tokens": 16,
+      "latency_ms": {
+        "baseline_linear": 3.168,
+        "warp_dense": 4.0918,
+        "warp_sparse_incidence": 5.1308,
+        "warp_stencil": 4.439
+      },
+      "warp_max_abs_logit_error": {
+        "warp_dense": 0.0,
+        "warp_sparse_incidence": 4.76837158203125e-06,
+        "warp_stencil": 7.3909759521484375e-06
+      },
+      "stencil_vs_baseline_speedup": 0.714
+    },
+    {
+      "batch": 32,
+      "tokens": 48,
+      "latency_ms": {
+        "baseline_linear": 11.9152,
+        "warp_dense": 15.0348,
+        "warp_sparse_incidence": 13.6021,
+        "warp_stencil": 16.0749
+      },
+      "warp_max_abs_logit_error": {
+        "warp_dense": 0.0,
+        "warp_sparse_incidence": 8.821487426757812e-06,
+        "warp_stencil": 9.5367431640625e-06
+      },
+      "stencil_vs_baseline_speedup": 0.741
+    }
+  ],
+  "operator_comparison": [
+    {
+      "side": 4,
+      "width": 64,
+      "dense_ms": 0.2388,
+      "generic_sparse_ms": 0.4175,
+      "stencil_ms": 0.2747,
+      "stencil_error": 2.9802322387695312e-08,
+      "generic_sparse_error": 3.3527612686157227e-08
+    },
+    {
+      "side": 8,
+      "width": 128,
+      "dense_ms": 0.4105,
+      "generic_sparse_ms": 0.7243,
+      "stencil_ms": 0.4134,
+      "stencil_error": 3.725290298461914e-08,
+      "generic_sparse_error": 3.725290298461914e-08
+    },
+    {
+      "side": 16,
+      "width": 256,
+      "dense_ms": 1.8827,
+      "generic_sparse_ms": 2.7144,
+      "stencil_ms": 0.8788,
+      "stencil_error": 2.9802322387695312e-08,
+      "generic_sparse_error": 2.9802322387695312e-08
+    }
+  ],
+  "parameters": {
+    "baseline_linear": 115328,
+    "warp_dense": 115786,
+    "warp_sparse_incidence": 115786,
+    "warp_stencil": 115786
+  },
+  "interpretation": "All methods run on CPU; matched WARP implementations share weights. Baseline model has different trained weights. No evidence of intrinsic topological superiority."
+}

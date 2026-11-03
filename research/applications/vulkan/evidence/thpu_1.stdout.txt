@@ -1,0 +1,1 @@
+{"device":"AnharmonicLabs ThPU four-tile emulator (experimental offscreen subset)","width":64,"height":64,"triangles":7,"draw_calls":1}

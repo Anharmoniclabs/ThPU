@@ -1,0 +1,83 @@
+{
+  "name": "AnharmonicLabs TGPU ISA/ALU functional validation v0.1",
+  "environment": "Python / NumPy CPU",
+  "scope": "reference emulator, not RTL simulation",
+  "tests": {
+    "encode_decode": {
+      "status": "PASS",
+      "seconds": 0.013441,
+      "instruction_bits": 32,
+      "roundtrips": 4096
+    },
+    "alu_q15": {
+      "status": "PASS",
+      "seconds": 0.029213,
+      "vectors": 12525,
+      "reference_vectors_file": "alu_vectors.mem",
+      "q15_rounding": "nearest, ties away from zero",
+      "overflow": "saturating"
+    },
+    "instruction_execution": {
+      "status": "PASS",
+      "seconds": 6.7e-05,
+      "arithmetic_program": "PASS",
+      "scratch_load_store": "PASS",
+      "halt": "PASS"
+    },
+    "graph_stencil": {
+      "status": "PASS",
+      "seconds": 0.025116,
+      "scales": {
+        "4": {
+          "max_q15_delta": 0,
+          "nodes": 16
+        },
+        "8": {
+          "max_q15_delta": 0,
+          "nodes": 64
+        },
+        "16": {
+          "max_q15_delta": 0,
+          "nodes": 256
+        }
+      },
+      "method": "4-neighbor periodic, quantized graph stencil",
+      "sequential_GACC_saturation_counterexample": {
+        "wide_result": 0,
+        "repeated_GACC_result": -12233
+      },
+      "required_hardware_fix": "17-bit delta and wide accumulator before final saturation"
+    },
+    "braid_algebra": {
+      "status": "PASS",
+      "seconds": 0.000269,
+      "yang_baxter_braid_residual": 3.597533769998862e-16,
+      "unitarity_residual": 2.4862224897251515e-16,
+      "inverse_word_residual": 2.25884517921284e-16
+    },
+    "rft_phase": {
+      "status": "PASS",
+      "seconds": 0.001161,
+      "max_magnitude_difference_vs_fft": 4.440892098500626e-16,
+      "norm_error": 1.7763568394002505e-15,
+      "sparsity_advantage": "none, identical FFT coefficient magnitudes"
+    },
+    "routing_semantics": {
+      "status": "PASS",
+      "seconds": 0.019525,
+      "packet_routes_checked": 600,
+      "fabric": "64-tile 8x8 torus",
+      "routing_does_not_implicitly_apply_braid": true,
+      "timing_accurate": false
+    },
+    "fault_injection": {
+      "status": "PASS",
+      "seconds": 2.9e-05,
+      "single_bit_fault_detected": true,
+      "two_bit_fault_not_detected": true,
+      "mechanism": "byte parity detection, not ECC or correction"
+    }
+  },
+  "rtl_simulated": false,
+  "overall": "PASS"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "side": 16,
+    "vertices": 256,
+    "seed": 37,
+    "defects": 64,
+    "direct_error": 4.715765633307774e-16,
+    "known_map_error": 4.715765633307772e-16,
+    "blind_map_error": 3.5831607473087645
+  },
+  {
+    "side": 16,
+    "vertices": 256,
+    "seed": 71,
+    "defects": 64,
+    "direct_error": 5.076673394983957e-16,
+    "known_map_error": 5.076673394983959e-16,
+    "blind_map_error": 6.821302717357635
+  },
+  {
+    "side": 16,
+    "vertices": 256,
+    "seed": 101,
+    "defects": 64,
+    "direct_error": 4.702447967204912e-16,
+    "known_map_error": 4.702447967204912e-16,
+    "blind_map_error": 3.5817691985367914
+  },
+  {
+    "side": 32,
+    "vertices": 1024,
+    "seed": 37,
+    "defects": 64,
+    "direct_error": 7.221936416363086e-16,
+    "known_map_error": 7.221936416363091e-16,
+    "blind_map_error": 1.124884892553149
+  },
+  {
+    "side": 32,
+    "vertices": 1024,
+    "seed": 71,
+    "defects": 64,
+    "direct_error": 7.484852408408128e-16,
+    "known_map_error": 7.4848524084081275e-16,
+    "blind_map_error": 1.1737135923963633
+  },
+  {
+    "side": 32,
+    "vertices": 1024,
+    "seed": 101,
+    "defects": 64,
+    "direct_error": 7.441263260892656e-16,
+    "known_map_error": 7.441263260892658e-16,
+    "blind_map_error": 1.3427290866289177
+  }
+]

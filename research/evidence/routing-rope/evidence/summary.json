@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "stage": "done",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "host": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "verilator": "rev UNKNOWN.REV",
+  "mesh_pixels_per_mode": 256,
+  "overlap_vs_shared_cycle_reduction_pct": 31.818181818181817,
+  "selected_rotary_width": 2,
+  "heldout_baseline_pct": 0.008688635087425192,
+  "heldout_selected_pct": 0.004573498599996247,
+  "rotary_local_pass": true
+}

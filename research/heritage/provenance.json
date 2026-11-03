@@ -1,0 +1,945 @@
+{
+  "scope": "paths relative to research/",
+  "inputs": [
+    {
+      "file": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "sha256": "ca4b0f8d635a5a89ef28054a2989f33576515a8bd5caf346d5fb3751669a024d",
+      "bytes": 91387,
+      "archive_key": "tile-isa-v0.1",
+      "source": "heritage/original-packages/AnharmonicLabs_TGPU_v0_1_Research_Package.zip"
+    },
+    {
+      "file": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "sha256": "ff818ccb4fc3c654feee90f05e3dbc54db66ad6384d6156f6b5acebe76808f58",
+      "bytes": 26967,
+      "archive_key": "initial-green-gram",
+      "source": null
+    },
+    {
+      "file": "AnharmonicLabs_WARP_ProofGate.zip",
+      "sha256": "59017e0ad18f8d2c89202a21139b2168cc8f904bf246ec34d90efebb8f3a7f4e",
+      "bytes": 11123,
+      "archive_key": "proof-dispatch",
+      "source": null
+    },
+    {
+      "file": "PhiState_WARP_Source_and_Checks.zip",
+      "sha256": "92a9828f2a453b6e3089cc808ad22e9fe38b84f307b4c4f81c136d429cb2992a",
+      "bytes": 152763,
+      "archive_key": "phistate-warp/source-checks",
+      "source": "heritage/original-packages/PhiState_WARP_Source_and_Checks.zip"
+    },
+    {
+      "file": "warp_torus_benchmark.zip",
+      "sha256": "097f229c6355f53dc4e060e4fcd89613158081b1c91cddb86a9bbc30aaf08c8d",
+      "bytes": 5730,
+      "archive_key": "torus-baseline",
+      "source": "heritage/original-packages/warp_torus_benchmark.zip"
+    },
+    {
+      "file": "warp_replication_20261101T180659_511430Z.zip",
+      "sha256": "7a0969f6437291863c22bb3012d83e2dd77f02452234ef179b4a4001600d32f5",
+      "bytes": 15976,
+      "archive_key": "toeplitz-replication",
+      "source": "heritage/original-packages/warp_replication_20261101T180659_511430Z.zip"
+    },
+    {
+      "file": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "sha256": "f92820d21bbee9df883881ec05f308f7756698641549b3944f225f98a49b894d",
+      "bytes": 7848,
+      "archive_key": "toeplitz-service",
+      "source": "heritage/original-packages/warp_journal_v2_20261101T182412_021897Z.zip"
+    },
+    {
+      "file": "PhiState_WARP_Grounding_Calibration.ipynb",
+      "bytes": 33435,
+      "sha256": "da1dfdb1624ccccb5c88cf412e765bce7a09478ba2d0e62bf6c7db946fee61a6",
+      "source": "heritage/phistate-warp/PhiState_WARP_Grounding_Calibration.ipynb",
+      "treatment": "retained original"
+    },
+    {
+      "file": "PhiState_WARP_Training_Journal.ipynb",
+      "bytes": 232407,
+      "sha256": "53484c6c664db01005883dd54e16ae5606a7b8b954b8a62cf508c6dfbde7657c",
+      "source": "heritage/phistate-warp/PhiState_WARP_Training_Journal.ipynb",
+      "treatment": "retained original"
+    },
+    {
+      "file": "TGPU_ISA_RTL_ALU_SPEC_v0_1.md",
+      "bytes": 19522,
+      "sha256": "327442f4419b61288d0629ccd5282a3cd045257c7609400366a5782ff8b0a5e5",
+      "source": "heritage/tile-isa-v0.1/TGPU_ISA_RTL_ALU_SPEC_v0_1.md",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "ThPU_CUDA_GreenGram_Journal(1).ipynb",
+      "bytes": 32481,
+      "sha256": "bfaf1e77a082e1b9b2f0664227df54d683574092434c3bcc37f9a5b6957886bd",
+      "source": "green-gram/evidence/ThPU_CUDA_GreenGram_Journal.ipynb",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "WARP_CUDA_ASM_Gate.ipynb",
+      "bytes": 6394,
+      "sha256": "01381e7c046b54b10b20b6838447863a0e5ef22204ef46952138b1c8bc0d0c9c",
+      "source": "heritage/runtime-journals/WARP_CUDA_ASM_Gate.ipynb",
+      "treatment": "retained original"
+    },
+    {
+      "file": "WARP_Runtime_Journal.ipynb",
+      "bytes": 9487,
+      "sha256": "c82727857ddbc6c44402a5728f5b0206fae518b34fe458e0c05982d087cf0dfb",
+      "source": "heritage/runtime-journals/WARP_Runtime_Journal.ipynb",
+      "treatment": "retained original"
+    },
+    {
+      "file": "tgpu_alu.sv",
+      "bytes": 2579,
+      "sha256": "77a20bf69f96a6e7726c4c4e661bc5e9131dd85d9528545bb06b877bccd5ac27",
+      "source": "heritage/tile-isa-v0.1/rtl/tgpu_alu.sv",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "tgpu_reference.py",
+      "bytes": 8453,
+      "sha256": "9365518c85000f58055c8284462534b903a540806db5e42004e4cd7cd5c1ac71",
+      "source": "heritage/tile-isa-v0.1/tgpu_reference.py",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "thpu/AnharmonicLabs_ThPU_32B_Parity_Retest(1).ipynb",
+      "bytes": 115470,
+      "sha256": "ed581aef80c3d5cf0e38dcc3bcea8190ccf502e6eced56878ba5f5d7498fb097",
+      "source": "heritage/command-r-precursors/Qwen_32B_RoPE_and_Dense_Key_Projection.ipynb",
+      "treatment": "retained original"
+    },
+    {
+      "file": "thpu/AnharmonicLabs_ThPU_Evidence_Audit.pdf",
+      "bytes": 100670,
+      "sha256": "da0fe0f08bc45cf4a1f9cff4102a5012de73fd61433d4a806b9d278af179ffec",
+      "source": "heritage/audit/AnharmonicLabs_ThPU_Evidence_Audit.pdf",
+      "treatment": "retained original"
+    },
+    {
+      "file": "thpu/Exploded ThPU PCIe Accelerator Concept.png",
+      "bytes": 2610844,
+      "sha256": "8610caaf46cdb92db8e9e5365e02cfd876ac1a805c7d5021a0f0c0245c4d7030",
+      "source": "heritage/concept/Exploded_ThPU_PCIe_Accelerator_Concept.png",
+      "treatment": "retained original"
+    },
+    {
+      "file": "topogpu_concept_audit(1).py",
+      "bytes": 5897,
+      "sha256": "6aa8f8b7c08337abc68a341debf0de2241030d689d21deae3a4a88381ae3f547",
+      "source": "heritage/concept/topogpu_concept_audit.py",
+      "treatment": "retained original"
+    },
+    {
+      "file": "topogpu_concept_audit.py",
+      "bytes": 5897,
+      "sha256": "6aa8f8b7c08337abc68a341debf0de2241030d689d21deae3a4a88381ae3f547",
+      "source": "heritage/concept/topogpu_concept_audit.py",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "warp.pt",
+      "bytes": 479503,
+      "sha256": "00d5383d48af8886372cd239af3dcdaacdeee7d4a7ce324fd78a2b598a4d01f2",
+      "source": "source/vram_probe/assets/warp.pt",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "warp004_benchmark.py",
+      "bytes": 3212,
+      "sha256": "7bf05956c149e844ca93a5bdc2d4926b6e62783d611442a48c7459ec0121200d",
+      "source": "heritage/learned-mixer/warp004_benchmark.py",
+      "treatment": "retained original"
+    },
+    {
+      "file": "warp004_results.json",
+      "bytes": 1256,
+      "sha256": "22591c4ce1a2ad67dfef592f9688d46b432aeb45fa0282fe3731c9e2bb475ecd",
+      "source": "heritage/learned-mixer/warp004_results.json",
+      "treatment": "retained original"
+    },
+    {
+      "file": "warp005_fair_benchmark.py",
+      "bytes": 4206,
+      "sha256": "e084689199bf5679cc9bb10812ee273fe2f610245d417d1ff49ca3a048eb9dc6",
+      "source": "heritage/learned-mixer/warp005_fair_benchmark.py",
+      "treatment": "retained original"
+    },
+    {
+      "file": "warp005_results.json",
+      "bytes": 3809,
+      "sha256": "8f698920e3ced7cdb25f0c248c1c5cc77281dec850cb84b58c2f9898127d5b14",
+      "source": "heritage/learned-mixer/warp005_results.json",
+      "treatment": "retained original"
+    },
+    {
+      "file": "warp_green_implicit(1).py",
+      "bytes": 6992,
+      "sha256": "d81dc2323ffaf4a460d9ff16bf906d714b012330ff6cfac804b220644ba11303",
+      "source": "green-gram/legacy/warp_green_implicit.py",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "warp_green_implicit.py",
+      "bytes": 6992,
+      "sha256": "d81dc2323ffaf4a460d9ff16bf906d714b012330ff6cfac804b220644ba11303",
+      "source": "green-gram/legacy/warp_green_implicit.py",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "warp_topological_lm.py",
+      "bytes": 8303,
+      "sha256": "82525102ad8188d15d06917f5dcbbaeb91cd526da77c64206771c8bfd8144dfe",
+      "source": "source/vram_probe/assets/warp_topological_lm.py",
+      "treatment": "byte-identical archival alias"
+    },
+    {
+      "file": "baseline.pt",
+      "bytes": 473255,
+      "sha256": "38398bbef0b0f1f4f74e888c530be53c17aaaaf1d0a87cc839e03878bcb439a5",
+      "source": "heritage/learned-mixer/baseline.pt",
+      "treatment": "retained original; paired linear control"
+    }
+  ],
+  "archive_members": [
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "README.md",
+      "bytes": 1825,
+      "sha256": "a2eb5339107d6ca619f17e113639df75591f7192911e29f313b629d0a552d65e",
+      "readable": "heritage/tile-isa-v0.1/README.md"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "TGPU_ISA_RTL_ALU_SPEC_v0_1.md",
+      "bytes": 19522,
+      "sha256": "327442f4419b61288d0629ccd5282a3cd045257c7609400366a5782ff8b0a5e5",
+      "readable": "heritage/tile-isa-v0.1/TGPU_ISA_RTL_ALU_SPEC_v0_1.md"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "tgpu_reference.py",
+      "bytes": 8453,
+      "sha256": "9365518c85000f58055c8284462534b903a540806db5e42004e4cd7cd5c1ac71",
+      "readable": "heritage/tile-isa-v0.1/tgpu_reference.py"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "verify_tgpu.py",
+      "bytes": 7003,
+      "sha256": "966d781225ac93cf49d15f5460c935577389e262c1baf88424086ea8ab3a4f91",
+      "readable": "heritage/tile-isa-v0.1/verify_tgpu.py"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "verification_results.json",
+      "bytes": 2380,
+      "sha256": "d82df11574c0d214a898aef73389938caef926f14187b1d5789a51144afad288",
+      "readable": "heritage/tile-isa-v0.1/verification_results.json"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "alu_vectors.mem",
+      "bytes": 237975,
+      "sha256": "f7b3b45f166762ff5aa8b1c79ff1e228d5caf3503f21deba3843af175050199d",
+      "readable": "heritage/tile-isa-v0.1/alu_vectors.mem"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "rtl/tgpu_alu.sv",
+      "bytes": 2579,
+      "sha256": "77a20bf69f96a6e7726c4c4e661bc5e9131dd85d9528545bb06b877bccd5ac27",
+      "readable": "heritage/tile-isa-v0.1/rtl/tgpu_alu.sv"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "rtl/tgpu_decoder.sv",
+      "bytes": 1360,
+      "sha256": "d51a87fe14e1429f6422955f0baedeff1eaec054f7aeb3b1273f18554b39be01",
+      "readable": "heritage/tile-isa-v0.1/rtl/tgpu_decoder.sv"
+    },
+    {
+      "archive": "AnharmonicLabs_TGPU_v0_1_Research_Package.zip",
+      "member": "tb/tb_tgpu_alu.sv",
+      "bytes": 1107,
+      "sha256": "6a65a81376897dc1750f98c2641e1e6502f33098bf2f9dcb3494ad3272efb557",
+      "readable": "heritage/tile-isa-v0.1/tb/tb_tgpu_alu.sv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/README.md",
+      "bytes": 5933,
+      "sha256": "816ec574a658bfded8cf2af4c0019d8181bcef99bc80932dea9f321c8c1a421f",
+      "readable": "heritage/initial-green-gram/README.md"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/warp_torus_defects.py",
+      "bytes": 6917,
+      "sha256": "83b0e0f4f8296fcbdb6e2328e7bb0ce2362f0201241755755d7d592abe27c53d",
+      "readable": "heritage/initial-green-gram/warp_torus_defects.py"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/results.csv",
+      "bytes": 5653,
+      "sha256": "b0e03641444b1fe533473d3905371b6b6d426b9599d2e9ed45d6adb9c56d5031",
+      "readable": "heritage/initial-green-gram/results.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/run.txt",
+      "bytes": 496,
+      "sha256": "22379db640782cc7606a90dbd80865e1d40fb6d3aa0f404c8d9f4dc11990355f",
+      "readable": "heritage/initial-green-gram/run.txt"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/warp_green_implicit.py",
+      "bytes": 6992,
+      "sha256": "d81dc2323ffaf4a460d9ff16bf906d714b012330ff6cfac804b220644ba11303",
+      "readable": "heritage/initial-green-gram/warp_green_implicit.py"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/validate_geometry.py",
+      "bytes": 1444,
+      "sha256": "58869ffa1d7608ad666e6f695366aebb87962f3359a70da41fd8066ac1d9448c",
+      "readable": "heritage/initial-green-gram/validate_geometry.py"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/geometry_results.json",
+      "bytes": 1279,
+      "sha256": "a652714ee5009ae571d302ab71702301c191e29ff35f90f01f447fe0b5f6f766",
+      "readable": "heritage/initial-green-gram/geometry_results.json"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/environment.json",
+      "bytes": 392,
+      "sha256": "b1550299f7f406845896b7ea87b4f460a0afcc51c4caa092263e34ec23c3d54c",
+      "readable": "heritage/initial-green-gram/environment.json"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/summary.json",
+      "bytes": 767,
+      "sha256": "08fe542b3b11f6fd33e136d4eaf16731781d8374e3662ed226580eac6b2699f2",
+      "readable": "heritage/initial-green-gram/summary.json"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/green_results.csv",
+      "bytes": 6759,
+      "sha256": "78bd5010e5429437126264dcca937886a93034700a967f97eb639281cd62b2a5",
+      "readable": "heritage/initial-green-gram/green_results.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/green_high_defect_results.csv",
+      "bytes": 2906,
+      "sha256": "58acec544826fe2bfee9fdd3600c9c12ec05841799e0b925719c75e80b8497b8",
+      "readable": "heritage/initial-green-gram/green_high_defect_results.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/green_mid_256.csv",
+      "bytes": 2253,
+      "sha256": "151bbc481a82bf3bb435b6e6b2480898c3e5e835db4cde9b8b9a4ffc4b3acc59",
+      "readable": "heritage/initial-green-gram/green_mid_256.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/green_mid_1024.csv",
+      "bytes": 2239,
+      "sha256": "888036b07ddce979c67b29d9eb643f7d69c5e459b8ef0729e1d5936e86208943",
+      "readable": "heritage/initial-green-gram/green_mid_1024.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/crossover_256.csv",
+      "bytes": 3577,
+      "sha256": "53e8271319a795743858698446d68e5f503ea163e76d9f3333ccfc69af0b47aa",
+      "readable": "heritage/initial-green-gram/crossover_256.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/crossover_1024.csv",
+      "bytes": 3569,
+      "sha256": "e1193f37a19f500dd6b843e22a363f8a24f623b61e721712da743934a5dc80f7",
+      "readable": "heritage/initial-green-gram/crossover_1024.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/crossover_low_256.csv",
+      "bytes": 1364,
+      "sha256": "cd5c81f8c170c8f7627c3bc76d01ac0981cfc7641d6eec0be42a990e31a0b34c",
+      "readable": "heritage/initial-green-gram/crossover_low_256.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_GreenGram_Experiment.zip",
+      "member": "AnharmonicLabs_WARP_GreenGram/crossover_low_1024.csv",
+      "bytes": 3561,
+      "sha256": "49b2e81c3f636128b519ac14893d9b324b86c0dad3d76f760c39f87e1324e9ef",
+      "readable": "heritage/initial-green-gram/crossover_low_1024.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_ProofGate.zip",
+      "member": "dispatch_proof.py",
+      "bytes": 5953,
+      "sha256": "c03f09eb75bf05dafd9504946e0e9b28c5a47012648e0cfbba773d52f059af4f",
+      "readable": "heritage/proof-dispatch/dispatch_proof.py"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_ProofGate.zip",
+      "member": "PROOF_AND_BOUNDARIES.md",
+      "bytes": 5040,
+      "sha256": "616824d607536efd1d461ebbadf873c175ec7d0a148aa30d2481560e8614aaea",
+      "readable": "heritage/proof-dispatch/PROOF_AND_BOUNDARIES.md"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_ProofGate.zip",
+      "member": "summary.json",
+      "bytes": 1287,
+      "sha256": "7352291048d801aa733dbad02a72578b11f9a4e547181bd7a47de621d2fe0412",
+      "readable": "heritage/proof-dispatch/summary.json"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_ProofGate.zip",
+      "member": "all_cases.csv",
+      "bytes": 5088,
+      "sha256": "b6ab837e1a2444a3b3553085e778b94e1e7aa77a93bd84c1d7a1324cfb0231e7",
+      "readable": "heritage/proof-dispatch/all_cases.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_ProofGate.zip",
+      "member": "heldout.csv",
+      "bytes": 3433,
+      "sha256": "df1d88d4d88b43d41b3314765d0e87e00c4a3287d91df7600946168258e47997",
+      "readable": "heritage/proof-dispatch/heldout.csv"
+    },
+    {
+      "archive": "AnharmonicLabs_WARP_ProofGate.zip",
+      "member": "run.log",
+      "bytes": 3320,
+      "sha256": "71f412dd6b9508a495b96a7973be852055a61ef7dbe20a34bd453f724e71ce3e",
+      "readable": "heritage/proof-dispatch/run.log"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "README.md",
+      "bytes": 7490,
+      "sha256": "703d2cad6a894eb78bf2d982097a008bd2ff515ccd7ec4e4c29878d5db3cbc59",
+      "readable": "heritage/phistate-warp/source-checks/README.md"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "source_hashes.json",
+      "bytes": 3595,
+      "sha256": "7eb6936d2dc61db53e97e2e8fb502c8089bc647afbba72df001564fab3356ac2",
+      "readable": "heritage/phistate-warp/source-checks/source_hashes.json"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/a100_coherence_journal.py",
+      "bytes": 21376,
+      "sha256": "1be9825fb846b2e4418aa2940a17ca281ccc2c9a95caa83313146e162a79661b",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/a100_dialogue_checks.py",
+      "bytes": 12151,
+      "sha256": "876d7d3ef5adcd6b97ec38c023d6f774e2d8ed7773981f1dd9f05e87b5a60825",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/a100_foundation_control.py",
+      "bytes": 13269,
+      "sha256": "42e11976872cca2f48bba28a4b5af4c1f30c8849f54512bcffb6af5097c578e2",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/a100_greedy_batch.py",
+      "bytes": 8146,
+      "sha256": "71b69abc76e28c369896365e7d305af24ee940ea0ee852502dc5745b38c353f6",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/a100_run_guard.py",
+      "bytes": 8613,
+      "sha256": "d0b77375bc48f876474274e94a708215421b0c8649d2c914233654afd8ce23c1",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/chat_local.py",
+      "bytes": 2281,
+      "sha256": "de5f5e25072e266c61df8eaec581f1be044debf6203e96d356ca0b547b9e855b",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/chat_recovery_cpp.py",
+      "bytes": 9269,
+      "sha256": "ec82fa1a69a4ed436725bcd671ec004e67f9a015155961387eb620e1edb1725a",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/chat_recovery_data.py",
+      "bytes": 16587,
+      "sha256": "8364365efe1c22efb425017fe7f6a2b613f8a4c4215c10ff8cd0864d0a6884bc",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/chat_recovery_train.py",
+      "bytes": 19063,
+      "sha256": "36fca2768e4153750d22c780e58ce78f0013183b08bd2f3ddf2f89f02406210b",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/coherence_quality.py",
+      "bytes": 23911,
+      "sha256": "1349d642efcb6d6533331f5ad8267e1b57a2a3449dcae7ad14761b9e5a800511",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/coherence_recovery.py",
+      "bytes": 11093,
+      "sha256": "74cb8424ab522f1033ffe11ac600abaa39e16c8f9330f012ef6ecddf2de99172",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/coherence_recovery_train.py",
+      "bytes": 19137,
+      "sha256": "2c6c9255d378f07d92783cde2b023f1375435541b9d06f20f0e0e7d644ba7f8c",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/controls.json",
+      "bytes": 11252,
+      "sha256": "131540f67fd06bf021c46ec10c3f7ed6d678e4b7ad01eb61b335a0935a9bad9d",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/data_comparison_eval.py",
+      "bytes": 6089,
+      "sha256": "997148fb9959b202144a7d1d89cfc8e5f6ead62d155de3b9b2d70bb6fd936e74",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/data_comparison_train.py",
+      "bytes": 14768,
+      "sha256": "cea44c2e2e39d913e1e8e68427946f7979caa46a5e72ffbee217cef855a65e5e",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/data_mixture_comparison.py",
+      "bytes": 15420,
+      "sha256": "9bf89147ed1966228fd529edbef26add4a948a9525987fbbeaacb468d5d7b897",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/device_preflight.py",
+      "bytes": 8589,
+      "sha256": "8ecd69302002cabc318f56cedb1c2b82647ee1343b58f69faaca3554ef24450d",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/dolly_extra.py",
+      "bytes": 3639,
+      "sha256": "89d751f09deebaf3f046908a2712a09bf045761b56b527df133fe9de0f43cbe6",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/journal_data.py",
+      "bytes": 8012,
+      "sha256": "00641e72b25e8e247531964efca69c207d7e0193bed6926536d7e937cfd30951",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/journal_eval.py",
+      "bytes": 8431,
+      "sha256": "49fd0db303992abec81efda6eaf6e5f707be7aa60e7917b2b644702457bcecad",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/journal_state.py",
+      "bytes": 3542,
+      "sha256": "861f653e9d8e6b8ab98e3602d8a25ade364c6e43afaed118a2f223a4a9ca6d8d",
+      "readable": "heritage/phistate-warp/source-checks/src/journal_state.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/journal_train.py",
+      "bytes": 12316,
+      "sha256": "4d3ec770d35373865839d35b4665a7fbeb34feccd1d42fc30ad2e5cd8b95f53f",
+      "readable": "heritage/phistate-warp/source-checks/src/journal_train.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/moe_model.py",
+      "bytes": 7946,
+      "sha256": "cea5edd63f2088110fefc467112884629bc8a95325a9f7b87da477b822283449",
+      "readable": "heritage/phistate-warp/source-checks/src/moe_model.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/moe_train.py",
+      "bytes": 23109,
+      "sha256": "7b8129bb08b5741145520d37d31cc79aa9de01f41ff3e634b9852f9a136dcf03",
+      "readable": "heritage/phistate-warp/source-checks/src/moe_train.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/native_cpp_trial.py",
+      "bytes": 12704,
+      "sha256": "815fb620b61cb5781f3e56c714f6a88290cacc444131e125d4a9365d4f4f12ef",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/optimizer_policy.py",
+      "bytes": 3657,
+      "sha256": "66794b7c3601636f72206758542443f8b5268d28e4460488927c2f1405536ef1",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/paired_instruction_data.py",
+      "bytes": 12078,
+      "sha256": "806ffca074ced0273e620a24cf62107bd4c6439b6440f703e951b58f0495b9d4",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/paired_instruction_v2.py",
+      "bytes": 15031,
+      "sha256": "885159bdc248686f5c64e5e51f62a96e217dc82304004e0f7bc348fabb31f567",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/paired_quality_v2.py",
+      "bytes": 23671,
+      "sha256": "6419594e437a706b69cf12d01791b9e9976f4d4c0e898eb70de77ce67cc7821f",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/phistate.py",
+      "bytes": 12514,
+      "sha256": "dc0d3c04b5c113b702949540fe4ba4e13ab9cc08c0a4dd85d334b824e814cc1f",
+      "readable": "heritage/phistate-warp/source-checks/src/phistate.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/phistate_a100_diagnostics.py",
+      "bytes": 14494,
+      "sha256": "8902739f5999202423b42b212e23842ffa4e4d7a79ef35e65ce6eaf0c82906ef",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/phistate_checkpoint_io.py",
+      "bytes": 9099,
+      "sha256": "4e2323d1957351c4427c1ff6ca07a5fd2b62f7d532779b92a9f5970f99e5f402",
+      "readable": "heritage/phistate-warp/source-checks/src/phistate_checkpoint_io.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/prompt_conditioning_eval.py",
+      "bytes": 11873,
+      "sha256": "72b2346cb95aadf60e2b99b9aecbdd87528759d80783354b6cd56088a6355b73",
+      "readable": null
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/warp_gate.py",
+      "bytes": 3874,
+      "sha256": "6dccecb692cd7d193b3db20de1776572748b8e0d6d4c257ed64736d84ee70785",
+      "readable": "heritage/phistate-warp/source-checks/src/warp_gate.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "src/warp_update.py",
+      "bytes": 5622,
+      "sha256": "c2c0d0607e6d67f2444f0895139d45eadaace3c3b6de81a8ab2ec22d411d4025",
+      "readable": "heritage/phistate-warp/source-checks/src/warp_update.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "tests/test_journal.py",
+      "bytes": 4897,
+      "sha256": "188a59f3d917a318d87b08703d5c2fbb10adc801b5c93e2fe4760138567013d8",
+      "readable": "heritage/phistate-warp/source-checks/tests/test_journal.py"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/cpu_tests.txt",
+      "bytes": 948,
+      "sha256": "941ad2023b6555f1e431fbf0d418ea66660280e46625a839320e7af1bed47718",
+      "readable": "heritage/phistate-warp/source-checks/verification/cpu_tests.txt"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/data_plan.txt",
+      "bytes": 930,
+      "sha256": "df1d4d6bcecc5f031781ccf565f37a12d563d81531b90f648b12fc3bfeb59d0a",
+      "readable": "heritage/phistate-warp/source-checks/verification/data_plan.txt"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/export_reload_cpu.json",
+      "bytes": 363,
+      "sha256": "1094f18accc6dfd37c5deb1d337c2ba632d36539ef185de567ba9a399a6957e8",
+      "readable": "heritage/phistate-warp/source-checks/verification/export_reload_cpu.json"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/pause_resume_cpu.json",
+      "bytes": 1872,
+      "sha256": "951131a51f5bbb54bb4199abb14c89161cff2c6e2bd495dd503272e37314c2fd",
+      "readable": "heritage/phistate-warp/source-checks/verification/pause_resume_cpu.json"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/real_parent_cpu_short_gate.json",
+      "bytes": 1461,
+      "sha256": "2265ab458093f74820271a2858057ca200f84fe34893094430143d7f1ebdfb76",
+      "readable": "heritage/phistate-warp/source-checks/verification/real_parent_cpu_short_gate.json"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/warp_gate_0d1e230137ac.json",
+      "bytes": 1988,
+      "sha256": "0185cc207a337e2f36e1e70c076a9b9e6aea791efcce2d2577d8011cb0f38ede",
+      "readable": "heritage/phistate-warp/source-checks/verification/warp_gate_0d1e230137ac.json"
+    },
+    {
+      "archive": "PhiState_WARP_Source_and_Checks.zip",
+      "member": "verification/warp_gate_758eaa3eba84.json",
+      "bytes": 1992,
+      "sha256": "c129ca2cd9cf2427c907677ce7ac65459ab3821de26bc38b0550233895178955",
+      "readable": "heritage/phistate-warp/source-checks/verification/warp_gate_758eaa3eba84.json"
+    },
+    {
+      "archive": "warp_torus_benchmark.zip",
+      "member": "warp_torus_defects.py",
+      "bytes": 6917,
+      "sha256": "83b0e0f4f8296fcbdb6e2328e7bb0ce2362f0201241755755d7d592abe27c53d",
+      "readable": "heritage/torus-baseline/warp_torus_defects.py"
+    },
+    {
+      "archive": "warp_torus_benchmark.zip",
+      "member": "results.csv",
+      "bytes": 5653,
+      "sha256": "b0e03641444b1fe533473d3905371b6b6d426b9599d2e9ed45d6adb9c56d5031",
+      "readable": "heritage/torus-baseline/results.csv"
+    },
+    {
+      "archive": "warp_torus_benchmark.zip",
+      "member": "run.txt",
+      "bytes": 496,
+      "sha256": "22379db640782cc7606a90dbd80865e1d40fb6d3aa0f404c8d9f4dc11990355f",
+      "readable": "heritage/torus-baseline/run.txt"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "raw_timings.csv",
+      "bytes": 38223,
+      "sha256": "a97f0d9eff2ef1546ca315fc0ddb7bf4a42680b36ae2fcb32efe5067362bf451",
+      "readable": "heritage/toeplitz-replication/raw_timings.csv"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "paired_results.csv",
+      "bytes": 1557,
+      "sha256": "98859b2ebe73b1fba26e3153d26fe3d9d4da6a3258eb6f20b4f003d2285cb8e7",
+      "readable": "heritage/toeplitz-replication/paired_results.csv"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "executed_cell.py",
+      "bytes": 10215,
+      "sha256": "929ffacf91e4582939c9f962deac3c72eb706b1e4b2514357b98ad3d1e7bd73c",
+      "readable": "heritage/toeplitz-replication/executed_cell.py"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "data_hashes.csv",
+      "bytes": 1428,
+      "sha256": "2eabb7e3388131c49f1268b41c058c46b01dc45e070be63bb1dd59730bd12b5c",
+      "readable": "heritage/toeplitz-replication/data_hashes.csv"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "setup_storage.csv",
+      "bytes": 249,
+      "sha256": "1379ce00cffd89e6141dc6ccb9e79e456651ea8ea4480b61cdef70eeb0acc818",
+      "readable": "heritage/toeplitz-replication/setup_storage.csv"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "accuracy.csv",
+      "bytes": 6539,
+      "sha256": "f14f59e22941c32d319b3e7fdd23fbbf9793577624dc08ae443b92b99ab13c22",
+      "readable": "heritage/toeplitz-replication/accuracy.csv"
+    },
+    {
+      "archive": "warp_replication_20261101T180659_511430Z.zip",
+      "member": "environment.json",
+      "bytes": 4446,
+      "sha256": "085d29c39bfdc4a4f6bf9e94715ba672d52b1179c6c6a8288bd41777c9c129e0",
+      "readable": "heritage/toeplitz-replication/environment.json"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft512.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": "heritage/toeplitz-service/gpu_fft512.log"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft128.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": "heritage/toeplitz-service/gpu_fft128.log"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": "heritage/toeplitz-service/gpu_fft64.log"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft128.port",
+      "bytes": 5,
+      "sha256": "34783c4a1d2e87a33ae57d987748fdd6361f2da76aa637e9e0928ba4de3ab635",
+      "readable": null
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "summary.csv",
+      "bytes": 603,
+      "sha256": "40a1499d4a0a007f900091605bd6fc8eb33328a6b9c56f1f4647792ff5c6dc94",
+      "readable": "heritage/toeplitz-service/summary.csv"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "cpu_fft16.port",
+      "bytes": 5,
+      "sha256": "bb946da05cad7f258a581bb867d518de3872fa55c8418c3f4812cd27b9316438",
+      "readable": null
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_dense.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": "heritage/toeplitz-service/gpu_dense.log"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "journal_cell.py",
+      "bytes": 7899,
+      "sha256": "faa92834daceacdf0d45cfbc13e53234db4669b79cc747cd627faff6b89f63a5",
+      "readable": "heritage/toeplitz-service/journal_cell.py"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft16.port",
+      "bytes": 5,
+      "sha256": "9d8df5d066e7bf9ff265330f1ad1fe41d18ec654372458f2f8495f821be2e898",
+      "readable": null
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft512.port",
+      "bytes": 5,
+      "sha256": "3b1b07b181b7070719035f0fe2ec063b36e42c0e9a7c7f6f6d85bc2db7a9d94a",
+      "readable": null
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "cpu_fft16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": "heritage/toeplitz-service/cpu_fft16.log"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readable": "heritage/toeplitz-service/gpu_fft16.log"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "verdict.json",
+      "bytes": 90,
+      "sha256": "0532cf2a98d070445423642f7b7de31554a3aab6fdc1d5f5b2551c78b648a41a",
+      "readable": "heritage/toeplitz-service/verdict.json"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "service.py",
+      "bytes": 3325,
+      "sha256": "92d7438853a84f6a67fabc307c3a2b538c277923814aff6ed725a85a2d49d603",
+      "readable": "heritage/toeplitz-service/service.py"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_dense.port",
+      "bytes": 5,
+      "sha256": "67577c71c0806cdabe1baac84e39b954ecf55acbff50679a3b60f8a2b50fa0a5",
+      "readable": null
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "requests.csv",
+      "bytes": 4137,
+      "sha256": "13ab230b2ae88b54e9c1aceedaf3a8463833388b9aacde71b0ff21885653d2d0",
+      "readable": "heritage/toeplitz-service/requests.csv"
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "gpu_fft64.port",
+      "bytes": 5,
+      "sha256": "0579116f6a334b838ef0ed7e34b2b0cdb1fe89b5de276bcf0c98baeb43b205db",
+      "readable": null
+    },
+    {
+      "archive": "warp_journal_v2_20261101T182412_021897Z.zip",
+      "member": "environment.json",
+      "bytes": 137,
+      "sha256": "033f8207c458c91c8af0b3390efdbd9434e2211a347c91e388cbb300e7f5ab8f",
+      "readable": "heritage/toeplitz-service/environment.json"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "status": "incomplete",
+  "work": "/content/thpu_next_vqgi_6dw",
+  "error": "Traceback (most recent call last):\n  File \"/content/thpu_topology_precision_sources/d77aa465e5b9a700/runner.py\", line 123, in main\n    origin=verify_sources();python,env=environment()\n                                       ~~~~~~~~~~~^^\n  File \"/content/thpu_topology_precision_sources/d77aa465e5b9a700/runner.py\", line 50, in environment\n    if not python.is_file():run(sys.executable,\"-m\",\"venv\",envdir)\n                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/thpu_topology_precision_sources/d77aa465e5b9a700/runner.py\", line 24, in run\n    return subprocess.run([str(a) for a in args],check=True,**kwargs)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'venv', '/content/thpu_next_cache/cpu_env_3.13.16']' returned non-zero exit status 1.\n"
+}

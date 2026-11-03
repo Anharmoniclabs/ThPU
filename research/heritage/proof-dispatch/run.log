@@ -1,0 +1,94 @@
+n=256 k=0 seed=37 calibration green=0.214 LU=2.284
+n=256 k=0 seed=71 calibration green=0.107 LU=2.022
+n=256 k=0 seed=113 heldout green=0.247 LU=1.530
+n=256 k=0 seed=177 heldout green=0.081 LU=1.153
+n=256 k=4 seed=37 calibration green=0.288 LU=1.232
+n=256 k=4 seed=71 calibration green=0.334 LU=1.335
+n=256 k=4 seed=113 heldout green=0.291 LU=1.578
+n=256 k=4 seed=177 heldout green=0.520 LU=1.222
+n=256 k=16 seed=37 calibration green=0.437 LU=1.158
+n=256 k=16 seed=71 calibration green=0.328 LU=1.381
+n=256 k=16 seed=113 heldout green=0.473 LU=1.551
+n=256 k=16 seed=177 heldout green=0.440 LU=1.275
+n=256 k=64 seed=37 calibration green=0.622 LU=1.228
+n=256 k=64 seed=71 calibration green=0.816 LU=1.880
+n=256 k=64 seed=113 heldout green=1.503 LU=1.605
+n=256 k=64 seed=177 heldout green=0.646 LU=1.213
+n=256 k=128 seed=37 calibration green=1.918 LU=1.777
+n=256 k=128 seed=71 calibration green=1.814 LU=1.590
+n=256 k=128 seed=113 heldout green=1.912 LU=1.576
+n=256 k=128 seed=177 heldout green=2.307 LU=1.535
+n=1024 k=0 seed=37 calibration green=0.222 LU=5.726
+n=1024 k=0 seed=71 calibration green=0.157 LU=7.406
+n=1024 k=0 seed=113 heldout green=0.231 LU=3.980
+n=1024 k=0 seed=177 heldout green=0.181 LU=4.516
+n=1024 k=4 seed=37 calibration green=0.484 LU=4.958
+n=1024 k=4 seed=71 calibration green=0.614 LU=4.997
+n=1024 k=4 seed=113 heldout green=0.814 LU=5.213
+n=1024 k=4 seed=177 heldout green=0.865 LU=4.817
+n=1024 k=16 seed=37 calibration green=0.836 LU=5.613
+n=1024 k=16 seed=71 calibration green=0.787 LU=6.139
+n=1024 k=16 seed=113 heldout green=0.801 LU=6.417
+n=1024 k=16 seed=177 heldout green=0.768 LU=5.980
+n=1024 k=64 seed=37 calibration green=1.050 LU=5.508
+n=1024 k=64 seed=71 calibration green=0.878 LU=5.439
+n=1024 k=64 seed=113 heldout green=0.855 LU=5.486
+n=1024 k=64 seed=177 heldout green=0.842 LU=5.274
+n=1024 k=128 seed=37 calibration green=2.679 LU=5.855
+n=1024 k=128 seed=71 calibration green=2.838 LU=6.562
+n=1024 k=128 seed=113 heldout green=2.735 LU=8.933
+n=1024 k=128 seed=177 heldout green=2.305 LU=6.686
+{
+  "algorithm": "per-(N,k) median calibration, held-out seeded verification",
+  "calibration_seeds": [
+    37,
+    71
+  ],
+  "heldout_seeds": [
+    113,
+    177
+  ],
+  "repeats": 3,
+  "rhs": 4,
+  "shift": 0.5,
+  "thread_count": 1,
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "processor": ""
+  },
+  "methods": {
+    "256:0": "green",
+    "256:4": "green",
+    "256:16": "green",
+    "256:64": "green",
+    "256:128": "lu",
+    "1024:0": "green",
+    "1024:4": "green",
+    "1024:16": "green",
+    "1024:64": "green",
+    "1024:128": "green"
+  },
+  "heldout_cases": 20,
+  "heldout_total_ms": {
+    "always_lu": 71.539668,
+    "always_green": 18.817096,
+    "dispatched": 17.708234,
+    "oracle_lower_bound": 17.708234
+  },
+  "aggregate_speedup_vs_always_lu": 4.039909795635183,
+  "aggregate_speedup_vs_always_green": 1.0626184406643824,
+  "oracle_gap": 1.0,
+  "heldout_wins_vs_lu": 18,
+  "heldout_losses_vs_lu": 0,
+  "max_rel_error": 7.783847123488484e-16,
+  "max_residual": 6.743507740135756e-16,
+  "limitations": [
+    "CPU-only; not GPU or CUDA",
+    "calibration cost not amortized here",
+    "fixed shift and RHS count",
+    "regular 2D torus with known coordinates",
+    "coarse grid of edit counts; no generalization guarantee"
+  ]
+}

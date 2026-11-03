@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "grids": 64,
+  "submissions": 128,
+  "exact_values": 512,
+  "cycles": {
+    "unstalled": 33,
+    "stalled": 41
+  },
+  "packets": 1024,
+  "saturated_values": 144,
+  "scope": "Four RTL tiles, four SRAMs, four real routers. 2x2 grid, serialized one-hop transfers."
+}

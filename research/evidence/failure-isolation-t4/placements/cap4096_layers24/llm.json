@@ -1,0 +1,2075 @@
+{
+  "experiment": "same-checkpoint CUDA dispatch with host split-half RoPE",
+  "complete": true,
+  "status": "failed_or_incomplete",
+  "artifact_directory": "llm_evidence_e0x6y2uv",
+  "checkpoint": "/root/.cache/huggingface/hub/blobs/8d/8d4165db371b07398639b632ae0fc501b22a6b641e6e5ec82196d15447d4f3e2",
+  "budgets_mib": [
+    0,
+    4096
+  ],
+  "max_teacher_logit_relative_l2": 0.001,
+  "max_token_nll_delta_nats": 0.02,
+  "requested_layers": 24,
+  "results": [
+    {
+      "mode": "stock",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_stock.log",
+      "logits_file": "0_stock.npy",
+      "trace_file": "0_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3708,
+      "polls": 141,
+      "longest_poll_gap_seconds": 0.19106042400017031,
+      "preload_identity": {
+        "pid": 28417,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 28417,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.7663076550006735,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.046234614000241,
+          "decode_seconds": 1.3362406280002688,
+          "decode_tokens_per_second": 8.232050253150803
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 2.1803674630000387,
+          "decode_seconds": 1.8382229569997435,
+          "decode_tokens_per_second": 5.984040161240101
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.0091324819995862,
+          "decode_seconds": 1.2900354490002428,
+          "decode_tokens_per_second": 8.52689746512379
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 7.39164680038726,
+      "median_ttft_seconds": 1.046234614000241,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.3515625,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_native_optimized.log",
+      "logits_file": "0_native_optimized.npy",
+      "trace_file": "0_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3712,
+      "polls": 139,
+      "longest_poll_gap_seconds": 0.1923279080001521,
+      "preload_identity": {
+        "pid": 28780,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 28780,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.7522002630003044,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.079807969000285,
+          "decode_seconds": 1.8600717589997657,
+          "decode_tokens_per_second": 5.9137503415003385
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 1.6647133889991892,
+          "decode_seconds": 1.293202731000747,
+          "decode_tokens_per_second": 8.506013586506759
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.0150747080006113,
+          "decode_seconds": 1.2802560039999662,
+          "decode_tokens_per_second": 8.592031566836761
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 7.443278002633816,
+      "median_ttft_seconds": 1.079807969000285,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.421875,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_hook.log",
+      "logits_file": "0_hook.npy",
+      "trace_file": "0_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3706,
+      "polls": 151,
+      "longest_poll_gap_seconds": 0.19104115900063334,
+      "preload_identity": {
+        "pid": 29136,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 29136,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 2.2886285380000118,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.0904536109992478,
+          "decode_seconds": 1.412701221000134,
+          "decode_tokens_per_second": 7.786501375154511
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 1.7587055379999583,
+          "decode_seconds": 1.3684465289998116,
+          "decode_tokens_per_second": 8.038311886427763
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.709881408000001,
+          "decode_seconds": 1.649183045999962,
+          "decode_tokens_per_second": 6.669969126034936
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 7.448653728023042,
+      "median_ttft_seconds": 1.709881408000001,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.1640625,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "pid": 29136,
+        "calls": 2484,
+        "native_checked": false,
+        "rotation_pairs": 6688768,
+        "transfer_d2h_bytes": 53536272,
+        "transfer_h2d_bytes": 53510144,
+        "max_relative_l2_vs_native": null
+      }
+    },
+    {
+      "mode": "validation",
+      "budget_mib": 0,
+      "status": "ok",
+      "worker_log": "0_validation.log",
+      "logits_file": "0_validation.npy",
+      "trace_file": "0_validation.jsonl",
+      "device_before_worker": {
+        "free_mib": 14913,
+        "total_mib": 15360,
+        "other_compute_processes": {}
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3708,
+      "polls": 145,
+      "longest_poll_gap_seconds": 0.1900862969996524,
+      "preload_identity": {
+        "pid": 29530,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": "1"
+        }
+      },
+      "pid": 29530,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.7655594200004998,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.1082319790002657,
+          "decode_seconds": 1.4331682640004146,
+          "decode_tokens_per_second": 7.67530252818717
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 2.5382113449995813,
+          "decode_seconds": 1.7627455120000377,
+          "decode_tokens_per_second": 6.240265497836516
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.046683053000379,
+          "decode_seconds": 1.3997524899996279,
+          "decode_tokens_per_second": 7.858532189503677
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 7.180678075808611,
+      "median_ttft_seconds": 1.1082319790002657,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.421875,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "pid": 29530,
+        "calls": 2484,
+        "native_checked": true,
+        "rotation_pairs": 6688768,
+        "transfer_d2h_bytes": 107046416,
+        "transfer_h2d_bytes": 53510144,
+        "max_relative_l2_vs_native": 1.8107892229e-06
+      }
+    },
+    {
+      "mode": "stock",
+      "budget_mib": 4096,
+      "status": "ok",
+      "worker_log": "4096_stock.log",
+      "logits_file": "4096_stock.npy",
+      "trace_file": "4096_stock.jsonl",
+      "device_before_worker": {
+        "free_mib": 3990,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "29904": 10920
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3708,
+      "polls": 146,
+      "longest_poll_gap_seconds": 0.20032216599975072,
+      "preload_identity": {
+        "pid": 29911,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 29911,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.9638206760000685,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.9200941580002109,
+          "decode_seconds": 1.62059899399992,
+          "decode_tokens_per_second": 6.787613740799683
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 1.6748625449999963,
+          "decode_seconds": 1.3231298290002087,
+          "decode_tokens_per_second": 8.313621051315792
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.0292901729999357,
+          "decode_seconds": 1.335664851000729,
+          "decode_tokens_per_second": 8.235598916718066
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 7.71137280509832,
+      "median_ttft_seconds": 1.6748625449999963,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.2109375,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "native_optimized",
+      "budget_mib": 4096,
+      "status": "ok",
+      "worker_log": "4096_native_optimized.log",
+      "logits_file": "4096_native_optimized.npy",
+      "trace_file": "4096_native_optimized.jsonl",
+      "device_before_worker": {
+        "free_mib": 3990,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "29904": 10920
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3712,
+      "polls": 142,
+      "longest_poll_gap_seconds": 0.18873616000018956,
+      "preload_identity": {
+        "pid": 30292,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": null,
+          "GGML_CUDA_DISABLE_FUSION": null,
+          "THPU_HOOK_MODE": "off",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 30292,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.7737022719993547,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.0939641020004274,
+          "decode_seconds": 1.3304943069997535,
+          "decode_tokens_per_second": 8.267603959016443
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 1.7125333949998094,
+          "decode_seconds": 1.2951051860000007,
+          "decode_tokens_per_second": 8.493518610618855
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.3930877470002088,
+          "decode_seconds": 1.3086179409992837,
+          "decode_tokens_per_second": 8.40581475720882
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 8.387945138674324,
+      "median_ttft_seconds": 1.3930877470002088,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.2890625,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "calls": 0,
+        "rotation_pairs": 0,
+        "transfer_d2h_bytes": 0,
+        "transfer_h2d_bytes": 0
+      }
+    },
+    {
+      "mode": "hook",
+      "budget_mib": 4096,
+      "status": "ok",
+      "worker_log": "4096_hook.log",
+      "logits_file": "4096_hook.npy",
+      "trace_file": "4096_hook.jsonl",
+      "device_before_worker": {
+        "free_mib": 3990,
+        "total_mib": 15360,
+        "other_compute_processes": {
+          "29904": 10920
+        }
+      },
+      "returncode": 0,
+      "sampled_pid_peak_vram_mib": 3706,
+      "polls": 145,
+      "longest_poll_gap_seconds": 0.19304049400034273,
+      "preload_identity": {
+        "pid": 30657,
+        "binaries": {
+          "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+          "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+          "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+          "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+          "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+        },
+        "system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+        "execution": {
+          "GGML_CUDA_DISABLE_GRAPHS": "1",
+          "GGML_CUDA_DISABLE_FUSION": "1",
+          "THPU_HOOK_MODE": "on",
+          "THPU_HOOK_VALIDATE": null
+        }
+      },
+      "pid": 30657,
+      "parameters": 7615616512,
+      "metadata": {
+        "general.architecture": "qwen2",
+        "general.file_type": "15"
+      },
+      "vocabulary_size": 152064,
+      "settings": {
+        "n_gpu_layers": 24,
+        "offload_kqv": true,
+        "op_offload": true,
+        "type_k": 1,
+        "type_v": 1,
+        "n_ctx": 512,
+        "n_batch": 64,
+        "n_ubatch": 64,
+        "n_threads": 4,
+        "n_threads_batch": 4,
+        "seed": 37,
+        "flash_attn": false,
+        "use_mmap": true,
+        "use_mlock": false,
+        "logits_all": false,
+        "verbose": true
+      },
+      "model_load_seconds": 1.7585695210000267,
+      "prompts": [
+        {
+          "name": "explanation",
+          "prompt_token_ids": [
+            151646,
+            840,
+            20772,
+            304,
+            1378,
+            22870,
+            3170,
+            10901,
+            2297,
+            1894,
+            304,
+            41674,
+            13
+          ],
+          "forced_token_ids": [
+            1634,
+            52021,
+            2805,
+            724,
+            11,
+            10901
+          ],
+          "greedy_token_ids": [
+            5443,
+            825,
+            11652,
+            369,
+            1817,
+            2874,
+            382,
+            2304,
+            4693,
+            2297,
+            1894,
+            304
+          ],
+          "greedy_text": " Use one sentence for each reason.\n\nLeaves change color in",
+          "ttft_seconds": 1.0850513519999367,
+          "decode_seconds": 1.3994525260004593,
+          "decode_tokens_per_second": 7.8602166173062376
+        },
+        {
+          "name": "arithmetic",
+          "prompt_token_ids": [
+            151646,
+            32,
+            3745,
+            5610,
+            3040,
+            2518,
+            22601,
+            323,
+            2326,
+            6303,
+            22601,
+            13,
+            2585,
+            1657,
+            22601,
+            525,
+            1052,
+            30
+          ],
+          "forced_token_ids": [
+            2619,
+            525,
+            8094,
+            22601,
+            304,
+            279
+          ],
+          "greedy_token_ids": [
+            2014,
+            1477,
+            279,
+            2790,
+            1372,
+            315,
+            22601,
+            11,
+            358,
+            1184,
+            311,
+            912
+          ],
+          "greedy_text": " To find the total number of pens, I need to add",
+          "ttft_seconds": 2.789328867000222,
+          "decode_seconds": 1.3549913610004296,
+          "decode_tokens_per_second": 8.118132939149058
+        },
+        {
+          "name": "code",
+          "prompt_token_ids": [
+            151646,
+            7812,
+            264,
+            13027,
+            7493,
+            429,
+            4675,
+            279,
+            1537,
+            1509,
+            304,
+            264,
+            1140,
+            6941,
+            3589,
+            13
+          ],
+          "forced_token_ids": [
+            576,
+            7493,
+            374,
+            3589,
+            7609,
+            16
+          ],
+          "greedy_token_ids": [
+            21,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13,
+            16,
+            13
+          ],
+          "greedy_text": "6.1.1.1.1.1.",
+          "ttft_seconds": 1.0062945970003057,
+          "decode_seconds": 1.3771281769995767,
+          "decode_tokens_per_second": 7.987637014272914
+        }
+      ],
+      "binaries": {
+        "libggml-base.so.0": "d9c302b533ecfaa77a0891f40f6e7a2d358a63bef574b38d4443888cb484f8d3",
+        "libggml-cpu.so.0": "e420ac341faed1c1cd0a85d72ffcf29a84dec1421c59a19a9357e4fb288d21a1",
+        "libggml-cuda.so.0": "3639088af8432cfca8c4ecd8b5d3b6e5b27352afd4766a0e7027a7ca58870616",
+        "libggml.so.0": "bf86f4385a1686637317083984acebd78ada4f09e51f30be9f3e84f995a8258c",
+        "libllama.so": "adde4a765469d4a61ce2c1411a8327b0921ac40da2bb75efc5b65e2983f44c4f"
+      },
+      "aggregate_decode_tokens_per_second": 7.987274453600401,
+      "median_ttft_seconds": 1.0850513519999367,
+      "teacher_logit_positions": 18,
+      "peak_host_rss_mib": 4820.34375,
+      "placement": {
+        "offloaded_layers": 24,
+        "total_layers": 29,
+        "cuda_model_buffers_mib": [
+          3491.35
+        ]
+      },
+      "trace": {
+        "pid": 30657,
+        "calls": 2484,
+        "native_checked": false,
+        "rotation_pairs": 6688768,
+        "transfer_d2h_bytes": 53536272,
+        "transfer_h2d_bytes": 53510144,
+        "max_relative_l2_vs_native": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 0,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.059838264490734414,
+          "worst_logit_max_abs": 0.5286984443664551,
+          "worst_token_nll_delta_nats": 0.16161806839057302,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.026540156737551054,
+          "worst_logit_max_abs": 0.4847378730773926,
+          "worst_token_nll_delta_nats": 0.1581347516552567,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.09789886780779038,
+          "worst_logit_max_abs": 0.6213786602020264,
+          "worst_token_nll_delta_nats": 0.21506315391285646,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 0,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.059838264490734414,
+          "worst_logit_max_abs": 0.5286984443664551,
+          "worst_token_nll_delta_nats": 0.16161806839057302,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.026540156737551054,
+          "worst_logit_max_abs": 0.4847378730773926,
+          "worst_token_nll_delta_nats": 0.1581347516552567,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.09789886780779038,
+          "worst_logit_max_abs": 0.6213786602020264,
+          "worst_token_nll_delta_nats": 0.21506315391285646,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 0,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 4096,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.059838264490734414,
+          "worst_logit_max_abs": 0.5286984443664551,
+          "worst_token_nll_delta_nats": 0.16161806839057302,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.026540156737551054,
+          "worst_logit_max_abs": 0.4847378730773926,
+          "worst_token_nll_delta_nats": 0.1581347516552567,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.09789886780779038,
+          "worst_logit_max_abs": 0.6213786602020264,
+          "worst_token_nll_delta_nats": 0.21506315391285646,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.059838264490734414,
+          "worst_logit_max_abs": 0.5286984443664551,
+          "worst_token_nll_delta_nats": 0.16161806839057302,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.026540156737551054,
+          "worst_logit_max_abs": 0.4847378730773926,
+          "worst_token_nll_delta_nats": 0.1581347516552567,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.09789886780779038,
+          "worst_logit_max_abs": 0.6213786602020264,
+          "worst_token_nll_delta_nats": 0.21506315391285646,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "stock",
+      "reference_budget_mib": 0,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 4096,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.059838264490734414,
+          "worst_logit_max_abs": 0.5286984443664551,
+          "worst_token_nll_delta_nats": 0.16161806839057302,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.026540156737551054,
+          "worst_logit_max_abs": 0.4847378730773926,
+          "worst_token_nll_delta_nats": 0.1581347516552567,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.09789886780779038,
+          "worst_logit_max_abs": 0.6213786602020264,
+          "worst_token_nll_delta_nats": 0.21506315391285646,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "hook",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.059838264490734414,
+          "worst_logit_max_abs": 0.5286984443664551,
+          "worst_token_nll_delta_nats": 0.16161806839057302,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.026540156737551054,
+          "worst_logit_max_abs": 0.4847378730773926,
+          "worst_token_nll_delta_nats": 0.1581347516552567,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.09789886780779038,
+          "worst_logit_max_abs": 0.6213786602020264,
+          "worst_token_nll_delta_nats": 0.21506315391285646,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 0,
+      "candidate_mode": "native_optimized",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "reference_mode": "native_optimized",
+      "reference_budget_mib": 4096,
+      "candidate_mode": "stock",
+      "candidate_budget_mib": 4096,
+      "prompts": [
+        {
+          "name": "explanation",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "arithmetic",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        },
+        {
+          "name": "code",
+          "teacher_positions": 6,
+          "worst_logit_relative_l2": 0.0,
+          "worst_logit_max_abs": 0.0,
+          "worst_token_nll_delta_nats": 0.0,
+          "teacher_top1_agreement": 1.0,
+          "exact_greedy_ids": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "budgets": [
+    {
+      "budget_mib": 0,
+      "status": "completed",
+      "reservation": {
+        "method": "native_capacity"
+      },
+      "initial_free_span_mib": 0,
+      "hook_minus_stock_sampled_pid_peak_vram_mib": -2,
+      "hook_minus_stock_peak_rss_mib": -0.1875,
+      "hook_over_stock_decode_throughput_ratio": 1.0077123446473113,
+      "hook_minus_native_optimized_sampled_pid_peak_vram_mib": -6,
+      "hook_minus_native_optimized_peak_rss_mib": -0.2578125,
+      "hook_over_native_optimized_decode_throughput_ratio": 1.0007222255285002,
+      "quality_passed": false,
+      "stock_completed": true,
+      "native_optimized_completed": true,
+      "hook_completed": true,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    },
+    {
+      "budget_mib": 4096,
+      "status": "completed",
+      "reservation": {
+        "pid": 29904,
+        "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+        "device_total_bytes": 15637086208,
+        "context_total_bytes": 15637086208,
+        "budget_bytes": 4294967296,
+        "reserved_device_bytes": 11342118912,
+        "free_before_bytes": 15527116800,
+        "free_after_bytes": 4183621632,
+        "physical_capacity_upper_bound_bytes": 4294967296,
+        "method": "separate cuMemAlloc+memset live physical device reservation"
+      },
+      "initial_free_span_mib": 0,
+      "hook_minus_stock_sampled_pid_peak_vram_mib": -2,
+      "hook_minus_stock_peak_rss_mib": 0.1328125,
+      "hook_over_stock_decode_throughput_ratio": 1.0357785384620064,
+      "hook_minus_native_optimized_sampled_pid_peak_vram_mib": -6,
+      "hook_minus_native_optimized_peak_rss_mib": 0.0546875,
+      "hook_over_native_optimized_decode_throughput_ratio": 0.9522325577421162,
+      "quality_passed": false,
+      "stock_completed": true,
+      "native_optimized_completed": true,
+      "hook_completed": true,
+      "crossing_vs_stock": false,
+      "crossing_vs_native_optimized": false,
+      "unique_crossing_vs_both_controls": false
+    }
+  ],
+  "prompts": [
+    [
+      "explanation",
+      "Explain in two sentences why leaves change color in autumn.",
+      " As daylight shortens, leaves produce less chlorophyll."
+    ],
+    [
+      "arithmetic",
+      "A box contains four red pens and three blue pens. How many pens are there?",
+      " There are seven pens in the box."
+    ],
+    [
+      "code",
+      "Show a Python expression that returns the last item in a list named items.",
+      " The expression is items[-1]."
+    ]
+  ],
+  "poll_ms_requested": 75,
+  "control_settings": {
+    "stock": "Matched CUDA, graphs/fusion disabled, hook off",
+    "native_optimized": "CUDA graphs/fusion permitted, hook off; same layers, KV and flash_attn=False",
+    "hook": "Graphs/fusion disabled, measured CPU RoPE",
+    "validation": "Same hook plus same-tensor native CUDA parity"
+  },
+  "measurement": "PID GPU memory sampled, not an allocator high-water mark. Worker peak RSS includes mmap resident pages and teacher-logit output buffers. Each mode is a fresh process. TTFT excludes loading and tokenization. Throughput excludes teacher forcing. Physical cap bounds the remaining device memory, not host RAM. CPU rotated tensors still occupy CUDA storage. The parity gate requires identical greedy token sequences and teacher-forced top-1 choices on every tested position plus numerical logit and NLL bounds.",
+  "model_bytes": 4683073504,
+  "sha256": "731ece8d06dc7eda6f6572997feb9ee1258db0784827e642909d9b565641937b",
+  "visible_cuda_device": "0",
+  "gpu_inventory": [
+    [
+      "0",
+      "GPU-4c0db07f-6e52-9ebd-243b-9ab4a97a85a4",
+      "Tesla T4",
+      "15360",
+      "580.82.07"
+    ]
+  ],
+  "cuda_device_identity": {
+    "cuda_device_uuid": "4c0db07f6e529ebd243b9ab4a97a85a4",
+    "device_total_bytes": 15637086208
+  },
+  "nvml_device": "GPU-4c0db07f-6e52-9ebd-243b-9ab4a97a85a4",
+  "file_unchanged": true,
+  "crossing_vs_stock": null,
+  "crossing_vs_native_optimized": null,
+  "unique_crossing_vs_both_controls": null,
+  "crossing_detected": null
+}

@@ -1,0 +1,65 @@
+{
+  "scope": "Bounded 4-update CPU smoke from the real SFT parent, with a committed pause after update 2. No A100 run or quality qualification.",
+  "parent_sha256": "dcc79a5a3b05411725fefcefa04fd0aafd4393f4efb21e018c60da1e9a80d8ea",
+  "checkpoint_receipts": [
+    {
+      "signature": "9976d5f88a2934223f89608fd8dde3089f8b46e107f7301524885719f624f424",
+      "update": 2,
+      "name": "u00000002-bd84cbd67f2683ec3b5652f11bb0f9f2f83db707b640b8f13d6b9b96ec3bc8ff.pt",
+      "sha256": "bd84cbd67f2683ec3b5652f11bb0f9f2f83db707b640b8f13d6b9b96ec3bc8ff",
+      "bytes": 154113747
+    },
+    {
+      "signature": "9976d5f88a2934223f89608fd8dde3089f8b46e107f7301524885719f624f424",
+      "update": 4,
+      "name": "u00000004-d34ae0253499a803723c9f3630d2629ca7f8ae015435fc88dd0d66efd5b8ccac.pt",
+      "sha256": "d34ae0253499a803723c9f3630d2629ca7f8ae015435fc88dd0d66efd5b8ccac",
+      "bytes": 154113875
+    }
+  ],
+  "committed_update": 4,
+  "consumption": {
+    "input_tokens": 3387,
+    "supervised_tokens": 2127,
+    "examples": 16,
+    "train_seconds": 5.29402408399983,
+    "per_source": {
+      "chat_first": {
+        "examples": 3,
+        "supervised_tokens": 513
+      },
+      "math": {
+        "examples": 2,
+        "supervised_tokens": 126
+      },
+      "paired_string": {
+        "examples": 1,
+        "supervised_tokens": 7
+      },
+      "chat_followup": {
+        "examples": 3,
+        "supervised_tokens": 83
+      },
+      "python": {
+        "examples": 2,
+        "supervised_tokens": 420
+      },
+      "paired_code": {
+        "examples": 1,
+        "supervised_tokens": 25
+      },
+      "raw_code": {
+        "examples": 1,
+        "supervised_tokens": 256
+      },
+      "raw_general": {
+        "examples": 2,
+        "supervised_tokens": 512
+      },
+      "support": {
+        "examples": 1,
+        "supervised_tokens": 185
+      }
+    }
+  }
+}
