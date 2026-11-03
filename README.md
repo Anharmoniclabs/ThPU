@@ -2,6 +2,8 @@
 
 ## Run the ThPU or inspect the results
 
+For the Windows OptiPlex, start with the [always-on Blender dispatcher](research/applications/always-on-thpu/README.md) and [local Codex deployment instructions](research/applications/always-on-thpu/LOCAL-CODEX.md). The [offline distribution in this checkout](research/distributions/runtime-offline/README.md) restores the tested graphics and language runtime, including native libraries and the private Mesa display provider.
+
 The [research and application index](research/README.md) connects the original WARP/ThPU studies to runnable CPU-hosted heterogeneous applications. Start with the [stock OpenArena game](research/applications/openarena/AnharmonicLabs_ThPU_OpenArena.ipynb), the [four-tile Vulkan driver](research/applications/vulkan/AnharmonicLabs_ThPU_Vulkan.ipynb), or [Command-R 35B](research/applications/command-r/ThPU_CommandR_Heterogeneous_Inference.ipynb). For the scientific record, see [findings, including failed experiments](research/notes/FINDINGS.md), [original design and predecessor studies](research/heritage/README.md), [journal catalog](research/journals/README.md), [future goals](research/notes/PROJECT_DIRECTION.md), and [raw evidence and verification](research/archive_index/README.md).
 
 The original repository notes below describe the earlier experiments. The dated research index tracks the later software emulator and application builds.

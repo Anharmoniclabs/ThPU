@@ -1,0 +1,74 @@
+{
+  "platform": "Linux x86_64, Xvfb, Mesa llvmpipe, Blender 5.2.3 LTS",
+  "scene": "thpu-lab-demo.blend",
+  "execution": "Both jobs submitted through thpu_service.py. A QA-only Blender timer closed the GUI after a current native viewport receipt was written. The render used the release CLI.",
+  "phases": [
+    {
+      "worker": "running",
+      "jobs": {
+        "selftest": "running",
+        "viewport": "running"
+      }
+    },
+    {
+      "worker": "draining",
+      "jobs": {
+        "render": "queued",
+        "selftest": "passed",
+        "viewport": "running"
+      }
+    },
+    {
+      "worker": "offline",
+      "jobs": {
+        "render": "queued",
+        "selftest": "passed",
+        "viewport": "passed"
+      }
+    }
+  ],
+  "viewport": {
+    "kind": "viewport",
+    "width": 640,
+    "height": 444,
+    "vertices": 11044,
+    "triangles": 20304,
+    "rgba_sha256": "63800fc3085af98393ac8dbec58cfe98baf86cee0ab420a2946cbc8a9708421a",
+    "mode": "four_tile_isa",
+    "completed": [
+      880107,
+      754231,
+      828318,
+      997428
+    ],
+    "color_writes": [
+      164010,
+      157674,
+      174794,
+      183127
+    ]
+  },
+  "camera": {
+    "kind": "final",
+    "width": 960,
+    "height": 640,
+    "vertices": 11044,
+    "triangles": 20304,
+    "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+    "mode": "four_tile_isa",
+    "completed": [
+      2739582,
+      2230806,
+      2776448,
+      3528887
+    ],
+    "color_writes": [
+      504713,
+      447552,
+      601758,
+      677040
+    ]
+  },
+  "second_worker_refused": true,
+  "comparison": "The camera calibration matched the release reference including its raw RGBA SHA-256. No performance comparison was run."
+}

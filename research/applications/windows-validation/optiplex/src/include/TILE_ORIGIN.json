@@ -1,0 +1,14 @@
+{
+  "repo": "Anharmoniclabs/ThPU",
+  "commit": "b843cb324db8c1a8680a6f87a6687491d9fcdf60",
+  "license_note": "No root LICENSE, LICENSE.md, LICENSE.txt, or COPYING was present at this commit in the checked paths. No new license is assigned. Original source headers preserved.",
+  "git_blob_sha1": {
+    "host/native/tgpu_host.cpp": "3143faedaa9b2d0e55f8da8ade15fccb59101b85",
+    "host/native/tgpu_host.h": "34c16c60bd970edf85fb4963ce2bda81fdb7facb",
+    "host/rtl_jit.py": "49efac1d2ffc2640666a51c084275b8c7e90c434",
+    "rtl/tgpu_compute_tile.sv": "ba148d83b9576d5b5de1fe0dfc6e182af4b17cdc",
+    "rtl/tgpu_alu.sv": "367f5923d41171de0967cb69d18dedb530200a19",
+    "rtl/tgpu_decoder.sv": "838d643aba00b23da8485d09e93f2ae9d5ab3c2c",
+    "rtl/tgpu_graph_accum.sv": "546fd557ef8aacf7214f8f91a473f1ffb7c4df18"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "blender": "5.2.3 LTS",
+  "os": "linux",
+  "stage": "visible 3D viewport drew with ThPU mesh",
+  "seconds_since_probe_entry": 0.591,
+  "vertices": 8,
+  "tile_qmuls": [
+    12,
+    12,
+    12,
+    12
+  ],
+  "nontrivial_products": 48,
+  "reference_max_error": 0.0,
+  "evaluated_mesh_matches": true,
+  "tile_library_sha256": "cb781a41b668d7aab22ed73a5fc5d5fd5402e87f9ea303b9fccfa4d7d4df51bd",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+  "backend": "OPENGL",
+  "viewport_draw_observed": true,
+  "viewport_px": [
+    818,
+    600
+  ]
+}

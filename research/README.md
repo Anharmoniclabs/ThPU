@@ -6,6 +6,10 @@ AnharmonicLabs is developing a CPU-hosted, software-defined accelerator. Applica
 
 The [four-tile application runtime](applications/thpu-runtime/README.md) adds a Blender mesh/texture render engine, a bundled small-model path, and free-running Command-R 35B inference with checked tile rotary arithmetic. See the [actual topology figure and measured advantages](applications/thpu-runtime/topology/ADVANTAGES.md), [mapped FPGA resources](applications/thpu-runtime/topology/results.json), and [Command-R score comparisons](applications/thpu-runtime/llm/evidence/command-r-report.json).
 
+## Windows OptiPlex deployment
+
+The [managed Blender dispatcher](applications/always-on-thpu/README.md) queues camera renders and opens a persistent ThPU-rendered viewport. The [local deployment handoff](applications/always-on-thpu/LOCAL-CODEX.md) includes file-load checks, sign-in verification and profiling instructions for the next heavy operator. The [binary distribution](distributions/runtime-offline/README.md) restores the complete offline kit. The [earlier Windows probes](applications/windows-validation/README.md) and [OptiPlex research record](notes/OPTIPLEX.md) cover the original geometry, OpenGL and storage-controller investigations.
+
 ## Run an application
 
 | Entry point | What actually executes | Verification and boundary |
