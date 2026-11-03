@@ -2,6 +2,8 @@
 
 ## Run the ThPU or inspect the results
 
+The [OptiPlex Windows session](research/optiplex-2026-11-03/README.md) adds a runnable four-tile CPU rasterizer, Blender pixel/readback checks, an interactive topology diagram, measured advantages and limits, and the read-only SSD controller investigation.
+
 The [research and application index](research/README.md) connects the original WARP/ThPU studies to runnable CPU-hosted heterogeneous applications. Start with the [stock OpenArena game](research/applications/openarena/AnharmonicLabs_ThPU_OpenArena.ipynb), the [four-tile Vulkan driver](research/applications/vulkan/AnharmonicLabs_ThPU_Vulkan.ipynb), or [Command-R 35B](research/applications/command-r/ThPU_CommandR_Heterogeneous_Inference.ipynb). For the scientific record, see [findings, including failed experiments](research/notes/FINDINGS.md), [original design and predecessor studies](research/heritage/README.md), [journal catalog](research/journals/README.md), [future goals](research/notes/PROJECT_DIRECTION.md), and [raw evidence and verification](research/archive_index/README.md).
 
 The original repository notes below describe the earlier experiments. The dated research index tracks the later software emulator and application builds.
@@ -23,4 +25,3 @@ Read the [mathematics and results](docs/findings.md) and [exploratory research l
 ## Colab CUDA validation journal (ThPU)
 
 The [self-contained CUDA Green-Gram Colab notebook](notebooks/ThPU_CUDA_GreenGram_Journal.ipynb) tests identical complex128 torus systems across CPU sparse LU, CPU Green-Gram, PyTorch CUDA Green-Gram, CUDA explicit Woodbury, and CUDA dense LU. Select a GPU runtime. It saves setup, synchronized solve, transfer, numerical error and hardware metadata to a downloadable journal. The project uses **ThPU** going forward; earlier WARP experiment data remains unchanged for reproducibility.
-

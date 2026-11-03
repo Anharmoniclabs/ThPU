@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.edge-preview*/
+*.blend1
+*.blend2
+*.tmp
+windows-gfx/runs/*
+!windows-gfx/runs/20261103T222800.987479Z/
+!windows-gfx/runs/20261103T232838.027443Z/

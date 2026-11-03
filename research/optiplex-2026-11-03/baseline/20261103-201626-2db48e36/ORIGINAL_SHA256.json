@@ -1,0 +1,27 @@
+[
+    {
+        "file":  "blender-stderr.log",
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "bytes":  0
+    },
+    {
+        "file":  "blender-stdout.log",
+        "sha256":  "C8603E0EC2775954C599156CD66ADFB59E4BF05E33D51BAEB10E9227DB74840D",
+        "bytes":  138
+    },
+    {
+        "file":  "copy.log",
+        "sha256":  "336E2B9DB5ED0FFC83902C8B0A81748A1B81541FD2193BDA03E8B3C61DDBD649",
+        "bytes":  591
+    },
+    {
+        "file":  "launcher.log",
+        "sha256":  "7D66C5A24DB4A3F510B7C3485532044006FF70932BE738AE2C2FFD651425D874",
+        "bytes":  1324
+    },
+    {
+        "file":  "report.json",
+        "sha256":  "814CA6A6D8EBAC4FFF78521D62A54FE062634DE8BBAF0E4202988DEC2A8EF12C",
+        "bytes":  640
+    }
+]

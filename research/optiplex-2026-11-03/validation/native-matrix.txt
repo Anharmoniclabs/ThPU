@@ -1,0 +1,1 @@
+609 vertices; 2436 binary32 outputs match native reference; 5568 nontrivial products; actual QMUL [20776, 20514, 20762, 20709]; 0.003 seconds
