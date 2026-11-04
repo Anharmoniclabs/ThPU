@@ -9,7 +9,8 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def run(*args,**kwargs):return subprocess.run(args,check=True,**kwargs)
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source',type=Path,required=True);ap.add_argument('--build',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source',type=Path,required=True);ap.add_argument('--build',type=Path,required=True)
+    ap.add_argument('--jobs',type=int,choices=(1,2),default=2);a=ap.parse_args()
     tree=a.source.resolve();build=a.build.resolve();build.mkdir(parents=True,exist_ok=True)
     for path,commit in ((tree,UPSTREAM),(tree/'ggml',GGML)):
         if subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()!=commit:raise ValueError('Unexpected source revision')
@@ -43,8 +44,8 @@ target_include_directories(thpu-ltx-matrix-test PRIVATE "${THPU_ROOT}")
     current=(tree/'CMakeLists.txt').read_text(encoding='utf-8')
     if current not in (original_cmake,original_cmake+extension):raise ValueError('Unrecognized local CMake changes')
     (tree/'CMakeLists.txt').write_text(original_cmake+extension,encoding='utf-8')
-    run('cmake','-S',str(tree),'-B',str(build),'-G','Ninja','-DTHPU_ROOT='+str(ROOT),'-DSD_BUILD_EXAMPLES=OFF','-DSD_BUILD_SHARED_LIBS=ON','-DSD_BUILD_SHARED_GGML_LIB=ON','-DSD_WEBP=OFF','-DSD_WEBM=OFF','-DGGML_NATIVE=ON','-DCMAKE_BUILD_TYPE=Release')
-    run('cmake','--build',str(build),'--parallel','2')
+    run('cmake','-S',str(tree),'-B',str(build),'-G','Ninja','-DTHPU_ROOT='+str(ROOT),'-DSD_BUILD_EXAMPLES=OFF','-DSD_BUILD_SHARED_LIBS=ON','-DSD_BUILD_SHARED_GGML_LIB=ON','-DSD_WEBP=OFF','-DSD_WEBM=OFF','-DGGML_NATIVE=ON','-DCMAKE_BUILD_RPATH_USE_ORIGIN=ON','-DCMAKE_BUILD_TYPE=Release')
+    run('cmake','--build',str(build),'--parallel',str(a.jobs),'--target','thpu-ltx-worker','thpu-ltx-matrix-test')
     files={p.name:sha(p) for p in (build/'bin').iterdir() if p.is_file() and not p.is_symlink()}
     report={'upstream_commit':UPSTREAM,'ggml_commit':GGML,'source_sha256':{p.name:sha(p) for p in ROOT.iterdir() if p.is_file()},'matrix_core_sha256':sha(build/'matrix_core.hpp'),'files':files}
     (build/'build.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

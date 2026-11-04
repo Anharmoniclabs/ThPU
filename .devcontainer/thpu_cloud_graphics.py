@@ -1,6 +1,7 @@
 """Run the existing graphics dispatcher in a private Linux session directory."""
 import fcntl
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -15,7 +16,14 @@ import urllib.request
 
 
 BLENDER_DIST = "blender-5.2.3-linux-x64"
-BLENDER_URL = f"https://mirror.blender.org/release/Blender5.2/{BLENDER_DIST}.tar.xz"
+BLENDER_FILENAME = f"{BLENDER_DIST}.tar.xz"
+BLENDER_URLS = (
+    f"https://download.blender.org/release/Blender5.2/{BLENDER_FILENAME}",
+    f"https://mirror.clarkson.edu/blender/release/Blender5.2/{BLENDER_FILENAME}",
+    f"https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2/{BLENDER_FILENAME}",
+    f"https://mirrors.dotsrc.org/blender/release/Blender5.2/{BLENDER_FILENAME}",
+)
+BLENDER_BYTES = 385331224
 BLENDER_SHA = "78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec"
 
 
@@ -25,6 +33,41 @@ def checked_blender(path):
     if not re.match(r"^Blender 5\.2\.3(?:\s|$)", version):
         raise RuntimeError(f"Expected Blender 5.2.3 at {path}, got {version.splitlines()[:1]}")
     return path
+
+
+def verify_archive(path):
+    size = path.stat().st_size
+    if size != BLENDER_BYTES:
+        raise ValueError(f"Incomplete Blender archive: {size} of {BLENDER_BYTES} bytes")
+    with path.open("rb") as archive:
+        if hashlib.file_digest(archive, "sha256").hexdigest() != BLENDER_SHA:
+            raise ValueError("Blender archive checksum mismatch")
+
+
+def get_archive(stage):
+    if os.environ.get("BLENDER_ARCHIVE"):
+        path = Path(os.environ["BLENDER_ARCHIVE"]).expanduser().resolve(strict=True)
+        verify_archive(path)
+        return path
+    path = stage / BLENDER_FILENAME
+    errors = []
+    for url in BLENDER_URLS:
+        print(f"Fetching Blender 5.2.3 from {url}", flush=True)
+        request = urllib.request.Request(url, headers={"User-Agent": "ThPU-Codespaces/1.0"})
+        try:
+            with urllib.request.urlopen(request, timeout=45) as stream:
+                size = stream.headers.get("Content-Length")
+                if size is not None and int(size) != BLENDER_BYTES:
+                    raise ValueError(f"Expected full archive; server offered {size} bytes")
+                with path.open("wb") as output:
+                    shutil.copyfileobj(stream, output, 1024 * 1024)
+            verify_archive(path)
+            return path
+        except (OSError, http.client.HTTPException, ValueError) as error:
+            errors.append(f"{url}: {error}")
+            print(f"Blender download failed: {error}", file=sys.stderr, flush=True)
+    raise RuntimeError("\n".join(errors) + f"\nIf downloads are blocked, upload {BLENDER_FILENAME} "
+                       "and set BLENDER_ARCHIVE to its path, or supply BLENDER_BIN.")
 
 
 def blender_binary():
@@ -38,13 +81,7 @@ def blender_binary():
         if not target.exists():
             with tempfile.TemporaryDirectory(dir=cache) as temp:
                 stage = Path(temp)
-                archive = stage / "blender.tar.xz"
-                print("Downloading Blender 5.2.3 for the headless graphics dispatcher...", flush=True)
-                with urllib.request.urlopen(BLENDER_URL, timeout=90) as stream, archive.open("xb") as f:
-                    shutil.copyfileobj(stream, f, 1024 * 1024)
-                with archive.open("rb") as f:
-                    if hashlib.file_digest(f, "sha256").hexdigest() != BLENDER_SHA:
-                        raise ValueError("Blender archive checksum mismatch")
+                archive = get_archive(stage)
                 with tarfile.open(archive, "r:xz") as tar:
                     tar.extractall(stage, filter="data")
                 checked_blender(stage / BLENDER_DIST / "blender")
