@@ -1,0 +1,7 @@
+{
+  "pid": 27367,
+  "executable": "thpu/rftmwd",
+  "executable_sha256": "fd57ee3cf0de5f0fe8c80f4b50179bf61ae13a1cb710beaec2d8d13f6289a8ba",
+  "loaded_compute_library": "libthpu_compute.so",
+  "library_sha256": "236a62b2c4789bfa8cdf8f97895a375e60348ec5b866345aa326dc7c47388676"
+}

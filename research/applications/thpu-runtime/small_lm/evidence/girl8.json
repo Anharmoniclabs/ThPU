@@ -1,0 +1,94 @@
+{
+  "model": "karpathy/tinyllamas stories260K",
+  "mode": "tile",
+  "prompt": "The little girl found a red",
+  "weight_activation_quantizer": "symmetric \u00b1127",
+  "prompt_tokens": 12,
+  "decisions": 32,
+  "generated_ids": [
+    268,
+    388,
+    426,
+    338,
+    286,
+    399,
+    393,
+    426,
+    338,
+    391,
+    266,
+    267,
+    262,
+    411,
+    411,
+    263,
+    415,
+    294,
+    286,
+    322,
+    419,
+    292,
+    411,
+    426,
+    338,
+    391,
+    266,
+    267,
+    262,
+    411,
+    411,
+    263
+  ],
+  "continuation": " ball. She was very happy. She wanted to see what was inside. She wanted to see w",
+  "engines": {
+    "tile": {
+      "forward_seconds": 0.087056,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        2787776,
+        2787776,
+        2787776,
+        2787776
+      ]
+    },
+    "integer": {
+      "forward_seconds": 0.006253,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fp32": {
+      "forward_seconds": 0.007481,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "knockout": {
+      "forward_seconds": 0.083851,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        2787776,
+        2787776,
+        2787776,
+        2787776
+      ]
+    }
+  },
+  "verification": {
+    "compared_scores_per_decision": 512,
+    "bit_exact_integer_score_vectors": 32,
+    "fp32_top1_matches": 31,
+    "fp32_mean_relative_l2": 0.01222957165526881,
+    "fp32_max_relative_l2": 0.030193338129128187,
+    "knockout_max_abs_logit_delta": 19.769042015075684,
+    "passed": true
+  }
+}

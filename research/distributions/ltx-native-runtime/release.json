@@ -1,0 +1,26 @@
+{
+  "version": "thpu-ltx23-native-v1",
+  "platform": "Ubuntu WSL x86-64 AVX2/FMA",
+  "archive": "ThPU-LTX23-native-v1-linux-x86_64.tar.gz",
+  "bytes": 19413557,
+  "sha256": "ad50101201f53cc5ffa80493e0477503429044ef52e0842d72dc68a8a22b7f51",
+  "files": {
+    "bin/libggml-base.so": "13a313b0f0ec0e26f48030062d499b267f9ab68edc8076632afece339d595769",
+    "bin/libggml-base.so.0": "13a313b0f0ec0e26f48030062d499b267f9ab68edc8076632afece339d595769",
+    "bin/libggml-base.so.0.27.0": "13a313b0f0ec0e26f48030062d499b267f9ab68edc8076632afece339d595769",
+    "bin/libggml-cpu.so": "a340dac5922eaf07632d5a4ab66f8702a4d8153b1827fde3b00b1ff73127f83f",
+    "bin/libggml-cpu.so.0": "a340dac5922eaf07632d5a4ab66f8702a4d8153b1827fde3b00b1ff73127f83f",
+    "bin/libggml-cpu.so.0.27.0": "a340dac5922eaf07632d5a4ab66f8702a4d8153b1827fde3b00b1ff73127f83f",
+    "bin/libggml.so": "a35b268fd0d45b9542a76737f544c0873e2db473fbebeb4470ba2a3271393a86",
+    "bin/libggml.so.0": "a35b268fd0d45b9542a76737f544c0873e2db473fbebeb4470ba2a3271393a86",
+    "bin/libggml.so.0.27.0": "a35b268fd0d45b9542a76737f544c0873e2db473fbebeb4470ba2a3271393a86",
+    "bin/libstable-diffusion.so": "f6262937938e9cbe5428a0163af6aeb7a9b973bbe3a283536fc290919568a8c3",
+    "bin/thpu-ltx-matrix-test": "68d81c99f53ac566d8ba7575c324912b4db4b953413ac76d5596519492ee5f87",
+    "bin/thpu-ltx-worker": "7f63cdd7f8d597d4136a426ae056ee5617addc38de03c4bf2db6b70e7ab8a8e7",
+    "build.json": "c1d2087e432aa3287dd60669f483e0d86f5cda4cc2591911a5a30ad435c81b5c",
+    "licenses/stable-diffusion-cpp.txt": "b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee",
+    "licenses/ggml.txt": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  "upstream_commit": "984eb0686cbf5b7fc4f0063d9e0b1fb38d5c4f82",
+  "ggml_commit": "ccb88f810be05bccc9621e706354611ccc2462c7"
+}

@@ -1,0 +1,5 @@
+Renderer: llvmpipe (LLVM 20.1.2, 256 bits) (Mesa)
+Driver: 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.2
+GLSL: 4.50
+Map change: institute (1:1) [-1] (default)
+Loaded maps/institute (Institute by Derek "Jojo" Stegall, remixed by Alex "molexted" Foster) v.49:245(r510) [0x25fb4702] in 1.2s

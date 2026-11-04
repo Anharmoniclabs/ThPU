@@ -1,0 +1,8 @@
+{"step":0,"tensor":"blk.0.attn_v.weight","values":2048,"relative_l2":0,"max_abs":0,"different":0,"native_ns":2913500}
+{"step":0,"tensor":"blk.0.ffn_gate_exps.weight","values":131072,"relative_l2":0,"max_abs":0,"different":0,"native_ns":34924600}
+{"step":0,"tensor":"blk.0.ffn_up_exps.weight","values":131072,"relative_l2":0,"max_abs":0,"different":0,"native_ns":32290225}
+{"step":0,"tensor":"blk.0.ffn_down_exps.weight","values":24576,"relative_l2":0,"max_abs":0,"different":0,"native_ns":13478403}
+{"step":1,"tensor":"blk.0.attn_v.weight","values":1024,"relative_l2":0,"max_abs":0,"different":0,"native_ns":1612500}
+{"step":1,"tensor":"blk.0.ffn_gate_exps.weight","values":65536,"relative_l2":0,"max_abs":0,"different":0,"native_ns":17282401}
+{"step":1,"tensor":"blk.0.ffn_up_exps.weight","values":65536,"relative_l2":0,"max_abs":0,"different":0,"native_ns":16242300}
+{"step":1,"tensor":"blk.0.ffn_down_exps.weight","values":12288,"relative_l2":0,"max_abs":0,"different":0,"native_ns":6986499}

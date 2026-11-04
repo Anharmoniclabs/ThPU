@@ -2,6 +2,20 @@
 
 ## Run the ThPU or inspect the results
 
+For the Windows OptiPlex, start with the [always-on Blender dispatcher](research/applications/always-on-thpu/README.md) and [local Codex deployment instructions](research/applications/always-on-thpu/LOCAL-CODEX.md). The [offline distribution in this checkout](research/distributions/runtime-offline/README.md) restores the tested graphics and language runtime, including native libraries and the private Mesa display provider.
+
+The [November 4 OptiPlex deployment](research/optiplex-always-on-2026-11-04/README.md) records completed Selftests, two-project viewport navigation, exact pixel controls, a measured bulk-transfer improvement, and the unresolved Blender selection crash. The [earlier local source and findings](research/optiplex-2026-11-03/README.md) are reconciled in this branch too.
+
+The [Grok-1 314B OptiPlex run](research/optiplex-grok314-2026-11-04/README.md) completed two generated tokens through CPU-emulated ThPU Q/K rotary multiplication across all 64 layers. It includes the [Windows launcher](research/applications/thpu-runtime/llm300/README.md), a verified offline bridge, full logits and per-tile evidence. Other model operations remain on the host; the requested full-model CPU baseline was omitted.
+
+The separate [packed matrix backend](research/applications/thpu-runtime/llm300/matrix/README.md) extends that route to layer zero's value projection and gate/up/down expert matrices, with eight logical matrix addresses, persistent workers and a bounded weight cache. The [OptiPlex matrix record](research/optiplex-matrix-2026-11-04/README.md) includes the supplied tile-growth experiments, local operator tests, live matrix audits and full-model score comparisons. This remains CPU emulation and does not establish a whole-model speedup.
+
+[ThPU Local Studio](research/applications/thpu-runtime/llm300/matrix/resident/README.md) adds a local chat/completion frontend and a persistent model worker. Windows sign-in startup loads the model; consecutive requests reuse its model, context allocation, tile workers and packed-weight cache. The checkpoint remains SSD-paged because it exceeds available RAM.
+
+The [native C++/AVX2 ThPU comparison](research/optiplex-compact-live-2026-11-04/README.md) checks four real 314B requests and 1,048,576 exact logits. Median request time was 472.401 s with the earlier ThPU runtime and 451.594 s with compact; the report separates matrix-kernel improvement from whole-request latency.
+
+[ThPU Video Studio](research/applications/thpu-runtime/ltx/README.md) adds LTX-2.3 22B Distilled video generation and shares the chat service's compute slot. The [OptiPlex video record](research/optiplex-ltx-2026-11-04/README.md) includes an actual 17-frame clip, eight consumed ThPU Q5_K query projections, native matrix audits, cancellation/recovery checks and an offline runtime. Model generation took 966.682 seconds on this CPU; this is functional routing evidence, not a GPU or speedup claim.
+
 The [research and application index](research/README.md) connects the original WARP/ThPU studies to runnable CPU-hosted heterogeneous applications. Start with the [stock OpenArena game](research/applications/openarena/AnharmonicLabs_ThPU_OpenArena.ipynb), the [four-tile Vulkan driver](research/applications/vulkan/AnharmonicLabs_ThPU_Vulkan.ipynb), or [Command-R 35B](research/applications/command-r/ThPU_CommandR_Heterogeneous_Inference.ipynb). For the scientific record, see [findings, including failed experiments](research/notes/FINDINGS.md), [original design and predecessor studies](research/heritage/README.md), [journal catalog](research/journals/README.md), [future goals](research/notes/PROJECT_DIRECTION.md), and [raw evidence and verification](research/archive_index/README.md).
 
 The original repository notes below describe the earlier experiments. The dated research index tracks the later software emulator and application builds.

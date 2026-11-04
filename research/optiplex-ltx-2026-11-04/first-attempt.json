@@ -1,0 +1,64 @@
+{
+  "id": "cca20fdc197849928d28dded14af37a5",
+  "prompt": "A tiny red robot walks across a wooden desk. The camera slowly moves closer, soft morning light, detailed cinematic stop-motion style.",
+  "width": 256,
+  "height": 256,
+  "frames": 17,
+  "seed": 42,
+  "state": "failed",
+  "created": 1793773417.959757,
+  "events": [
+    {
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "type": "started"
+    },
+    {
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "step": 10,
+      "step_seconds": 0.00019999999494757503,
+      "steps": 626,
+      "type": "progress"
+    },
+    {
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "step": 626,
+      "step_seconds": 0.0003226837143301964,
+      "steps": 626,
+      "type": "progress"
+    },
+    {
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "step": 3,
+      "step_seconds": 0.0006666664849035442,
+      "steps": 4,
+      "type": "progress"
+    },
+    {
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "step": 4,
+      "step_seconds": 0.002999999327585101,
+      "steps": 4,
+      "type": "progress"
+    },
+    {
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "step": 0,
+      "step_seconds": 0.0,
+      "steps": 8,
+      "type": "progress"
+    },
+    {
+      "error": "Generation cancelled or failed; see worker log",
+      "id": "cca20fdc197849928d28dded14af37a5",
+      "type": "error"
+    }
+  ],
+  "worker_pid": 14596,
+  "progress": {
+    "step": 0,
+    "steps": 8,
+    "step_seconds": 0.0
+  },
+  "error": "Generation cancelled or failed; see worker log",
+  "finished": 1793773565.3327248
+}

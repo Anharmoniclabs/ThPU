@@ -1,0 +1,27 @@
+{
+  "studios": {
+    "grok": {
+      "state": "ready",
+      "server_pid": 14484,
+      "worker_pid": 14490
+    },
+    "ltx": {
+      "state": "ready",
+      "server_pid": 17821,
+      "worker_pid": 17823
+    }
+  },
+  "studio_processes_unchanged": true,
+  "graphics_dispatcher": {
+    "state": "running",
+    "pid": 3520,
+    "heartbeat": 1793780492.207853
+  },
+  "original_quantonioum_checkout_clean": true,
+  "original_quantonioum_head": "25b7fb58f0707398aacf0aafd515ad59feeca549",
+  "rft_resident_pid": 27367,
+  "runtime_hashes_verified": true,
+  "new_signin_registration": false,
+  "normal_windows_signin_observed": false,
+  "windows_entry_point_elapsed_ms": 894.758
+}

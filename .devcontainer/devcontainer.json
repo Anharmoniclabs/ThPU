@@ -4,8 +4,14 @@
   "postCreateCommand": "bash hardware/topogpu/scripts/setup_codespace.sh",
   "customizations": {
     "vscode": {
-      "settings": {"terminal.integrated.defaultProfile.linux": "bash"},
-      "extensions": ["ms-python.python", "mshr-h.veriloghdl"]
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-python.python",
+        "mshr-h.veriloghdl"
+      ]
     }
-  }
+  },
+  "postStartCommand": "/usr/bin/python3 .devcontainer/thpu-cloud.py start"
 }

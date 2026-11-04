@@ -1,0 +1,22 @@
+{
+  "mode": "tile",
+  "matrix_uniform_calls": 12515,
+  "matrix_values": 200240,
+  "transform_failures": 0,
+  "bit_mismatches": 1002,
+  "numeric_mismatches": 0,
+  "signed_zero_mismatches": 1002,
+  "max_abs_error": 0,
+  "tile_qmuls": [76257, 70089, 70545, 108703],
+  "nontrivial_products": 110996,
+  "draw_elements": 0,
+  "draw_range_elements": 80624,
+  "draw_arrays": 6093,
+  "draw_elements_instanced": 0,
+  "draw_arrays_instanced": 0,
+  "buffer_uploads": 82,
+  "buffer_bytes": 7305644,
+  "shader_compiles": 504,
+  "program_links": 362,
+  "swaps": 256
+}

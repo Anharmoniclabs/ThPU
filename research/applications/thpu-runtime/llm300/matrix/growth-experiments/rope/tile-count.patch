@@ -1,0 +1,99 @@
+--- llm/functional/isa.cpp
++++ llm/functional/isa.cpp
+@@ -6,7 +6,7 @@
+ #include <new>
+ 
+ namespace {
+-struct Fabric { uint64_t completed[4]{}; };
++struct Fabric { uint64_t completed[TILE_COUNT]{}; };
+ int qmul(int x, int y) {
+     auto p=static_cast<int64_t>(x)*y;
+     auto q=(std::abs(p)+16384)>>15;
+@@ -19,11 +19,11 @@
+ }
+ extern "C" void thpu_fabric_destroy(void *f) { delete static_cast<Fabric*>(f); }
+ extern "C" uint64_t thpu_fabric_completed(void *f,unsigned id) {
+-    return f && id<4 ? static_cast<Fabric*>(f)->completed[id] : 0;
++    return f && id<TILE_COUNT ? static_cast<Fabric*>(f)->completed[id] : 0;
+ }
+ extern "C" int thpu_fabric_batch(void *f,unsigned id,const tgpu_wire_inputs* in,
+                                   tgpu_wire_outputs* out,uint32_t count) {
+-    if (!f || id>=4 || (count && (!in || !out))) return -1;
++    if (!f || id>=TILE_COUNT || (count && (!in || !out))) return -1;
+     auto &completed=static_cast<Fabric*>(f)->completed[id];
+     for (uint32_t i=0;i<count;++i) {
+         const auto &v=in[i]; auto &r=out[i]; r={};
+--- llm300/generate.cpp
++++ llm300/generate.cpp
+@@ -30,7 +30,7 @@
+ };
+ static constexpr int max_positions=256;
+ static Coverage coverage[max_positions][64][2];
+-static std::array<uint64_t,4> tile_instructions{};
++static std::array<uint64_t,TILE_COUNT> tile_instructions{};
+ static std::unique_ptr<LimbEngine> limb;
+ 
+ static bool accepts(ggml_backend_dev_t, const ggml_tensor * t) {
+@@ -78,7 +78,7 @@
+             }
+             for (int h=0;h<heads;++h) {
+                 float *row=data.data()+(size_t(j)*heads+h)*dim;
+-                grok_rotate(*limb,row,trig.data(),dim,unsigned(h)%4);
++                grok_rotate(*limb,row,trig.data(),dim,unsigned(h)%TILE_COUNT);
+                 std::memcpy(static_cast<char*>(t->data)+j*t->nb[2]+h*t->nb[1],row,dim*4);
+             }
+         }
+@@ -197,7 +197,7 @@
+                 scale_ns+=v.scale_ns; rope_ns+=v.rope_ns; pairs+=v.pairs;
+                 cov << step << '\t' << l << '\t' << (k?'K':'Q') << '\t' << v.calls << '\t' << v.pairs << '\n';
+             }
+-            for (int t=0;t<4;++t) {
++            for (int t=0;t<TILE_COUNT;++t) {
+                 if (mode=='L') tile_instructions[t]=limb->completed(t);
+                 auto issued = tile_instructions[t]-old[t];
+                 require(issued,"Missing tile instructions.");
+@@ -209,7 +209,7 @@
+         const bool eog = llama_vocab_is_eog(vocab,next);
+         metrics << step << '\t' << n << '\t' << next << '\t' << eog << '\t' << eval_ns << '\t'
+                 << pairs << '\t' << operations << '\t' << scale_ns << '\t' << rope_ns;
+-        for (int t=0;t<4;++t) metrics << '\t' << tile_instructions[t]-old[t];
++        for (int t=0;t<TILE_COUNT;++t) metrics << '\t' << tile_instructions[t]-old[t];
+         metrics << '\n'; metrics.flush();
+         std::fprintf(stderr,"step=%d token=%d tile_instructions=%llu\n",step,next,(unsigned long long)operations);
+         if(eog) break;
+--- llm300/operator_test.cpp
++++ llm300/operator_test.cpp
+@@ -10,7 +10,7 @@
+     auto cpu=ggml_backend_cpu_init();
+     ggml_backend_cpu_set_n_threads(cpu,4);
+     std::mt19937 random(314);
+-    uint64_t compared=0,different=0;
++    uint64_t compared=0,different=0,outside=0;
+     double max_error=0;
+     for (int heads : {48,8}) {
+       auto ctx=ggml_init({4*1024*1024,nullptr,true});
+@@ -32,7 +32,11 @@
+       ggml_backend_tensor_get(rope,actual.data(),0,actual.size()*4);
+       for (size_t i=0;i<actual.size();++i) {
+         ++compared;
+-        if(std::memcmp(&actual[i],&reference[i],4)) ++different;
++        if(std::memcmp(&actual[i],&reference[i],4)) {
++            ++different;
++            const char *fault=std::getenv("THPU_TEST_ZERO_TILE");
++            if(fault && ((i/128)%heads)%TILE_COUNT != std::strtoul(fault,nullptr,10)) ++outside;
++        }
+         max_error=std::max(max_error,std::abs(double(actual[i])-reference[i]));
+       }
+       // Refuse layouts/scaling outside the explicitly ported graph contract.
+@@ -45,8 +49,9 @@
+     }
+     std::printf("{\"compared_f32\":%llu,\"different_bits\":%llu,\"max_abs_error\":%.12g,\"tile_instructions\":[",
+                 (unsigned long long)compared,(unsigned long long)different,max_error);
+-    for(unsigned t=0;t<4;++t) std::printf("%s%llu",t?",":"",(unsigned long long)limb->completed(t));
+-    std::puts("]}");
++    for(unsigned t=0;t<TILE_COUNT;++t) std::printf("%s%llu",t?",":"",(unsigned long long)limb->completed(t));
++    std::printf("],\"outside_fault_lane\":%llu}\n",(unsigned long long)outside);
++    require(outside==0, "Difference outside selected lane");
+     ggml_backend_free(cpu);
+     if(std::getenv("THPU_TEST_ZERO_TILE")) require(different>0,"Fault failed to change consumed result");
+     else require(different==0,"ThPU and pinned CPU RoPE differ");

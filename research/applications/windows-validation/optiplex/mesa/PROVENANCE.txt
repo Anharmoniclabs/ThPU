@@ -1,0 +1,20 @@
+Offline Windows x64 llvmpipe OpenGL provider
+
+opengl32.dll is the unaltered WGL library from mmozeiko/build-mesa,
+release 26.2.6, mesa-llvmpipe-x64-26.2.6.7z.
+Release: https://github.com/mmozeiko/build-mesa/releases/tag/26.2.6
+Build recipe: https://github.com/mmozeiko/build-mesa/blob/26.2.6/build.cmd
+Release archive SHA-256:
+1910245962e3d854589ed11a9a488e84841a01559142fba8b81395271981700b
+opengl32.dll SHA-256:
+e833d30337077e5890bf6a7147b7f2d27526b6f4647b32d8c8151fc57860c7f2
+
+Mesa 26.2.6 source: https://archive.mesa3d.org/mesa-26.2.6.tar.xz
+Source archive SHA-256:
+b9436b3e1a8be76fbd4823dc884f90596ab7c6ac5e1867a305e66ffccfb31a92
+The mesa-notices directory contains the license documentation and license
+texts from that source release. Component terms and authorship appear in
+the individual source files.
+
+LLVM 23.1.4 source: https://github.com/llvm/llvm-project/tree/llvmorg-23.1.4
+LLVM-LICENSE.txt is from llvm/LICENSE.TXT in that source tree.

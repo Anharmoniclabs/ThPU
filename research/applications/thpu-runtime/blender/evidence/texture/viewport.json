@@ -1,0 +1,262 @@
+{
+  "status": "PASS",
+  "blender": "5.2.3 LTS",
+  "os": "linux",
+  "mode": "viewport",
+  "scene": "Fixed camera, single cube with repeated per-face UVs",
+  "frames": [
+    {
+      "file": "viewport-0.png",
+      "texture": "Checker",
+      "red": 17388,
+      "blue": 18860,
+      "width": 654,
+      "height": 508,
+      "rgb_sha256": "553b7d32b6dbc0d673982e2617c8df46b3c820d5b39030d433c9204728b66904",
+      "stats": {
+        "kind": "viewport",
+        "sequence": 1,
+        "width": 654,
+        "height": 508,
+        "vertices": 8,
+        "triangles": 12,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 8,
+          "tile_qmuls": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "nontrivial_products": 0
+        },
+        "surfaces": {
+          "textured_triangles": 12,
+          "display_fallback_triangles": 0,
+          "images": 1
+        },
+        "native": {
+          "input_triangles": 12,
+          "raster_triangles": 12,
+          "clipped_out": 0,
+          "degenerate": 0,
+          "tiles": [
+            {
+              "edge_qmuls": 19524,
+              "shade_qmuls": 51636,
+              "candidate_samples": 45718,
+              "covered_samples": 17212,
+              "depth_rejects": 8606,
+              "color_writes": 8606,
+              "completed": 71160,
+              "texture_samples": 8606
+            },
+            {
+              "edge_qmuls": 19484,
+              "shade_qmuls": 47946,
+              "candidate_samples": 40559,
+              "covered_samples": 15982,
+              "depth_rejects": 7991,
+              "color_writes": 7991,
+              "completed": 67430,
+              "texture_samples": 7991
+            },
+            {
+              "edge_qmuls": 21271,
+              "shade_qmuls": 56514,
+              "candidate_samples": 48761,
+              "covered_samples": 18838,
+              "depth_rejects": 9419,
+              "color_writes": 9419,
+              "completed": 77785,
+              "texture_samples": 9419
+            },
+            {
+              "edge_qmuls": 21071,
+              "shade_qmuls": 63882,
+              "candidate_samples": 40150,
+              "covered_samples": 17550,
+              "depth_rejects": 6903,
+              "color_writes": 10647,
+              "completed": 84953,
+              "texture_samples": 10647
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "109ec09a35df67c786ca9cf6b0e65727009479948a68b97549426437fa49dbc1"
+      }
+    },
+    {
+      "file": "viewport-1.png",
+      "texture": "Inverted Checker",
+      "red": 17465,
+      "blue": 18783,
+      "width": 654,
+      "height": 508,
+      "rgb_sha256": "830779d9d65640dbcce82ef1cb66ebe7148a6df021f0da9e1e56caecdf90ae7e",
+      "stats": {
+        "kind": "viewport",
+        "sequence": 2,
+        "width": 654,
+        "height": 508,
+        "vertices": 8,
+        "triangles": 12,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 8,
+          "tile_qmuls": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "nontrivial_products": 0
+        },
+        "surfaces": {
+          "textured_triangles": 12,
+          "display_fallback_triangles": 0,
+          "images": 1
+        },
+        "native": {
+          "input_triangles": 12,
+          "raster_triangles": 12,
+          "clipped_out": 0,
+          "degenerate": 0,
+          "tiles": [
+            {
+              "edge_qmuls": 19524,
+              "shade_qmuls": 51636,
+              "candidate_samples": 45718,
+              "covered_samples": 17212,
+              "depth_rejects": 8606,
+              "color_writes": 8606,
+              "completed": 71160,
+              "texture_samples": 8606
+            },
+            {
+              "edge_qmuls": 19484,
+              "shade_qmuls": 47946,
+              "candidate_samples": 40559,
+              "covered_samples": 15982,
+              "depth_rejects": 7991,
+              "color_writes": 7991,
+              "completed": 67430,
+              "texture_samples": 7991
+            },
+            {
+              "edge_qmuls": 21271,
+              "shade_qmuls": 56514,
+              "candidate_samples": 48761,
+              "covered_samples": 18838,
+              "depth_rejects": 9419,
+              "color_writes": 9419,
+              "completed": 77785,
+              "texture_samples": 9419
+            },
+            {
+              "edge_qmuls": 21071,
+              "shade_qmuls": 63882,
+              "candidate_samples": 40150,
+              "covered_samples": 17550,
+              "depth_rejects": 6903,
+              "color_writes": 10647,
+              "completed": 84953,
+              "texture_samples": 10647
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "aa72f4499a267fa6d7dfcc8cdcd6879b53b997c233724d2bb9b8628007684049"
+      }
+    },
+    {
+      "file": "viewport-2.png",
+      "texture": "Checker",
+      "red": 17388,
+      "blue": 18860,
+      "width": 654,
+      "height": 508,
+      "rgb_sha256": "553b7d32b6dbc0d673982e2617c8df46b3c820d5b39030d433c9204728b66904",
+      "stats": {
+        "kind": "viewport",
+        "sequence": 3,
+        "width": 654,
+        "height": 508,
+        "vertices": 8,
+        "triangles": 12,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 8,
+          "tile_qmuls": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "nontrivial_products": 0
+        },
+        "surfaces": {
+          "textured_triangles": 12,
+          "display_fallback_triangles": 0,
+          "images": 1
+        },
+        "native": {
+          "input_triangles": 12,
+          "raster_triangles": 12,
+          "clipped_out": 0,
+          "degenerate": 0,
+          "tiles": [
+            {
+              "edge_qmuls": 19524,
+              "shade_qmuls": 51636,
+              "candidate_samples": 45718,
+              "covered_samples": 17212,
+              "depth_rejects": 8606,
+              "color_writes": 8606,
+              "completed": 71160,
+              "texture_samples": 8606
+            },
+            {
+              "edge_qmuls": 19484,
+              "shade_qmuls": 47946,
+              "candidate_samples": 40559,
+              "covered_samples": 15982,
+              "depth_rejects": 7991,
+              "color_writes": 7991,
+              "completed": 67430,
+              "texture_samples": 7991
+            },
+            {
+              "edge_qmuls": 21271,
+              "shade_qmuls": 56514,
+              "candidate_samples": 48761,
+              "covered_samples": 18838,
+              "depth_rejects": 9419,
+              "color_writes": 9419,
+              "completed": 77785,
+              "texture_samples": 9419
+            },
+            {
+              "edge_qmuls": 21071,
+              "shade_qmuls": 63882,
+              "candidate_samples": 40150,
+              "covered_samples": 17550,
+              "depth_rejects": 6903,
+              "color_writes": 10647,
+              "completed": 84953,
+              "texture_samples": 10647
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "109ec09a35df67c786ca9cf6b0e65727009479948a68b97549426437fa49dbc1"
+      }
+    }
+  ],
+  "color_swapped_pixels": 34791,
+  "color_swapped_fraction": 0.9598046788788347,
+  "changed_pixels": 34791,
+  "restored_exact": true
+}

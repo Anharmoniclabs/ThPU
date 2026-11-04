@@ -1,0 +1,12 @@
+N=1 hermitian=0 max_abs=0
+N=1 hermitian=1 max_abs=0
+N=7 hermitian=0 max_abs=1.19832e-15
+N=7 hermitian=1 max_abs=1.79791e-15
+N=16 hermitian=0 max_abs=2.80867e-15
+N=16 hermitian=1 max_abs=3.89845e-15
+N=31 hermitian=0 max_abs=1.08052e-14
+N=31 hermitian=1 max_abs=7.94411e-15
+N=128 hermitian=0 max_abs=3.97205e-14
+N=128 hermitian=1 max_abs=3.21712e-14
+N=512 hermitian=0 max_abs=1.70567e-13
+N=512 hermitian=1 max_abs=1.66032e-13

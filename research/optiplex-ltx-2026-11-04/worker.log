@@ -1,0 +1,127 @@
+using 3 threads for model loading --- model_loader.cpp:194
+loading diffusion model from 'MODEL/ltx-2.3-22b-distilled-Q4_K_M.gguf' --- diffusion_engine.cpp:692
+load MODEL/ltx-2.3-22b-distilled-Q4_K_M.gguf using gguf format --- model_loader.cpp:220
+init from 'MODEL/ltx-2.3-22b-distilled-Q4_K_M.gguf' --- model_loader.cpp:266
+GGUF v3, tensor_count=4444, metadata_kv_count=4 --- gguf_reader_ext.h:224
+loading llm from 'MODEL/gemma-3-12b-it-qat-UD-Q4_K_XL.gguf' --- diffusion_engine.cpp:749
+load MODEL/gemma-3-12b-it-qat-UD-Q4_K_XL.gguf using gguf format --- model_loader.cpp:220
+init from 'MODEL/gemma-3-12b-it-qat-UD-Q4_K_XL.gguf' --- model_loader.cpp:266
+GGUF v3, tensor_count=626, metadata_kv_count=40 --- gguf_reader_ext.h:224
+loading vae from 'MODEL/ltx-2.3-22b-distilled_video_vae.safetensors' --- diffusion_engine.cpp:763
+load MODEL/ltx-2.3-22b-distilled_video_vae.safetensors using safetensors format --- model_loader.cpp:226
+init from 'MODEL/ltx-2.3-22b-distilled_video_vae.safetensors', prefix = 'vae.' --- model_loader.cpp:294
+loading embeddings connectors from 'MODEL/ltx-2.3-22b-distilled_embeddings_connectors.safetensors' --- diffusion_engine.cpp:780
+load MODEL/ltx-2.3-22b-distilled_embeddings_connectors.safetensors using safetensors format --- model_loader.cpp:226
+init from 'MODEL/ltx-2.3-22b-distilled_embeddings_connectors.safetensors', prefix = '' --- model_loader.cpp:294
+loading audio VAE from 'MODEL/ltx-2.3-22b-distilled_audio_vae.safetensors' --- diffusion_engine.cpp:787
+load MODEL/ltx-2.3-22b-distilled_audio_vae.safetensors using safetensors format --- model_loader.cpp:226
+init from 'MODEL/ltx-2.3-22b-distilled_audio_vae.safetensors', prefix = '' --- model_loader.cpp:294
+Version: LTXAV  --- diffusion_engine.cpp:975
+Initializing backend: CPU --- ggml_extend_backend.cpp:420
+using 3 threads for model loading --- model_loader.cpp:194
+Weight type stat:                      f32: 2961 |    q4_K: 1488 |    q5_K: 138  |    q6_K: 435  |  iq4_xs: 20   |    bf16: 1531  --- diffusion_engine.cpp:1548
+Conditioner weight type stat:          f32: 289  |    q4_K: 220  |    q5_K: 30   |    q6_K: 67   |  iq4_xs: 20    --- diffusion_engine.cpp:1549
+Diffusion model weight type stat:      f32: 2672 |    q4_K: 1268 |    q5_K: 108  |    q6_K: 368  |    bf16: 28    --- diffusion_engine.cpp:1550
+VAE weight type stat:                 bf16: 272   --- diffusion_engine.cpp:1551
+ggml tensor size = 432 bytes --- diffusion_engine.cpp:1553
+using mmap for I/O --- model_loader.cpp:920
+using mmap for 'MODEL/ltx-2.3-22b-distilled-Q4_K_M.gguf' --- model_loader.cpp:926
+using mmap for I/O --- model_loader.cpp:920
+using mmap for 'MODEL/gemma-3-12b-it-qat-UD-Q4_K_XL.gguf' --- model_loader.cpp:926
+using mmap for I/O --- model_loader.cpp:920
+using mmap for 'MODEL/ltx-2.3-22b-distilled_video_vae.safetensors' --- model_loader.cpp:926
+using mmap for I/O --- model_loader.cpp:920
+using mmap for 'MODEL/ltx-2.3-22b-distilled_embeddings_connectors.safetensors' --- model_loader.cpp:926
+using mmap for I/O --- model_loader.cpp:920
+using mmap for 'MODEL/ltx-2.3-22b-distilled_audio_vae.safetensors' --- model_loader.cpp:926
+ltxav text encoder: gemma 3 --- conditioner.hpp:3694
+llm: num_layers = 48, vocab_size = 262208, hidden_size = 3840, intermediate_size = 15360 --- llm.hpp:442
+vocab size: 262144 --- gemma_tokenizer.cpp:32
+merges size 514905 --- gemma_tokenizer.cpp:40
+ltxav: num_layers = 48, hidden_size = 4096, num_attention_heads = 32, audio_hidden_size = 2048, audio_num_attention_heads = 32 --- ltxv.hpp:281
+using VAE for encoding / decoding --- model_builders.cpp:210
+ltx_audio_vae: sample_rate = 16000, mel_bins = 64, latent_channels = 8, latent_frequency_bins = 16, has_bwe = true --- ltx_audio_vae.hpp:180
+flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:66
+conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+validating model metadata --- diffusion_engine.cpp:1307
+model metadata validated; weights will be prepared lazily --- diffusion_engine.cpp:1377
+total params memory size = 25489.39MB (VRAM 0.00MB, RAM 25489.39MB): text_encoders 9286.70MB(RAM), diffusion_model 14477.80MB(RAM), vae 1724.89MB(RAM), controlnet 0.00MB(N/A), extensions 0.00MB(N/A) --- diffusion_engine.cpp:1423
+running in Flux FLOW mode --- diffusion_engine.cpp:1483
+using 3 threads for model loading --- model_loader.cpp:194
+sampling using Euler method --- request.cpp:477
+split prompt "A tiny red robot walks across a wooden desk. The camera slowly moves closer, soft morning light, detailed cinematic stop-motion style." to 27 tokens ["A", "▁tiny", "▁red", "▁robot", "▁walks", "▁across", "▁a", "▁wooden", "▁desk", ".", "▁The", "▁camera", "▁slowly", "▁moves", "▁closer", ",", "▁soft", "▁morning", "▁light", ",", "▁detailed", "▁cinematic", "▁stop", "-", "motion", "▁style", ".", ] --- bpe_tokenizer.cpp:245
+gemma3_12b build cached graph cut plan done (taking 7 ms) --- ggml_graph_cut.cpp:1032
+memory-mapping tensors... --- model_loader.cpp:960
+memory-mapped 626 tensors in 1 files (7081.68 MB), taking 0.00s --- model_loader.cpp:1071
+loading 626/626 tensors from MODEL/gemma-3-12b-it-qat-UD-Q4_K_XL.gguf --- model_loader.cpp:1156
+loading tensors completed, taking 0.20s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1426
+gemma3_12b executing segment 1/1: graph --- ggml_runner.cpp:1030
+gemma3_12b compute buffer size: 2198.01 MB(RAM) on CPU (peak across 1 segment) --- ggml_runner.cpp:1065
+ltxav_text_projection build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1032
+memory-mapping tensors... --- model_loader.cpp:960
+memory-mapped 2 tensors in 1 files (2205.00 MB), taking 0.00s --- model_loader.cpp:1071
+loading 4/4 tensors from MODEL/ltx-2.3-22b-distilled_embeddings_connectors.safetensors --- model_loader.cpp:1156
+loading tensors completed, taking 0.01s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1426
+model manager prepared params backend buffers (  0.02 MB, 2 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:492
+ltxav_text_projection executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav_text_projection compute buffer size: 40.63 MB(RAM) on CPU (peak across 1 segment) --- ggml_runner.cpp:1065
+computing LTXAV condition graph completed, taking 151974 ms --- conditioner.hpp:3911
+conditioning cache stored (1/1) --- conditioning_cache.h:102
+get_learned_condition completed, taking 151.98s --- video.cpp:1259
+generate_video 256x256x17 --- video.cpp:1676
+sample 8x8x3 --- video.cpp:1742
+sigmas: 1,0.993749976,0.987500012,0.981249988,0.975000024,0.909375012,0.725000024,0.421875,0 --- diffusion_engine.cpp:2883
+ltxav build cached graph cut plan done (taking 159 ms) --- ggml_graph_cut.cpp:1032
+memory-mapping tensors... --- model_loader.cpp:960
+memory-mapped 4416 tensors in 1 files (12847.80 MB), taking 0.00s --- model_loader.cpp:1071
+loading 4444/4444 tensors from MODEL/ltx-2.3-22b-distilled-Q4_K_M.gguf --- model_loader.cpp:1156
+loading tensors completed, taking 3.91s (read: 2.81s, memcpy: 0.00s, convert: 0.60s, copy_to_backend: 0.00s) --- model_loader.cpp:1426
+model manager prepared params backend buffers (1630.00 MB, 28 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:492
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav compute buffer size: 164.13 MB(RAM) on CPU (peak across 1 segment) --- ggml_runner.cpp:1065
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltxav executing segment 1/1: graph --- ggml_runner.cpp:1030
+sampling completed, taking 741.35s --- video.cpp:1776
+generating latent video completed, taking 741.35s --- video.cpp:1920
+decode audio latent 16x18x8x1 --- video.cpp:1967
+ltx_audio_vae build cached graph cut plan done (taking 23 ms) --- ggml_graph_cut.cpp:1032
+memory-mapping tensors... --- model_loader.cpp:960
+memory-mapped 0 tensors in 0 files (0.00 MB), taking 0.00s --- model_loader.cpp:1071
+loading 1284/1329 tensors from MODEL/ltx-2.3-22b-distilled_audio_vae.safetensors --- model_loader.cpp:1156
+loading tensors completed, taking 2.81s (read: 2.06s, memcpy: 0.00s, convert: 0.41s, copy_to_backend: 0.00s) --- model_loader.cpp:1426
+model manager prepared params backend buffers (338.87 MB, 1284 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:492
+ltx_audio_vae executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltx_audio_vae compute buffer size: 41.53 MB(RAM) on CPU (peak across 1 segment) --- ggml_runner.cpp:1065
+ltx audio vae decode completed, taking 14.97s --- ltx_audio_vae.hpp:1052
+decoding audio latent completed, taking 14.98s --- video.cpp:1980
+decode_video_outputs latent 8x8x3x128 --- video.cpp:1281
+VAE decode tile size: 256x256 pixels (8x8 latent) --- vae.hpp:347
+num tiles : 1, 1  --- tiling.cpp:178
+processing 1 tiles --- tiling.cpp:179
+Using streaming temporal tiling: temporal_tile_frames=4, temporal_tile_overlap=1, total latent frames=3, resulting in 1 tiles --- ltx_vae.hpp:1331
+LTX VAE temporal tile 1/1: latent frames [0, 3), overlap=0 --- ltx_vae.hpp:1340
+ltx_video_vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:1032
+memory-mapping tensors... --- model_loader.cpp:960
+memory-mapped 0 tensors in 0 files (0.00 MB), taking 0.00s --- model_loader.cpp:1071
+loading 86/170 tensors from MODEL/ltx-2.3-22b-distilled_video_vae.safetensors --- model_loader.cpp:1156
+loading tensors completed, taking 7.01s (read: 4.95s, memcpy: 0.00s, convert: 1.35s, copy_to_backend: 0.00s) --- model_loader.cpp:1426
+model manager prepared params backend buffers (776.66 MB, 86 tensors, 1 blocks, RAM) on CPU --- model_manager.cpp:492
+ltx_video_vae executing segment 1/1: graph --- ggml_runner.cpp:1030
+ltx_video_vae compute buffer size: 688.16 MB(RAM) on CPU (peak across 1 segment) --- ggml_runner.cpp:1065
+computing vae decode graph completed, taking 58.18s --- vae.hpp:384
+decode_first_stage completed, taking 58.18s --- video.cpp:1290
+decode_video_outputs decoded 256x256x17x3 --- video.cpp:1295
+decode_video_outputs returned frames --- video.cpp:1999
+generate_video completed in 966.67s --- video.cpp:2008
+using 3 threads for model loading --- model_loader.cpp:194
+sampling using Euler method --- request.cpp:477
+conditioning cache hit --- conditioning_cache.h:92
+get_learned_condition completed, taking 0.00s --- video.cpp:1259
+generate_video 256x256x17 --- video.cpp:1676
+cancelling generation before sampling --- video.cpp:1739

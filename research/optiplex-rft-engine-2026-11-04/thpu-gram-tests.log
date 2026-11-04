@@ -1,0 +1,15 @@
+N=16 relative_roundtrip=1.02085e-10
+N=32 relative_roundtrip=5.30569e-11
+N=64 relative_roundtrip=1.88617e-10
+N=128 relative_roundtrip=5.68801e-11
+N=256 relative_roundtrip=1.71444e-10
+N=512 relative_roundtrip=2.19411e-10
+N=1024 relative_roundtrip=5.0779e-09
+testing N=16
+raw adjoint/synthesis/gram errors: 4.77701e-13/4.08128e-13/9.47965e-14
+testing N=32
+testing N=64
+testing N=128
+testing N=256
+testing N=512
+testing N=1024

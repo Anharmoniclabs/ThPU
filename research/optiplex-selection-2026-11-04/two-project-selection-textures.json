@@ -1,0 +1,347 @@
+{
+  "pid": 10088,
+  "state": "passed",
+  "events": [
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "file": "thpu-lab-demo.blend",
+      "operator_result": [
+        "PASS_THROUGH",
+        "FINISHED"
+      ],
+      "selected_after": [
+        "Tile 00 / core"
+      ]
+    },
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "file": "thpu-lab-demo.blend",
+      "operator_result": [
+        "PASS_THROUGH",
+        "FINISHED"
+      ],
+      "selected_after": [
+        "Tile 00 / core"
+      ]
+    },
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "file": "thpu-lab-demo.blend",
+      "operator_result": [
+        "PASS_THROUGH",
+        "FINISHED"
+      ],
+      "selected_after": [
+        "Tile 00 / core"
+      ]
+    },
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "file": "second-mesh.blend",
+      "operator_result": [
+        "PASS_THROUGH",
+        "FINISHED"
+      ],
+      "selected_after": [
+        "Torus"
+      ]
+    },
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "file": "second-mesh.blend",
+      "operator_result": [
+        "PASS_THROUGH",
+        "FINISHED"
+      ],
+      "selected_after": [
+        "Torus"
+      ]
+    },
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "file": "second-mesh.blend",
+      "operator_result": [
+        "PASS_THROUGH",
+        "FINISHED"
+      ],
+      "selected_after": [
+        "Torus"
+      ]
+    }
+  ],
+  "texture_prewarm": false,
+  "method": "operator",
+  "projects": [
+    {
+      "pid": 10088,
+      "file": "thpu-lab-demo.blend",
+      "file_generation": 2,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 94
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 5,
+        "width": 640,
+        "height": 366,
+        "vertices": 11044,
+        "triangles": 20304,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 11044,
+          "tile_qmuls": [
+            468253,
+            469138,
+            479029,
+            478678
+          ],
+          "nontrivial_products": 130276
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 20304,
+          "raster_triangles": 2113,
+          "clipped_out": 18377,
+          "degenerate": 1,
+          "tiles": [
+            {
+              "edge_qmuls": 560737,
+              "shade_qmuls": 776448,
+              "candidate_samples": 5578080,
+              "covered_samples": 312086,
+              "depth_rejects": 53270,
+              "color_writes": 258816,
+              "completed": 1337185,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 778412,
+              "shade_qmuls": 1089057,
+              "candidate_samples": 5629437,
+              "covered_samples": 500332,
+              "depth_rejects": 137313,
+              "color_writes": 363019,
+              "completed": 1867469,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 400632,
+              "shade_qmuls": 1717578,
+              "candidate_samples": 2944286,
+              "covered_samples": 796350,
+              "depth_rejects": 223824,
+              "color_writes": 572526,
+              "completed": 2118210,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 428097,
+              "shade_qmuls": 1760613,
+              "candidate_samples": 3138009,
+              "covered_samples": 833592,
+              "depth_rejects": 246721,
+              "color_writes": 586871,
+              "completed": 2188710,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "bb43fe0a06bff97c3d53af151d4a4fccda39d37c1b8f13d8edc9b178a0d1f3bb"
+      }
+    },
+    {
+      "pid": 10088,
+      "file": "second-mesh.blend",
+      "file_generation": 3,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 3
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 5,
+        "width": 640,
+        "height": 366,
+        "vertices": 1130,
+        "triangles": 2252,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 1130,
+          "tile_qmuls": [
+            39445,
+            49230,
+            49044,
+            49529
+          ],
+          "nontrivial_products": 12504
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 2252,
+          "raster_triangles": 2252,
+          "clipped_out": 0,
+          "degenerate": 0,
+          "tiles": [
+            {
+              "edge_qmuls": 113356,
+              "shade_qmuls": 60612,
+              "candidate_samples": 71053,
+              "covered_samples": 23778,
+              "depth_rejects": 3574,
+              "color_writes": 20204,
+              "completed": 173968,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 297640,
+              "shade_qmuls": 96384,
+              "candidate_samples": 164681,
+              "covered_samples": 49826,
+              "depth_rejects": 17698,
+              "color_writes": 32128,
+              "completed": 394024,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 125340,
+              "shade_qmuls": 44619,
+              "candidate_samples": 57471,
+              "covered_samples": 15892,
+              "depth_rejects": 1019,
+              "color_writes": 14873,
+              "completed": 169959,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 74386,
+              "shade_qmuls": 27969,
+              "candidate_samples": 45235,
+              "covered_samples": 13038,
+              "depth_rejects": 3715,
+              "color_writes": 9323,
+              "completed": 102355,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "ec5aeaa23e983f1fe3c9167166c3f869013758a10c583dc3888cb963d184e9dd"
+      }
+    }
+  ],
+  "target": "Torus",
+  "native_frame": {
+    "pid": 10088,
+    "file": "second-mesh.blend",
+    "file_generation": 3,
+    "routing_enabled": true,
+    "selected_engine": "THPU_RASTER",
+    "scope": "opaque_mesh_preview_and_camera",
+    "scene_object_types_at_selection": {
+      "CAMERA": 1,
+      "MESH": 3
+    },
+    "last_native_frame": {
+      "kind": "viewport",
+      "sequence": 5,
+      "width": 640,
+      "height": 366,
+      "vertices": 1130,
+      "triangles": 2252,
+      "perturb_tile": -1,
+      "projection": {
+        "vertices": 1130,
+        "tile_qmuls": [
+          39445,
+          49230,
+          49044,
+          49529
+        ],
+        "nontrivial_products": 12504
+      },
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "native": {
+        "input_triangles": 2252,
+        "raster_triangles": 2252,
+        "clipped_out": 0,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 113356,
+            "shade_qmuls": 60612,
+            "candidate_samples": 71053,
+            "covered_samples": 23778,
+            "depth_rejects": 3574,
+            "color_writes": 20204,
+            "completed": 173968,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 297640,
+            "shade_qmuls": 96384,
+            "candidate_samples": 164681,
+            "covered_samples": 49826,
+            "depth_rejects": 17698,
+            "color_writes": 32128,
+            "completed": 394024,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 125340,
+            "shade_qmuls": 44619,
+            "candidate_samples": 57471,
+            "covered_samples": 15892,
+            "depth_rejects": 1019,
+            "color_writes": 14873,
+            "completed": 169959,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 74386,
+            "shade_qmuls": 27969,
+            "candidate_samples": 45235,
+            "covered_samples": 13038,
+            "depth_rejects": 3715,
+            "color_writes": 9323,
+            "completed": 102355,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      },
+      "rgba_sha256": "ec5aeaa23e983f1fe3c9167166c3f869013758a10c583dc3888cb963d184e9dd"
+    }
+  }
+}

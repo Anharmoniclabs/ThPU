@@ -1,0 +1,8 @@
+
+00:03.297  blend            | Read blend: "<local-evidence>\second-mesh.blend"
+00:04.188  render           | Saved: '<dispatcher-state>\jobs\19df7895746641e38cccfdc788a791fc\frame.png'
+ThPU rendered <dispatcher-state>\jobs\19df7895746641e38cccfdc788a791fc\frame.png
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
+ThPU launcher: [WinError 5] Access is denied: '<user-home>\\AppData\\Local\\Temp\\ThPU-session-di0u32ws\\Blender\\blender.exe'

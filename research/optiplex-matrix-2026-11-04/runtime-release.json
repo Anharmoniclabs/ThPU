@@ -1,0 +1,17 @@
+{
+  "archive": "ThPU-Grok314-matrix-v6-linux-x86_64.tar.gz",
+  "bytes": 2782960,
+  "sha256": "fea73300a472e976e3b02fd7e2207a0ed9496bb91b18ab63f35a9e12a8fc3f97",
+  "platform": "Linux x86-64 AVX2/FMA",
+  "version": "thpu-grok314-matrix-v6",
+  "source_sha256": {
+    "build.py": "15cea7239fae8f5e2aa723e0a7b5a53dd90daf2c3772471885880abf87c40d8c",
+    "operator_test.cpp": "0d84d3e8ea8fa76e4f08560bcffaa23d4fe67998e92ef21ab54a94d03ffb4915",
+    "package.py": "7dc4fd3323427fb993ea1dc86f3bd3f695502e04ba88f3cf78e0739c43791800",
+    "packed_backend.hpp": "c4a05ee3bd28edd2104aeffa23eacc2a686871d3ae4206dfa344bfb39abd779b",
+    "prepare_fixtures.py": "d2f296cf298dac98d8a5de98286c75b22e7dc508201eac8a28029493d0069a40",
+    "run.py": "d3746b3d2ab7f9b7b9420f5c3450a99b665db11f136ff19835cd81d460d63fd6",
+    "test.py": "f1289d7bb47036e86e14e195c9c13a50bf0b77293861c4572c155fccd37635f4"
+  },
+  "upstream_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e"
+}

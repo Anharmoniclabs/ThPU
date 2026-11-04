@@ -1,0 +1,9 @@
+2026-11-03T20:16:26.4457783+00:00  Run evidence: <LOCALAPPDATA>\AnharmonicLabs\ThPU-Blender\runs\20261103-201626-2db48e36
+2026-11-03T20:16:26.4786609+00:00  Blender source: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+2026-11-03T20:16:26.8786820+00:00  Bundled Mesa verified. Using the offline driver.
+2026-11-03T20:16:26.8786820+00:00  Copying Blender to a temporary private folder. This can take a minute.
+2026-11-03T20:16:43.0296884+00:00  Blender EXE SHA-256: 9D5DF7A9AC2A7C5085AA0669700021BFA5C5E92DE167A2510B0D0942C34DEAB0; Mesa opengl32.dll SHA-256: e833d30337077e5890bf6a7147b7f2d27526b6f4647b32d8c8151fc57860c7f2
+2026-11-03T20:16:43.0616512+00:00  Opening the real Blender viewport. This console will print the result while Blender is open.
+2026-11-03T20:16:53.7689558+00:00  Probe status: STARTED. Details: <LOCALAPPDATA>\AnharmonicLabs\ThPU-Blender\runs\20261103-201626-2db48e36\report.json
+2026-11-03T20:16:54.5200605+00:00  Probe status: WAITING_FOR_VIEWPORT. Details: <LOCALAPPDATA>\AnharmonicLabs\ThPU-Blender\runs\20261103-201626-2db48e36\report.json
+2026-11-03T20:17:00.6345089+00:00  Probe PASS observed 17.6s after launch (0.75s polling). Orbit the cube and close Blender when finished. Choose Discard if prompted.

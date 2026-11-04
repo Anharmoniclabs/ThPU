@@ -1,0 +1,25 @@
+test_echo_delays_and_boundary_impulse (test_backend.BackendTests.test_echo_delays_and_boundary_impulse) ... ok
+test_history_short_blocks_and_final_partial (test_backend.BackendTests.test_history_short_blocks_and_final_partial) ... ok
+test_nonsymmetric_matrix_and_partial_column_batch (test_backend.BackendTests.test_nonsymmetric_matrix_and_partial_column_batch) ... ok
+test_single_coefficient_and_invalid_shapes (test_backend.BackendTests.test_single_coefficient_and_invalid_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+OK
+
+test_audio_rejects_non_audio_input (test_audio.AudioDispatcherTests.test_audio_rejects_non_audio_input) ... ok
+test_audio_submission_execution_validation_and_corruption (test_audio.AudioDispatcherTests.test_audio_submission_execution_validation_and_corruption) ... ok
+test_transient_lock_does_not_turn_successful_work_into_failure (test_cleanup.CleanupTests.test_transient_lock_does_not_turn_successful_work_into_failure) ... ok
+test_unrelated_cleanup_errors_are_not_hidden (test_cleanup.CleanupTests.test_unrelated_cleanup_errors_are_not_hidden) ... <USER>\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\ANHARO~1\\AppData\\Local\\Temp\\ThPU-session-fg_5lciy'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_requires_new_logon_and_pending_request (test_signin.SigninTests.test_requires_new_logon_and_pending_request) ... ok
+test_single_worker (test_worker.DispatcherTests.test_single_worker) ... ok
+test_submission_and_restart_preserve_project (test_worker.DispatcherTests.test_submission_and_restart_preserve_project) ... ok
+test_viewport_pass_requires_native_visible_work_after_project_load (test_worker.DispatcherTests.test_viewport_pass_requires_native_visible_work_after_project_load) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.153s
+
+OK

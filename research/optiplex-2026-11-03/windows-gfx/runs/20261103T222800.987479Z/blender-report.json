@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "blender": "5.2.3 LTS",
+  "execution": "CPU ThPU rasterizer, followed by Cycles CPU texture rendering",
+  "interactive_viewport_tested": false,
+  "frames": [
+    {
+      "name": "normal",
+      "map": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "tile_stats": [
+        {
+          "candidate_samples": 640,
+          "covered_samples": 218,
+          "edge_qmuls": 3200,
+          "shade_qmuls": 654,
+          "mmio_completed": 3854
+        },
+        {
+          "candidate_samples": 1472,
+          "covered_samples": 936,
+          "edge_qmuls": 7360,
+          "shade_qmuls": 2808,
+          "mmio_completed": 10168
+        },
+        {
+          "candidate_samples": 668,
+          "covered_samples": 208,
+          "edge_qmuls": 3340,
+          "shade_qmuls": 624,
+          "mmio_completed": 3964
+        },
+        {
+          "candidate_samples": 1108,
+          "covered_samples": 560,
+          "edge_qmuls": 5540,
+          "shade_qmuls": 1680,
+          "mmio_completed": 7220
+        }
+      ],
+      "image_buffer_exact": true,
+      "render_rgb_max_delta": 0,
+      "output": ".\\windows-gfx\\runs\\20261103T222800.987479Z\\blender-normal.png"
+    },
+    {
+      "name": "alternate",
+      "map": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "tile_stats": [
+        {
+          "candidate_samples": 640,
+          "covered_samples": 218,
+          "edge_qmuls": 3200,
+          "shade_qmuls": 654,
+          "mmio_completed": 3854
+        },
+        {
+          "candidate_samples": 1472,
+          "covered_samples": 936,
+          "edge_qmuls": 7360,
+          "shade_qmuls": 2808,
+          "mmio_completed": 10168
+        },
+        {
+          "candidate_samples": 668,
+          "covered_samples": 208,
+          "edge_qmuls": 3340,
+          "shade_qmuls": 624,
+          "mmio_completed": 3964
+        },
+        {
+          "candidate_samples": 1108,
+          "covered_samples": 560,
+          "edge_qmuls": 5540,
+          "shade_qmuls": 1680,
+          "mmio_completed": 7220
+        }
+      ],
+      "image_buffer_exact": true,
+      "render_rgb_max_delta": 0,
+      "output": ".\\windows-gfx\\runs\\20261103T222800.987479Z\\blender-alternate.png"
+    }
+  ],
+  "changed_render_pixels": 1431,
+  "blend_file": ".\\windows-gfx\\runs\\20261103T222800.987479Z\\ThPU-GFX.blend",
+  "packed_thpu_images": true,
+  "saved_scene_reopen": "PASS"
+}

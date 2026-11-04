@@ -1,0 +1,197 @@
+{
+  "model": "karpathy/tinyllamas stories260K",
+  "mode": "tile",
+  "prompt": "The little girl found a red",
+  "weight_activation_quantizer": "symmetric \u00b116383",
+  "tile_attention": true,
+  "prompt_tokens": 12,
+  "decisions": 32,
+  "generated_ids": [
+    268,
+    388,
+    426,
+    338,
+    286,
+    399,
+    393,
+    426,
+    338,
+    391,
+    266,
+    267,
+    337,
+    335,
+    312,
+    426,
+    338,
+    391,
+    266,
+    267,
+    337,
+    335,
+    311,
+    268,
+    388,
+    426,
+    338,
+    391,
+    266,
+    267,
+    337,
+    335
+  ],
+  "continuation": " ball. She was very happy. She wanted to play with it. She wanted to play with her ball. She wanted to play with",
+  "engines": {
+    "tile": {
+      "forward_seconds": 0.30319,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        11756544,
+        11756544,
+        11756544,
+        11756544
+      ],
+      "attn_qk_qmuls_per_tile": [
+        302720,
+        302720,
+        302720,
+        302720
+      ],
+      "attn_av_qmuls_per_tile": [
+        302720,
+        302720,
+        302720,
+        302720
+      ],
+      "projection_qmuls_per_tile": [
+        11151104,
+        11151104,
+        11151104,
+        11151104
+      ]
+    },
+    "integer": {
+      "forward_seconds": 0.014394,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_qk_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_av_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fp32": {
+      "forward_seconds": 0.010219,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_qk_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_av_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "knockout": {
+      "forward_seconds": 0.314805,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        11756544,
+        11756544,
+        11756544,
+        11756544
+      ],
+      "attn_qk_qmuls_per_tile": [
+        302720,
+        302720,
+        302720,
+        302720
+      ],
+      "attn_av_qmuls_per_tile": [
+        302720,
+        302720,
+        302720,
+        302720
+      ],
+      "projection_qmuls_per_tile": [
+        11151104,
+        11151104,
+        11151104,
+        11151104
+      ]
+    },
+    "attention_knockout": {
+      "forward_seconds": 0.322369,
+      "dense_matvec_calls": 1548,
+      "retired_qmuls_per_tile": [
+        11756544,
+        11756544,
+        11756544,
+        11756544
+      ],
+      "attn_qk_qmuls_per_tile": [
+        302720,
+        302720,
+        302720,
+        302720
+      ],
+      "attn_av_qmuls_per_tile": [
+        302720,
+        302720,
+        302720,
+        302720
+      ],
+      "projection_qmuls_per_tile": [
+        11151104,
+        11151104,
+        11151104,
+        11151104
+      ]
+    }
+  },
+  "verification": {
+    "compared_scores_per_decision": 512,
+    "bit_exact_integer_score_vectors": 32,
+    "fp32_top1_matches": 32,
+    "fp32_mean_relative_l2": 0.00011926047171865401,
+    "fp32_max_relative_l2": 0.0002841989618804338,
+    "knockout_max_abs_logit_delta": 18.41461944580078,
+    "passed": true,
+    "attention_only_knockout_max_abs_logit_delta": 8.693304777145386,
+    "expected_qmuls_per_attention_family": 1210880
+  }
+}

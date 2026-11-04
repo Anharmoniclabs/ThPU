@@ -1,0 +1,1 @@
+A GPU performs calculations and renders the shape and color of the triangle across the screen.

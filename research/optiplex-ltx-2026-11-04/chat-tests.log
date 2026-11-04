@@ -1,0 +1,10 @@
+test_http_boundaries_and_status (__main__.Tests.test_http_boundaries_and_status) ... ok
+test_interrupted_request_receipt_is_recovered (__main__.Tests.test_interrupted_request_receipt_is_recovered) ... ok
+test_mismatched_events_are_rejected (__main__.Tests.test_mismatched_events_are_rejected) ... ok
+test_requests_retain_worker_and_cache_metadata (__main__.Tests.test_requests_retain_worker_and_cache_metadata) ... ok
+test_validation_and_error_recovery (__main__.Tests.test_validation_and_error_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.526s
+
+OK

@@ -1,0 +1,22 @@
+{
+  "mode": "native",
+  "matrix_uniform_calls": 15279,
+  "matrix_values": 244464,
+  "transform_failures": 0,
+  "bit_mismatches": 0,
+  "numeric_mismatches": 0,
+  "signed_zero_mismatches": 0,
+  "max_abs_error": 0,
+  "tile_qmuls": [0, 0, 0, 0],
+  "nontrivial_products": 0,
+  "draw_elements": 0,
+  "draw_range_elements": 91851,
+  "draw_arrays": 6596,
+  "draw_elements_instanced": 0,
+  "draw_arrays_instanced": 0,
+  "buffer_uploads": 230,
+  "buffer_bytes": 17688204,
+  "shader_compiles": 549,
+  "program_links": 421,
+  "swaps": 286
+}

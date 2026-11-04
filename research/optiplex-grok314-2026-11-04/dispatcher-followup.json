@@ -1,0 +1,54 @@
+{
+  "checked_utc_epoch": 1793758794.908618,
+  "worker": {
+    "state": "running",
+    "pid": 13620,
+    "heartbeat": 1793758777.5298128
+  },
+  "runtime": "dev-e5253db-bulk-pass-v1/ThPU-Runtime",
+  "jobs": [
+    {
+      "id": "5f7c5895e0e3405bb69d87a322028646",
+      "kind": "render",
+      "state": "passed"
+    },
+    {
+      "id": "19df7895746641e38cccfdc788a791fc",
+      "kind": "render",
+      "state": "failed"
+    },
+    {
+      "id": "bddb0e04f4d64cfdba63f08567603485",
+      "kind": "viewport",
+      "state": "passed"
+    },
+    {
+      "id": "e4e37e11fe5845cda96ccdd7b4aa242a",
+      "kind": "viewport",
+      "state": "passed"
+    },
+    {
+      "id": "785e256c17e840f88f3f168a65955127",
+      "kind": "selftest",
+      "state": "passed"
+    },
+    {
+      "id": "2e047627f8a14ea390085bfe3fb9d8b5",
+      "kind": "render",
+      "state": "passed"
+    },
+    {
+      "id": "006705518e1c47f8adbb4af4aa77cedd",
+      "kind": "viewport",
+      "state": "failed"
+    },
+    {
+      "id": "533e0a0d5fff4b87a51d229964505f63",
+      "kind": "selftest",
+      "state": "passed"
+    }
+  ],
+  "next_signin_requested": true,
+  "next_signin_result_exists": false,
+  "physical_mouse_selection_crash": "unresolved; see ../optiplex-selection-2026-11-04/README.md"
+}

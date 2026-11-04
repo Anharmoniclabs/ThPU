@@ -1,0 +1,24 @@
+{
+  "size": [
+    147,
+    113
+  ],
+  "host_differences": 0,
+  "texture_samples": [
+    3447,
+    2897,
+    3146,
+    2743
+  ],
+  "ordering_rgb_differences": 0,
+  "perspective_vs_affine_changed_pixels": 11287,
+  "changed_texture_pixels": 11372,
+  "tile_2_perturbed_pixels": 3146,
+  "mesa_reference": {
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+    "different_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "status": "PASS"
+}

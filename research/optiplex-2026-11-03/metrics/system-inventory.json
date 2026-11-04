@@ -1,0 +1,11 @@
+{
+  "system": "Dell OptiPlex 7040",
+  "cpu": "Intel Core i5-6600",
+  "logical_processors": 4,
+  "usable_ram_gib": 63.93,
+  "os": "Windows 10 Pro 22H2 build 19045",
+  "display_driver": "Microsoft Basic Display Adapter",
+  "display_service": "BasicDisplay",
+  "display_hardware_id": "PCI\\VEN_10DE&DEV_0FFD&SUBSYS_096710DE&REV_A1",
+  "serial_numbers_included": false
+}

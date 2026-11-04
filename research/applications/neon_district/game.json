@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "anharmoniclabs.neon-district",
+  "title": "NEON DISTRICT // ThPU",
+  "seed": 4729,
+  "world_extent": 42,
+  "building_count": 84,
+  "road_width": 3.8,
+  "palette": {
+    "sky": "07091c",
+    "ground": "090d18",
+    "cyan": "22e7ff",
+    "magenta": "ff2bb5",
+    "amber": "ffc857"
+  }
+}
+

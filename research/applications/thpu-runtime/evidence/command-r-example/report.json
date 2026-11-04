@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "prompt": "Name two things a GPU does to draw a triangle. Answer in one short sentence.",
+  "model_sha256": "7a1cc81d5f8cd99b11ed92ce1a70dfca257e81f8ace7b391f5a033b4c227a779",
+  "model_parameters": 34980831232,
+  "scale_width": null,
+  "threads": 3,
+  "cpu_llama_cpp": true,
+  "layers_with_thpu_qk_rope": 40,
+  "all_other_operators": "llama.cpp CPU",
+  "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "precision": "limb",
+  "tile_backend": "binary32 products via functional ISA QMUL",
+  "tile": {
+    "text": "A GPU performs calculations and renders the shape and color of the triangle across the screen.\n",
+    "tokens": [
+      40,
+      45103,
+      37474,
+      58442,
+      1728,
+      93676,
+      1690,
+      11902,
+      1728,
+      5341,
+      1719,
+      1690,
+      53567,
+      6094,
+      1690,
+      8675,
+      21,
+      206,
+      255001
+    ],
+    "stop_reason": "end of generation",
+    "prompt_tokens": 23,
+    "prefill_seconds": 18.755851279,
+    "decode_seconds": 108.975458275,
+    "model_evaluation_seconds": 127.731309554,
+    "rope_seconds": 4.433074162,
+    "scale_seconds": 0.0,
+    "tile_instructions": [
+      171878837,
+      171895942,
+      171885567,
+      171887455
+    ],
+    "score_vectors": 19
+  }
+}

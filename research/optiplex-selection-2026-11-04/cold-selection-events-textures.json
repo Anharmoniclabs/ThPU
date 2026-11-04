@@ -1,0 +1,14 @@
+{
+  "pid": 14296,
+  "state": "failed",
+  "events": [
+    {
+      "x": 789,
+      "y": 557,
+      "selected_before": [],
+      "selected_after": []
+    }
+  ],
+  "texture_prewarm": false,
+  "error": "Traceback (most recent call last):\n  File \"$REPO\\research\\applications\\always-on-thpu\\blender\\qa\\selection_events.py\", line 22, in tick\n    if not selected: raise RuntimeError('Selection event produced no selected object')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Selection event produced no selected object\n"
+}

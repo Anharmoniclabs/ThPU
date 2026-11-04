@@ -1,0 +1,40 @@
+THPU_DEMAND_MAP bytes=8510599360
+THPU_DEMAND_MAP bytes=8417383584
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+LOAD 0%
+LOAD 10%
+LOAD 20%
+LOAD 30%
+LOAD 40%
+LOAD 50%
+LOAD 60%
+LOAD 70%
+LOAD 80%
+LOAD 90%
+LOAD 100%
+MODEL params=315684820992 layers=64 vocab=131072 prompt_tokens=2 load_ns=487337241
+MATRIX step=0 weight=ThPU#blk.0.attn_v.weight#0 tokens=2 qmul=12582912 ms=106.589 cache=3538944
+MATRIX_AUDIT blk.0.attn_v.weight relative_l2=0 max_abs=0
+MATRIX step=0 weight=ThPU#blk.0.ffn_gate_exps.weight#0 tokens=2 qmul=805306368 ms=6365.237 cache=211156992
+MATRIX_AUDIT blk.0.ffn_gate_exps.weight relative_l2=0 max_abs=0
+MATRIX step=0 weight=ThPU#blk.0.ffn_up_exps.weight#0 tokens=2 qmul=805306368 ms=6348.804 cache=418775040
+MATRIX_AUDIT blk.0.ffn_up_exps.weight relative_l2=0 max_abs=0
+MATRIX step=0 weight=ThPU#blk.0.ffn_down_exps.weight#0 tokens=2 qmul=805306368 ms=5794.462 cache=523763712
+MATRIX_AUDIT blk.0.ffn_down_exps.weight relative_l2=0 max_abs=0
+step=0 token=2528 tile_instructions=14431795
+MATRIX step=1 weight=ThPU#blk.0.attn_v.weight#0 tokens=1 qmul=6291456 ms=59.174 cache=527302656
+MATRIX_AUDIT blk.0.attn_v.weight relative_l2=0 max_abs=0
+MATRIX step=1 weight=ThPU#blk.0.ffn_gate_exps.weight#0 tokens=1 qmul=402653184 ms=3216.524 cache=527302656
+MATRIX_AUDIT blk.0.ffn_gate_exps.weight relative_l2=0 max_abs=0
+MATRIX step=1 weight=ThPU#blk.0.ffn_up_exps.weight#0 tokens=1 qmul=402653184 ms=3066.374 cache=527302656
+MATRIX_AUDIT blk.0.ffn_up_exps.weight relative_l2=0 max_abs=0
+MATRIX step=1 weight=ThPU#blk.0.ffn_down_exps.weight#0 tokens=1 qmul=402653184 ms=2868.280 cache=527302656
+MATRIX_AUDIT blk.0.ffn_down_exps.weight relative_l2=0 max_abs=0
+step=1 token=130166 tile_instructions=13208791

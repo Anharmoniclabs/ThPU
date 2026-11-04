@@ -1,0 +1,86 @@
+{
+  "pid": 1020,
+  "file": "second-mesh.blend",
+  "file_generation": 3,
+  "routing_enabled": true,
+  "selected_engine": "THPU_RASTER",
+  "scope": "opaque_mesh_preview_and_camera",
+  "scene_object_types_at_selection": {
+    "CAMERA": 1,
+    "MESH": 3
+  },
+  "last_native_frame": {
+    "kind": "viewport",
+    "sequence": 24,
+    "width": 640,
+    "height": 366,
+    "vertices": 1130,
+    "triangles": 2252,
+    "perturb_tile": -1,
+    "projection": {
+      "vertices": 1130,
+      "tile_qmuls": [
+        24390,
+        31691,
+        31523,
+        31792
+      ],
+      "nontrivial_products": 8058
+    },
+    "surfaces": {
+      "textured_triangles": 0,
+      "display_fallback_triangles": 0,
+      "images": 0
+    },
+    "native": {
+      "input_triangles": 2252,
+      "raster_triangles": 2220,
+      "clipped_out": 0,
+      "degenerate": 32,
+      "tiles": [
+        {
+          "edge_qmuls": 114493,
+          "shade_qmuls": 30732,
+          "candidate_samples": 57930,
+          "covered_samples": 16330,
+          "depth_rejects": 6086,
+          "color_writes": 10244,
+          "completed": 145225,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 59551,
+          "shade_qmuls": 44712,
+          "candidate_samples": 46467,
+          "covered_samples": 16724,
+          "depth_rejects": 1820,
+          "color_writes": 14904,
+          "completed": 104263,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 156999,
+          "shade_qmuls": 37236,
+          "candidate_samples": 60577,
+          "covered_samples": 16458,
+          "depth_rejects": 4046,
+          "color_writes": 12412,
+          "completed": 194235,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 63023,
+          "shade_qmuls": 83127,
+          "candidate_samples": 65820,
+          "covered_samples": 30500,
+          "depth_rejects": 2791,
+          "color_writes": 27709,
+          "completed": 146150,
+          "texture_samples": 0
+        }
+      ],
+      "mode": "four_tile_isa"
+    },
+    "rgba_sha256": "a2e14bf7dd60f011101156986508838166ac19f7e52a0152f4bdd05bfdeb5f68"
+  }
+}

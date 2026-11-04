@@ -1,0 +1,8 @@
+
+00:03.344  blend            | Read blend: "<runtime-releases>\dev-e5253db-bulk-pass-v1\ThPU-Runtime\blender\demo\thpu-lab-demo.blend"
+00:03.375  reports          | ERROR Engine 'THPU_RASTER' not available for scene 'Scene' (an add-on may need to be installed or enabled)
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+00:04.562  render           | Saved: '<dispatcher-state>\jobs\785e256c17e840f88f3f168a65955127\frame.png'
+ThPU rendered <dispatcher-state>\jobs\785e256c17e840f88f3f168a65955127\frame.png
+
+Blender quit

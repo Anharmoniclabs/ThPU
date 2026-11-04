@@ -1,0 +1,49 @@
+Blender 5.2 whole-viewport test for the AnharmonicLabs OptiPlex build
+
+Extract this test ZIP. Run Start.cmd in your interactive Windows desktop.
+Use the installed Windows build in Documents\AnharmonicLabs\ThPU-OptiPlex\windows-build.
+The small test ZIP uses the Mesa and ThPU DLLs already there. No download or
+administrator rights are needed to run it. Keep the NEW test window in front
+and unobscured on one monitor while the two poses are captured. It closes itself after capture.
+The currently open Blender session and its unsaved scene belong to you.
+
+Run from the extracted test directory for a specific installation:
+  py -3 test_viewport.py --build "C:\path\to\windows-build" --blender "C:\path\to\blender.exe"
+  py -3 test_viewport.py --inspect-only
+Python 3.9+ is required. The existing OptiPlex Python 3.12 is sufficient.
+
+How it works
+  1. Inspect the real x64 DLL export table from disk and verify the pinned
+     file hash. A math-only DLL cannot be used as this Blender OpenGL driver.
+  2. Stage a fresh copy of Blender in a temporary directory. A stock Workbench
+     solid viewport draws two colored, overlapping objects. Move and rotate
+     one of them and capture both poses. The control uses the known Mesa
+     llvmpipe binary. The test records the active OpenGL module path and hash.
+  3. If the candidate supplies the basic Windows OpenGL interface, replace
+     the private Mesa provider with that candidate and repeat the SAME scene.
+     If the required interface is absent, B is skipped with a specific reason.
+     Removing Mesa and opening Blender with a system driver would bypass B.
+
+The current package's expected verdict is NO_OPENGL_VIEWPORT_PROVIDER.
+The matrix emulator can compute geometry. It exports no WGL context API.
+This finding is scoped to the shipped build and the Windows OpenGL path.
+
+Results
+  Under %LOCALAPPDATA%\AnharmonicLabs\ThPU-Viewport-Test\run-...:
+  verdict.json, A-Mesa\frames.json, two .ppm captures, and blender.log.
+  A qualifying B experiment records the same evidence under B-candidate.
+  If test_error is present, the affected live run was incomplete; inspect
+  its blender.log and frames.json. Pose-change validation rejects a black,
+  static or missing scene. This simple solid scene is one workload.
+  Exit code 0 means the test completed. Read whole_viewport for the answer.
+
+Future audited, self-contained, app-local x64 OpenGL provider:
+  py -3 test_viewport.py --candidate "C:\path\to\ThPU-opengl32.dll" --sha256 TRUSTED_SHA256
+The current test compares complete viewport pixels for the two poses.
+Parity with an opaque provider can only yield FRAMES_MATCH_BACKEND_OWNERSHIP_UNVERIFIED.
+To claim independent rendering, also inspect the candidate dispatch/source
+and runtime traces for the tested draws, shaders, raster/depth and color
+writes, with fallback disabled or a fatal trap on every fallback path.
+Demonstrate that perturbing the ThPU pixel path changes the resulting frame.
+Windows can continue displaying the finished pixels. No hardware speed or
+general Blender feature-coverage claim follows from two views.

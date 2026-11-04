@@ -1,0 +1,33 @@
+{
+  "scope": "Previously recorded real model executions, not rerun full models for this task.",
+  "grok": {
+    "source": "research/optiplex-compact-live-2026-11-04/1-compact/matrix.tsv",
+    "sha256": "591de88f157f04a7abd76c28e83cd033b7a066b11e875c38e59bb929db384574",
+    "operators": {
+      "blk.0.attn_v.weight": {
+        "calls": 2,
+        "seconds": 0.019429487
+      },
+      "blk.0.ffn_gate_exps.weight": {
+        "calls": 2,
+        "seconds": 1.7500770870000002
+      },
+      "blk.0.ffn_up_exps.weight": {
+        "calls": 2,
+        "seconds": 1.723987869
+      },
+      "blk.0.ffn_down_exps.weight": {
+        "calls": 2,
+        "seconds": 1.6107909710000001
+      }
+    }
+  },
+  "ltx": {
+    "source": "research/optiplex-ltx-2026-11-04/tiles.jsonl",
+    "sha256": "54e55d5f02bf49afcd2ef806f8214a3fd52c7f1557865201ead31ca5dcdda0ba",
+    "operator": "model.diffusion_model.transformer_blocks.0.attn1.to_q.weight",
+    "calls": 8,
+    "seconds": 21.17370474
+  },
+  "new_work": "model-profiles.json contains fresh bounded native operator timings and actual-weight Toeplitz counterexamples."
+}

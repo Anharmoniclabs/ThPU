@@ -1,0 +1,10 @@
+{
+  "compiler": "15.2.0",
+  "python": "Python 3.14.4",
+  "fftw": "libfftw3-double3:amd64\t3.3.10-2fakesync1build3",
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i5-6600 CPU @ 3.30GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 4
+  }
+}

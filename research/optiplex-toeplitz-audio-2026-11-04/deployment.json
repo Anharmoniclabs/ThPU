@@ -1,0 +1,52 @@
+{
+  "job": {
+    "id": "6a622fa58df34adba01be224bf9ec86c",
+    "kind": "toeplitz-filter",
+    "state": "passed",
+    "submitted": 1793777534.6688845,
+    "started": 1793777535.1385107,
+    "finished": 1793777538.005509,
+    "detail": "CPU Toeplitz FFT: 9 audio blocks; validated filtered.wav and filtered.mp4"
+  },
+  "dispatcher": {
+    "state": "running",
+    "pid": 3520,
+    "heartbeat": 1793777661.0464604
+  },
+  "studio_before": {
+    "grok": {
+      "state": "ready",
+      "server_pid": 14484,
+      "worker_pid": 14490
+    },
+    "ltx": {
+      "server_pid": 17821,
+      "state": "generating",
+      "worker_pid": 17823
+    }
+  },
+  "studio_after": {
+    "grok": {
+      "state": "ready",
+      "server_pid": 14484,
+      "worker_pid": 14490
+    },
+    "ltx": {
+      "state": "generating",
+      "server_pid": 17821,
+      "worker_pid": 17823
+    }
+  },
+  "studio_processes_unchanged": true,
+  "original_clip_and_archives_unchanged": true,
+  "startup_targets_checkout": true,
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i5-6600 CPU @ 3.30GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 4
+  },
+  "submit_to_completion_seconds": 3.3366243839263916,
+  "worker_started_to_completion_seconds": 2.8669981956481934,
+  "background_load": "Existing LTX generation remained active; trials share that background load. No quiet-machine speed claim.",
+  "normal_windows_signin_observed": false
+}

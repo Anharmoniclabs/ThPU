@@ -1,0 +1,350 @@
+{
+  "imported_commit": "ab041d3fae6984aca3cdcb4e1f449ccd10cb6d64",
+  "imported_tree": "research/optiplex-2026-11-03",
+  "original_file_audit": [
+    {
+      "path": "baseline/20261103-201626-2db48e36/blender-stderr.log",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/blender-stdout.log",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/copy.log",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/launcher.log",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/report.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/SHA256.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "validation/native-matrix.txt",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/Launch.ps1",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/LLVM-LICENSE.txt",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/copyright-lines.txt",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/docs/license.rst",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/Apache-2.0",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/BSL-1.0",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/exceptions/Linux-Syscall-Note",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/GPL-1.0-or-later",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/GPL-2.0-only",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/MIT",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/SGI-B-2.0",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/mesa/PROVENANCE.txt",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/probe.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/READ_ME.txt",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/reference-linux/report.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/reference-linux/viewport.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/BUILD.md",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/emulator/isa.cpp",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/include/fabric.h",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/include/tgpu_host.h",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/include/TILE_ORIGIN.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/math/matrix.cpp",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/math/matrix.h",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/math/test_matrix.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/src/thpu_matrix.def",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/Start.cmd",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-build/thpu_matrix.dll",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/assessment.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/benchmark_matrix.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/cycles-cpu-256.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/cycles-cpu-console.log",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/cycles-cpu-report.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/matrix-benchmark.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "metrics/render_cpu.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/blender_check.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/build/compile.log",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/build/manifest.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/build/thpu_gfx.def",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/build/thpu_gfx.dll",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/build/thpu_gfx.lib",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/build.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/check_saved.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/gfx.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/latest.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/READ_ME.txt",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/Run.ps1",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/alternate.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/alternate.rgba",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/blender-alternate.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/blender-normal.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/blender-report.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/normal.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/normal.rgba",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/report.json",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/ThPU-GFX.blend",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "windows-gfx/verify.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "topology-review/build_view.py",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "topology-review/view.template.html",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "topology-review/ThPU-structure.png",
+      "exists": true,
+      "matches_recorded_original": true
+    },
+    {
+      "path": "build-verification.json",
+      "exists": true,
+      "matches_recorded_original": true
+    }
+  ],
+  "kept_local": [
+    "personal scenes",
+    "installed applications and models",
+    "Mesa distribution copy (already in pinned Git offline release)",
+    "browser caches",
+    "private installer transcripts, authentication identifiers and raw machine paths",
+    "one-off publication transport scripts; all project sources and normalized findings are published"
+  ],
+  "original_workspace_modified": false
+}

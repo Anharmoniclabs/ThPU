@@ -1,0 +1,23 @@
+{
+  "archive": "ThPU-Grok314-resident-v2-linux-x86_64.tar.gz",
+  "bytes": 2827763,
+  "sha256": "3682959bed76ea1932ed04c3731878cdf98d9517e5745109ec1d39f1f620689f",
+  "version": "thpu-grok314-resident-v2",
+  "platform": "Linux x86-64 AVX2/FMA",
+  "source_sha256": {
+    "app.js": "88dde014d76ad3c7845fa5a530544c4b1985a47bda56bf3ff543265a21d7d194",
+    "browser_test.py": "6ef6d6c8cb3ba3cd4f9b569e15f7fa5b640025ae5fbf9a89f6a9052059dd222b",
+    "build.py": "53ad287a89f4df8ac1f6cad8c8ba69b8abdc0cc36b8990de572f103c23c9650b",
+    "index.html": "ba68ec5e7e45fa09d10120f306e7b17c10ac5f1da4d1637a803447506e3bbc1a",
+    "lifecycle_test.py": "0264831c3755fe90feb4882fbb4c968947752c1df78904a33b37b6c970e8e114",
+    "Manage-Chat.ps1": "a83931bd673824710b58a5acdf17dd8e8cd5058b03cf86f763b220cf71c816d1",
+    "package.py": "c89611ba97482f17b3bc22c8f9697f449eee270e0b73bf153702313fe0b58e97",
+    "README.md": "833a1824189867ce62722fd822d85d3b2330a05e0fde963bf6595e8a90bb3c7f",
+    "server.py": "655fdef3d55691be673151d9def23cb61baf0ec46c1c35c97bbd61226782db36",
+    "style.css": "1dbe1a073cc4211da6baf753d167895049a93ab55eae700f4bd2ddee1c69e978",
+    "supervisor.py": "ad2963beba552daa7a51b94a8564ab8a897587e27e99fe76c481a61a508efa92",
+    "test_server.py": "7d94d3d97867aa1306ec745f9e0a71605b871f5b0f87ea3856cf17ca945c5dd3",
+    "worker.cpp": "3e2e392995d2db043d60dff15b6a73499eaeb7ae0c8dd5e1098edb2e2616a839"
+  },
+  "worker_sha256": "a0ec393d7bc476be445766700a97a233e80748516bc5fa054e9de77564d8cbb6"
+}

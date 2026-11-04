@@ -1,0 +1,52 @@
+[
+  {
+    "file": "gate.iq2",
+    "tensor": "blk.0.ffn_gate_exps.weight",
+    "type": 16,
+    "columns": 6144,
+    "rows": 128,
+    "experts": 8,
+    "bytes": 1622016,
+    "sha256": "f44bc3e1bcbb1e66c938f648a91f208452d8e50097c510c5e0b4d1fd329bd334",
+    "source_shape": [
+      6144,
+      32768,
+      8
+    ],
+    "source_shard": "grok-1-grouped-IQ2_XXS-00001-of-00010.gguf",
+    "source_data_offset": 556822720
+  },
+  {
+    "file": "down.q2k",
+    "tensor": "blk.0.ffn_down_exps.weight",
+    "type": 10,
+    "columns": 32768,
+    "rows": 128,
+    "experts": 8,
+    "bytes": 11010048,
+    "sha256": "c975a3cdae8e5f246224ef63c143247fb5819cd61b0bcb2f0b59fe6d1c551b6f",
+    "source_shape": [
+      32768,
+      6144,
+      8
+    ],
+    "source_shard": "grok-1-grouped-IQ2_XXS-00001-of-00010.gguf",
+    "source_data_offset": 972058816
+  },
+  {
+    "file": "value.q4k",
+    "tensor": "blk.0.attn_v.weight",
+    "type": 12,
+    "columns": 6144,
+    "rows": 1024,
+    "experts": 1,
+    "bytes": 3538944,
+    "sha256": "f09ae891f3ac11f949280884df347b6aa4369cb82bafebabb5e8a865ce64ac9d",
+    "source_shape": [
+      6144,
+      1024
+    ],
+    "source_shard": "grok-1-grouped-IQ2_XXS-00001-of-00010.gguf",
+    "source_data_offset": 1955000512
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "source_base_commit": "8d91c9744a2ef4dd85e138f84569438aebad592e",
+  "runtime_identity": "runtime-build.json and runtime-release.json pin the executed v3 binaries and C/C++ source hashes",
+  "parameters": 315684820992,
+  "model_vocab": 131072,
+  "decoded_steps": 2,
+  "model_process_seconds": 429.48452430199995,
+  "runner_wall_seconds": 424.522842943,
+  "peak_rss_gib": 30.34695053100586,
+  "eval_seconds": [
+    311.66736799,
+    112.19145796
+  ],
+  "tile_instructions_total": [
+    6907842,
+    6910992,
+    6913033,
+    6908719
+  ],
+  "input_tokens": [
+    2,
+    1
+  ],
+  "next_tokens": [
+    2528,
+    130166
+  ],
+  "all_layers_qk_complete": true,
+  "finite_logit_values": 262144,
+  "saved_logits_match_selected_tokens": true,
+  "cpu_baseline": "not run, at owner request",
+  "generation": " World!"
+}

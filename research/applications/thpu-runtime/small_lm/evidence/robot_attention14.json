@@ -1,0 +1,197 @@
+{
+  "model": "karpathy/tinyllamas stories260K",
+  "mode": "tile",
+  "prompt": "One day, a robot",
+  "weight_activation_quantizer": "symmetric \u00b116383",
+  "tile_attention": true,
+  "prompt_tokens": 9,
+  "decisions": 32,
+  "generated_ids": [
+    395,
+    368,
+    414,
+    430,
+    414,
+    263,
+    377,
+    267,
+    265,
+    282,
+    295,
+    433,
+    335,
+    345,
+    357,
+    426,
+    342,
+    394,
+    261,
+    370,
+    259,
+    276,
+    411,
+    335,
+    261,
+    370,
+    268,
+    414,
+    444,
+    426,
+    291,
+    268
+  ],
+  "continuation": " named Bobo went to the park with his mom. They saw a big tree with a big box. The b",
+  "engines": {
+    "tile": {
+      "forward_seconds": 0.244852,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        10897920,
+        10897920,
+        10897920,
+        10897920
+      ],
+      "attn_qk_qmuls_per_tile": [
+        262400,
+        262400,
+        262400,
+        262400
+      ],
+      "attn_av_qmuls_per_tile": [
+        262400,
+        262400,
+        262400,
+        262400
+      ],
+      "projection_qmuls_per_tile": [
+        10373120,
+        10373120,
+        10373120,
+        10373120
+      ]
+    },
+    "integer": {
+      "forward_seconds": 0.012291,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_qk_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_av_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fp32": {
+      "forward_seconds": 0.008521,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_qk_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attn_av_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "projection_qmuls_per_tile": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "knockout": {
+      "forward_seconds": 0.248774,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        10897920,
+        10897920,
+        10897920,
+        10897920
+      ],
+      "attn_qk_qmuls_per_tile": [
+        262400,
+        262400,
+        262400,
+        262400
+      ],
+      "attn_av_qmuls_per_tile": [
+        262400,
+        262400,
+        262400,
+        262400
+      ],
+      "projection_qmuls_per_tile": [
+        10373120,
+        10373120,
+        10373120,
+        10373120
+      ]
+    },
+    "attention_knockout": {
+      "forward_seconds": 0.238531,
+      "dense_matvec_calls": 1440,
+      "retired_qmuls_per_tile": [
+        10897920,
+        10897920,
+        10897920,
+        10897920
+      ],
+      "attn_qk_qmuls_per_tile": [
+        262400,
+        262400,
+        262400,
+        262400
+      ],
+      "attn_av_qmuls_per_tile": [
+        262400,
+        262400,
+        262400,
+        262400
+      ],
+      "projection_qmuls_per_tile": [
+        10373120,
+        10373120,
+        10373120,
+        10373120
+      ]
+    }
+  },
+  "verification": {
+    "compared_scores_per_decision": 512,
+    "bit_exact_integer_score_vectors": 32,
+    "fp32_top1_matches": 32,
+    "fp32_mean_relative_l2": 0.0001461310416580095,
+    "fp32_max_relative_l2": 0.0004087442461391282,
+    "knockout_max_abs_logit_delta": 21.082962036132812,
+    "passed": true,
+    "attention_only_knockout_max_abs_logit_delta": 8.459635376930237,
+    "expected_qmuls_per_attention_family": 1049600
+  }
+}

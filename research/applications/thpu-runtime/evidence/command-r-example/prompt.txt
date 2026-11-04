@@ -1,0 +1,1 @@
+Name two things a GPU does to draw a triangle. Answer in one short sentence.

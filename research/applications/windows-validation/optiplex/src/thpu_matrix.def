@@ -1,0 +1,7 @@
+LIBRARY thpu_matrix
+EXPORTS
+    otc_matrix_create
+    otc_matrix_destroy
+    otc_matrix_transform
+    otc_matrix_qmuls
+    otc_matrix_products

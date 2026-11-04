@@ -1,0 +1,15 @@
+{
+  "upstream_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e",
+  "files": {
+    "generate": "1150bcb275627e03ea53bc89c4bbcf99c3b9a6659ffbe4e20c434ec8b1f49684",
+    "operator-test": "7b95459b11f05abb616a9378e60e50d2b27100cd8baf76c5b7fdc23658f0ebc6",
+    "lib/libggml-cpu.so.0": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+    "lib/libggml-base.so.0": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc",
+    "lib/libggml.so.0": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+    "lib/libllama.so.0": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a",
+    "lib/libtgpu_host.so": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+    "lib/libthpu_demand_mmap.so": "5ab283046c0e26ce6532479573a650adbb082bf58e6908344b8c060c9825679f",
+    "demand-test": "17bbc779b7200268de53cac48e374f3c6f557f7a0113a45bd69422628080ba31"
+  },
+  "demand_mapping_source_sha256": "5df910866f11ef66748ec6b84b9d3941cd9eb65925bf11f8f46a6ccb982f797b"
+}

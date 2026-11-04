@@ -1,0 +1,62 @@
+{
+  "initial": {
+    "application": "thpu-ltx-v1",
+    "state": "ready",
+    "model": "LTX-2.3 22B Distilled",
+    "text_encoder": "Gemma 3 12B QAT",
+    "steps": 8,
+    "fps": 24,
+    "tiles": 8,
+    "workers": 3,
+    "load_count": 1,
+    "restart_count": 0,
+    "started": 1793773692.5298152,
+    "worker_session": "dfcef731e8954458b4fb52232f657b8f",
+    "worker_pid": 15186,
+    "load_seconds": 2.654062964,
+    "active": null,
+    "startup_enabled": true
+  },
+  "cancellation": {
+    "id": "c58fdadfd000466dbc0baf2743dfb892",
+    "prompt": "A tiny red robot walks across a wooden desk. The camera slowly moves closer, soft morning light, detailed cinematic stop-motion style.",
+    "width": 256,
+    "height": 256,
+    "frames": 17,
+    "seed": 43,
+    "state": "cancelled",
+    "created": 1793774729.4855807,
+    "events": [
+      {
+        "id": "c58fdadfd000466dbc0baf2743dfb892",
+        "type": "started"
+      },
+      {
+        "error": "Generation cancelled or failed; see worker log",
+        "id": "c58fdadfd000466dbc0baf2743dfb892",
+        "type": "error"
+      }
+    ],
+    "worker_pid": 15186,
+    "error": "Generation cancelled or failed; see worker log",
+    "finished": 1793774729.5566864
+  },
+  "after_cancel": {
+    "application": "thpu-ltx-v1",
+    "state": "ready",
+    "model": "LTX-2.3 22B Distilled",
+    "text_encoder": "Gemma 3 12B QAT",
+    "steps": 8,
+    "fps": 24,
+    "tiles": 8,
+    "workers": 3,
+    "load_count": 1,
+    "restart_count": 0,
+    "started": 1793773692.5298152,
+    "worker_session": "dfcef731e8954458b4fb52232f657b8f",
+    "worker_pid": 15186,
+    "load_seconds": 2.654062964,
+    "active": null,
+    "startup_enabled": true
+  }
+}

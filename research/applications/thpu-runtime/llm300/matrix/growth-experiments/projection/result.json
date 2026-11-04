@@ -1,0 +1,22 @@
+{
+  "source_revision": "d4359f592cfb45165813558f2cb33ca042ae9403",
+  "tensor": "blk.0.attn_v.weight",
+  "type": "Q4_K",
+  "bytes": 3538944,
+  "sha256": "f09ae891f3ac11f949280884df347b6aa4369cb82bafebabb5e8a865ce64ac9d",
+  "input": "synthetic PCG64(314) standard_normal cast float32",
+  "logical_products": 6291456,
+  "output_rows": 1024,
+  "host_Q14_reference_bit_matches": 1024,
+  "tile_QMULs": [
+    6291456,
+    6291456,
+    6291456,
+    6291456
+  ],
+  "tile0_zero_changed_rows": 256,
+  "affected_rows": "0,4,...,1020",
+  "relative_l2_percent_vs_dequantized_f64_dot": 0.009690013600625163,
+  "relative_l2_percent_vs_ggml_q4_K_q8_K_dot": 0.626339327264806,
+  "native_ggml_relative_l2_percent_vs_dequantized_f64_dot": 0.6254329722210784
+}

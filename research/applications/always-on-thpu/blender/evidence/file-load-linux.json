@@ -1,0 +1,84 @@
+{
+  "blender": "5.2.3 LTS",
+  "platform": "linux",
+  "frames": [
+    {
+      "file": "(factory cube)",
+      "generation": 1,
+      "kind": "viewport",
+      "triangles": 12,
+      "projection_qmuls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "raster_completed": [
+        7345,
+        7844,
+        9161,
+        9746
+      ],
+      "color_writes": [
+        1005,
+        1138,
+        1317,
+        1706
+      ]
+    },
+    {
+      "file": "thpu-lab-demo.blend",
+      "generation": 2,
+      "kind": "viewport",
+      "triangles": 20304,
+      "projection_qmuls": [
+        342338,
+        342376,
+        349553,
+        349577
+      ],
+      "raster_completed": [
+        880107,
+        754231,
+        828318,
+        997428
+      ],
+      "color_writes": [
+        164010,
+        157674,
+        174794,
+        183127
+      ]
+    },
+    {
+      "file": "session-cube.blend",
+      "generation": 3,
+      "kind": "viewport",
+      "triangles": 12,
+      "projection_qmuls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "raster_completed": [
+        7345,
+        7844,
+        9161,
+        9746
+      ],
+      "color_writes": [
+        1005,
+        1138,
+        1317,
+        1706
+      ]
+    }
+  ],
+  "restored_engine": "BLENDER_EEVEE",
+  "restored_views": [
+    "SOLID"
+  ],
+  "demo_sha256": "a30ef37e45b435289c1ca55791d0902f8582e8a7c1e1effffa3885f3e65cf586",
+  "result": "PASS"
+}

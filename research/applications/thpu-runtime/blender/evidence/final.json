@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "engine": "THPU_RASTER",
+  "blender": "5.2.3 LTS",
+  "platform": "linux",
+  "tested_entry_point": "bpy.ops.render.render(write_still=True)",
+  "baseline": {
+    "kind": "final",
+    "sequence": 1,
+    "width": 320,
+    "height": 240,
+    "vertices": 16,
+    "triangles": 24,
+    "perturb_tile": -1,
+    "projection": {
+      "vertices": 16,
+      "tile_qmuls": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "nontrivial_products": 64
+    },
+    "surfaces": {
+      "textured_triangles": 0,
+      "display_fallback_triangles": 0,
+      "images": 0
+    },
+    "native": {
+      "input_triangles": 24,
+      "raster_triangles": 24,
+      "clipped_out": 0,
+      "degenerate": 0,
+      "tiles": [
+        {
+          "edge_qmuls": 20686,
+          "shade_qmuls": 16947,
+          "candidate_samples": 31157,
+          "covered_samples": 12434,
+          "depth_rejects": 6785,
+          "color_writes": 5649,
+          "completed": 37633,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 17044,
+          "shade_qmuls": 16704,
+          "candidate_samples": 30328,
+          "covered_samples": 12426,
+          "depth_rejects": 6858,
+          "color_writes": 5568,
+          "completed": 33748,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 15722,
+          "shade_qmuls": 14421,
+          "candidate_samples": 22010,
+          "covered_samples": 7556,
+          "depth_rejects": 2749,
+          "color_writes": 4807,
+          "completed": 30143,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 17507,
+          "shade_qmuls": 29412,
+          "candidate_samples": 30488,
+          "covered_samples": 12864,
+          "depth_rejects": 3060,
+          "color_writes": 9804,
+          "completed": 46919,
+          "texture_samples": 0
+        }
+      ],
+      "mode": "four_tile_isa"
+    },
+    "rgba_sha256": "da7c932059c648451b0c65816fd5da5feb41130eea9c296efa79d73fd41a4758"
+  },
+  "perturb": {
+    "kind": "final",
+    "sequence": 2,
+    "width": 320,
+    "height": 240,
+    "vertices": 16,
+    "triangles": 24,
+    "perturb_tile": 3,
+    "projection": {
+      "vertices": 16,
+      "tile_qmuls": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "nontrivial_products": 64
+    },
+    "surfaces": {
+      "textured_triangles": 0,
+      "display_fallback_triangles": 0,
+      "images": 0
+    },
+    "native": {
+      "input_triangles": 24,
+      "raster_triangles": 24,
+      "clipped_out": 0,
+      "degenerate": 0,
+      "tiles": [
+        {
+          "edge_qmuls": 20686,
+          "shade_qmuls": 16947,
+          "candidate_samples": 31157,
+          "covered_samples": 12434,
+          "depth_rejects": 6785,
+          "color_writes": 5649,
+          "completed": 37633,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 17044,
+          "shade_qmuls": 16704,
+          "candidate_samples": 30328,
+          "covered_samples": 12426,
+          "depth_rejects": 6858,
+          "color_writes": 5568,
+          "completed": 33748,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 15722,
+          "shade_qmuls": 14421,
+          "candidate_samples": 22010,
+          "covered_samples": 7556,
+          "depth_rejects": 2749,
+          "color_writes": 4807,
+          "completed": 30143,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 17507,
+          "shade_qmuls": 29412,
+          "candidate_samples": 30488,
+          "covered_samples": 12864,
+          "depth_rejects": 3060,
+          "color_writes": 9804,
+          "completed": 46919,
+          "texture_samples": 0
+        }
+      ],
+      "mode": "four_tile_isa"
+    },
+    "rgba_sha256": "e136be7597513b3ba97999a607accd9e7c7fb0dd01eee0e60e5aa52579a0bb3d"
+  },
+  "changed_pixels": 5566,
+  "red_pixels": 9764,
+  "blue_pixels": 9487
+}

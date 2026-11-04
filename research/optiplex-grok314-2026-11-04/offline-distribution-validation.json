@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "80c55c57487706b119d61530b8935c6406fa9e7137531ce18cbc795b410bdf6d",
+  "archive_files_match_executed_runtime_build": true,
+  "fresh_restore_build_matches": true,
+  "files_verified": 9,
+  "demand_mapping_test": "passed for installed v3 and fresh restored v3",
+  "operator_test_with_demand_library": "passed for installed v3 and fresh restored v3; bit-identical to operator-validation.json",
+  "whole_model_cpu_or_fault_control": "not run, at owner request"
+}

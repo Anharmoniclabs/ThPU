@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/Anharmoniclabs/quantoniumoslinux",
+  "commit": "09ad18e9081bac7223184c5256a9e70ca68bf16e",
+  "source_paths": {
+    "rftmw_core.hpp": "runtime/src/rftmw_native/rftmw_core.hpp",
+    "rftmw_fast_canonical.hpp": "runtime/src/rftmw_native/rftmw_fast_canonical.hpp",
+    "rftmw_mmap.hpp": "runtime/src/rftmw_native/rftmw_mmap.hpp",
+    "rftmw_sgemv_f32.asm": "runtime/src/rftmw_native/rftmw_sgemv_f32.asm",
+    "rftmw_spectral_dot.asm": "runtime/src/rftmw_native/rftmw_spectral_dot.asm",
+    "rftmwd.cpp": "linux/rftmwd/src/rftmwd.cpp",
+    "test_fast_canonical.cpp": "linux/rftmwd/src/test_fast_canonical.cpp",
+    "rftmwctl.c": "linux/rftmwd/src/rftmwctl.c",
+    "LICENSE-SPX-PROPRIETARY.md": "runtime/LICENSE-SPX-PROPRIETARY.md"
+  },
+  "files": {
+    "rftmw_core.hpp": "3d738390899c349dd5c8350244c1905bb0dcc473d72faa8ef130ea762a4af632",
+    "rftmw_fast_canonical.hpp": "e0b946d64c70f4d839a9135e6afc07331e7177aabe48ac35955476bba1a5e3b5",
+    "rftmw_mmap.hpp": "ad6ea681ad03f40fe1029d86db690620c54cf5ec88eace2bd69c31bce59a1802",
+    "rftmw_sgemv_f32.asm": "b09fd65b16300f4c0b51230e37ae303c447931d175cdc00936f6c15ad329399f",
+    "rftmw_spectral_dot.asm": "d945d8baadd78371f2d74be0709f7b3c5def4f678fee4bf932a1b265c4ad8133",
+    "rftmwd.cpp": "6e9b3b0cbb80a1d82e760e58590d76f4cf8bbc1103aa49c83aaee2d7861b6680",
+    "test_fast_canonical.cpp": "a9821bad3dc786ec4afd728af963cdf108131fd8c591f157eedd82d8a4a43d16",
+    "rftmwctl.c": "75ac8b2c2ba0e7e077519c479fbc99b44615f2fd88461bfbfcb9fd056ad7b121",
+    "LICENSE-SPX-PROPRIETARY.md": "dd326f7a0cf2ee723332116c71dffa7d4e198de99f86795441572650c0e872fb"
+  }
+}

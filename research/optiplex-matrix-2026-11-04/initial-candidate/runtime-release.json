@@ -1,0 +1,16 @@
+{
+  "archive": "ThPU-Grok314-matrix-v3-linux-x86_64.tar.gz",
+  "bytes": 2774422,
+  "sha256": "ba869a2fac3101c8f41c694ebc4b8ebc138564c0a8d9cda5416fa7805173df2d",
+  "platform": "Linux x86-64 AVX2",
+  "version": "thpu-grok314-matrix-v3",
+  "source_sha256": {
+    "build.py": "c026b5bc19472a52554b93d8c1c313d5778a3bac46fa646197c84f492920691f",
+    "operator_test.cpp": "711eef4e73a09b02e4e7f0c0775a562becd8bfb8beb606c5fa700b6d14f1478d",
+    "packed_backend.hpp": "85ef1b1c147354846d344bcd25535bc156326aca7d57219b47fc62b8938d233c",
+    "prepare_fixtures.py": "d2f296cf298dac98d8a5de98286c75b22e7dc508201eac8a28029493d0069a40",
+    "run.py": "8cec1840070fca25fb3aaf86769a734254a83c7fd658586f8cb50d8282f28b5e",
+    "test.py": "f1289d7bb47036e86e14e195c9c13a50bf0b77293861c4572c155fccd37635f4"
+  },
+  "upstream_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e"
+}

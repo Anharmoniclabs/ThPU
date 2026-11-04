@@ -1,0 +1,1066 @@
+Copyright lines collected from Mesa 26.2.6 source headers.
+
+(C) Copyright 2016, NVIDIA CORPORATION.
+(C) Copyright IBM Corporation 2002, 2004
+(C) Copyright IBM Corporation 2003
+(C) Copyright IBM Corporation 2004
+(C) Copyright IBM Corporation 2004, 2005
+(C) Copyright IBM Corporation 2005
+(C) Copyright IBM Corporation 2006
+(C) Copyright John Maddock 2006.
+(C) Copyright VMware, Inc 2010.
+(C) Copyright yohhoy 2012.
+Copyright (C) 1991-2000 Silicon Graphics, Inc. All Rights Reserved.
+Copyright (C) 1995 Thorsten.Ohl @ Physik.TH-Darmstadt.de
+Copyright (C) 1999  Brian Paul   All Rights Reserved.
+Copyright (C) 1999 Wittawat Yamwong
+Copyright (C) 1999-2001  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2002  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2003  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2004  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2005  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2006  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2006  Brian Paul  All Rights Reserved.
+Copyright (C) 1999-2007  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2008  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2009  VMware, Inc.  All Rights Reserved.
+Copyright (C) 1999-2010  Brian Paul   All Rights Reserved.
+Copyright (C) 1999-2010  VMware, Inc.  All Rights Reserved.
+Copyright (C) 1999-2013  VMware, Inc.  All Rights Reserved.
+Copyright (C) 1999-2016  Brian Paul, et al   All Rights Reserved.
+Copyright (C) 2003 Felix Kuehling
+Copyright (C) 2004  David Airlie   All Rights Reserved.
+Copyright (C) 2004  Roland Scheidegger   All Rights Reserved.
+Copyright (C) 2004-2007  Brian Paul   All Rights Reserved.
+Copyright (C) 2004-2008  Brian Paul   All Rights Reserved.
+Copyright (C) 2005  Brian Paul   All Rights Reserved.
+Copyright (C) 2005-2007  Brian Paul   All Rights Reserved.
+Copyright (C) 2006  Brian Paul   All Rights Reserved.
+Copyright (C) 2006-2011 by the following authors:
+Copyright (C) 2006-2012 by the following authors:
+Copyright (C) 2006-2014 by the following authors:
+Copyright (C) 2006-2015 by the following authors:
+Copyright (C) 2006-2016 by the following authors:
+Copyright (C) 2006-2020 by the following authors:
+Copyright (C) 2006-2021 by the following authors:
+Copyright (C) 2007-2022 Advanced Micro Devices, Inc.  All rights reserved.
+Copyright (C) 2007-2023 Advanced Micro Devices, Inc.  All rights reserved.
+Copyright (C) 2007-2024 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (C) 2007-2026 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (C) 2008  VMware, Inc.   All Rights Reserved.
+Copyright (C) 2008  VMware, Inc.  All Rights Reserved.
+Copyright (C) 2008 The Android Open Source Project
+Copyright (C) 2008 VMware, Inc.
+Copyright (C) 2009  VMware, Inc.   All Rights Reserved.
+Copyright (C) 2009  VMware, Inc.  All Rights Reserved.
+Copyright (C) 2009 Chia-I Wu <olv@0xlab.org>
+Copyright (C) 2009 The Android Open Source Project
+Copyright (C) 2009 VMware, Inc.
+Copyright (C) 2009-2010  VMware, Inc.  All Rights Reserved.
+Copyright (C) 2009-2011  VMware, Inc.  All Rights Reserved.
+Copyright (C) 2010  Brian Paul   All Rights Reserved.
+Copyright (C) 2010  Intel Corporation
+Copyright (C) 2010  VMware, Inc.  All Rights Reserved.
+Copyright (C) 2010 Apple Inc. All rights reserved.
+Copyright (C) 2010 LunarG Inc.
+Copyright (C) 2010 The Android Open Source Project
+Copyright (C) 2010-2011 Chia-I Wu <olvaffe@gmail.com>
+Copyright (C) 2010-2011 LunarG Inc.
+Copyright (C) 2011  Advanced Micro Devices, Inc.
+Copyright (C) 2011  VMware, Inc.  All Rights Reserved.
+Copyright (C) 2011 LunarG, Inc.
+Copyright (C) 2011 Marek Olšák <maraeo@gmail.com>
+Copyright (C) 2011 Morgan Armand <morgan.devel@gmail.com>
+Copyright (C) 2011 Red Hat Inc.
+Copyright (C) 2011 The Android Open Source Project
+Copyright (C) 2012 Rob Clark <robclark@freedesktop.org>
+Copyright (C) 2012-2013 LunarG, Inc.
+Copyright (C) 2012-2023 Yann Collet
+Copyright (C) 2012-2026 by the following authors:
+Copyright (C) 2013  Timothy Arceri   All Rights Reserved.
+Copyright (C) 2013 LunarG, Inc.
+Copyright (C) 2013 Red Hat
+Copyright (C) 2013 Rob Clark <robclark@freedesktop.org>
+Copyright (C) 2013 The Android Open Source Project
+Copyright (C) 2014  Intel Corporation  All Rights Reserved.
+Copyright (C) 2014 - 2020 Vivante Corporation
+Copyright (C) 2014 - 2023 Vivante Corporation
+Copyright (C) 2014 - 2024 Vivante Corporation
+Copyright (C) 2014 Adrián Arroyo Calle <adrian.arroyocalle@gmail.com>
+Copyright (C) 2014 Broadcom
+Copyright (C) 2014 Etnaviv Project
+Copyright (C) 2014 Intel Corporation
+Copyright (C) 2014 Intel Corporation.  All Rights Reserved.
+Copyright (C) 2014 Rob Clark <robclark@freedesktop.org>
+Copyright (C) 2014 The Android Open Source Project
+Copyright (C) 2014 Valve Corporation
+Copyright (C) 2014-2015 Etnaviv Project
+Copyright (C) 2014-2016 Emil Velikov <emil.l.velikov@gmail.com>
+Copyright (C) 2014-2017 Broadcom
+Copyright (C) 2014-2018 Broadcom
+Copyright (C) 2015 Etnaviv Project
+Copyright (C) 2015 Intel Corporation.  All Rights Reserved.
+Copyright (C) 2015 Red Hat Inc.
+Copyright (C) 2015-2021 LunarG, Inc.
+Copyright (C) 2015-2021 Valve Corporation
+Copyright (C) 2016 Advanced Micro Devices, Inc.
+Copyright (C) 2016 Christian Gmeiner <christian.gmeiner@gmail.com>
+Copyright (C) 2016 Etnaviv Project
+Copyright (C) 2016 Ilia Mirkin.  All Rights Reserved.
+Copyright (C) 2016 Intel Corporation
+Copyright (C) 2016 Linaro, Ltd., Rob Herring <robh@kernel.org>
+Copyright (C) 2016 Miklós Máté
+Copyright (C) 2016 Steven Toth <stoth@kernellabs.com>
+Copyright (C) 2016 Zodiac Inflight Innovations
+Copyright (C) 2017 Broadcom
+Copyright (C) 2017 Etnaviv Project
+Copyright (C) 2017 Intel Corporation
+Copyright (C) 2017 Red Hat
+Copyright (C) 2017 Red Hat.
+Copyright (C) 2017 The Android Open Source Project
+Copyright (C) 2017 Zodiac Inflight Innovations
+Copyright (C) 2017-2018 Lyude Paul
+Copyright (C) 2017-2019 Alyssa Rosenzweig
+Copyright (C) 2017-2019 Connor Abbott
+Copyright (C) 2017-2019 Lima Project
+Copyright (C) 2017-2019 Lyude Paul
+Copyright (C) 2017-2026 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (C) 2018 Advanced Micro Devices, Inc.  All Rights Reserved.
+Copyright (C) 2018 Alyssa Rosenzweig
+Copyright (C) 2018 Collabora, Robert Foss <robert.foss@collabora.com>
+Copyright (C) 2018 Google Inc.
+Copyright (C) 2018 Rhys Perry
+Copyright (C) 2018 Stefan Schake <stschake@gmail.com>
+Copyright (C) 2018 The Android Open Source Project
+Copyright (C) 2018-2019 Alyssa Rosenzweig
+Copyright (C) 2018-2019 Intel Corporation
+Copyright (C) 2018-2019 Lima Project
+Copyright (C) 2018-2020 Collabora, Ltd.
+Copyright (C) 2018-2023 Collabora Ltd.
+Copyright (C) 2018-2025 Intel Corporation
+Copyright (C) 2019 Alyssa Rosenzweig
+Copyright (C) 2019 Andreas Baierl
+Copyright (C) 2019 Collabora, Ltd.
+Copyright (C) 2019 Connor Abbott <cwabbott0@gmail.com>
+Copyright (C) 2019 Google LLC
+Copyright (C) 2019 Lyude Paul <thatslyude@gmail.com>
+Copyright (C) 2019 Red Hat Inc.
+Copyright (C) 2019 Ryan Houdek <Sonicadvance1@gmail.com>
+Copyright (C) 2019 Zodiac Inflight Innovations
+Copyright (C) 2019-2020 Collabora Ltd.
+Copyright (C) 2019-2020 Collabora, Ltd.
+Copyright (C) 2019-2020 Icecream95
+Copyright (C) 2019-2021 Collabora, Ltd.
+Copyright (C) 2019-2022 Collabora, Ltd.
+Copyright (C) 2019-2022,2026 Collabora, Ltd.
+Copyright (C) 2019-2025 Collabora, Ltd.
+Copyright (C) 2020 Collabora Ltd.
+Copyright (C) 2020 Collabora, Ltd.
+Copyright (C) 2020 Google LLC
+Copyright (C) 2020 Google, Inc.
+Copyright (C) 2020,2025 Collabora Ltd.
+Copyright (C) 2020,2026 Collabora Ltd.
+Copyright (C) 2020-2021 Collabora Ltd.
+Copyright (C) 2020-2021 Collabora, Ltd.
+Copyright (C) 2020-2023 Collabora, Ltd.
+Copyright (C) 2021 Advanced Micro Devices, Inc.
+Copyright (C) 2021 Alyssa Rosenzweig
+Copyright (C) 2021 Collabora Ltd.
+Copyright (C) 2021 Collabora, Ltd.
+Copyright (C) 2021 GlobalLogic Ukraine
+Copyright (C) 2021 Icecream95
+Copyright (C) 2021, GlobalLogic Ukraine
+Copyright (C) 2021-2022 Roman Stratiienko (r.stratiienko@gmail.com)
+Copyright (C) 2022  Yongang Luo       All Rights Reserved.
+Copyright (C) 2022 Advanced Micro Devices, Inc.
+Copyright (C) 2022 Alyssa Rosenzweig
+Copyright (C) 2022 Collabora Ltd.
+Copyright (C) 2022 Collabora, Ltd.
+Copyright (C) 2022 Kylin Software Co., Ltd.
+Copyright (C) 2022 Lima Project
+Copyright (C) 2022 Roman Stratiienko (r.stratiienko@gmail.com)
+Copyright (C) 2022-2023 Collabora, Ltd.
+Copyright (C) 2022-2024 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (C) 2022-2026 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (C) 2023 Amazon.com, Inc. or its affiliates
+Copyright (C) 2023 Amazon.com, Inc. or its affiliates.
+Copyright (C) 2023 Collabora Ltd.
+Copyright (C) 2023 Collabora ltd.
+Copyright (C) 2023 Collabora, Ltd.
+Copyright (C) 2023 Roman Stratiienko (r.stratiienko@gmail.com)
+Copyright (C) 2024 Advanced Micro Devices, Inc.
+Copyright (C) 2024 Arm Ltd.
+Copyright (C) 2024 Collabora, Ltd.
+Copyright (C) 2024-2026 Advanced Micro Devices, Inc.  All rights reserved.
+Copyright (C) 2025 Arm Ltd.
+Copyright (C) 2025 Arm, Ltd.
+Copyright (C) 2025 Collabora, Ltd.
+Copyright (C) 2025 Google LLC
+Copyright (C) 2025 Google LLC.
+Copyright (C) 2025 Valve Corporation
+Copyright (C) 2025-2026 Collabora, Ltd.
+Copyright (C) 2026 Amazon.com, Inc. or its affiliates.
+Copyright (C) 2026 Arm Ltd.
+Copyright (C) 2026 Collabora Ltd.
+Copyright (C) 2026 Collabora, Ltd.
+Copyright (C) 2026 Google LLC
+Copyright (C) 2026 NXP
+Copyright (C) Intel Corp.  2006.  All Rights Reserved.
+Copyright (c) 1993-2020, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 1994 - 2025 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (c) 1998-2015 Broadcom. All Rights Reserved. The term
+Copyright (c) 1998-2021 Broadcom. All Rights Reserved. The term
+Copyright (c) 1998-2024 Broadcom. All Rights Reserved. The term
+Copyright (c) 1998-2025 Broadcom. All Rights Reserved.
+Copyright (c) 1999-2000 Pawel W. Olszta. All Rights Reserved.
+Copyright (c) 2000 The NetBSD Foundation, Inc.
+Copyright (c) 2001-2001, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2001-2010 NVIDIA Corporation
+Copyright (c) 2002 Greg Parker. All Rights Reserved.
+Copyright (c) 2002 Todd C. Miller <Todd.Miller@courtesan.com>
+Copyright (c) 2002, 2008 Apple Computer, Inc.
+Copyright (c) 2002, 2008, 2009 Apple Computer, Inc.
+Copyright (c) 2003 - 2004, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2003-2004, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2003-2016 NVIDIA Corporation
+Copyright (c) 2004 Torrey T. Lyons. All Rights Reserved.
+Copyright (c) 2007 Dave Airlie <airlied@linux.ie>
+Copyright (c) 2007 Jakob Bornecrantz <wallbraker@gmail.com>
+Copyright (c) 2007,2020 Broadcom. All Rights Reserved. The term
+Copyright (c) 2007-2008 Intel Corporation
+Copyright (c) 2007-2008 Tungsten Graphics, Inc., Cedar Park, TX., USA
+Copyright (c) 2007-2011 Apple Inc.
+Copyright (c) 2007-2020 Broadcom. All Rights Reserved. The term
+Copyright (c) 2007-2021 Broadcom. All Rights Reserved. The term
+Copyright (c) 2007-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2008 Apple Inc.
+Copyright (c) 2008 Red Hat Inc.
+Copyright (c) 2008 VMware, Inc.
+Copyright (c) 2008, 2009 Apple Inc.
+Copyright (c) 2008-2009  VMware, Inc.
+Copyright (c) 2008-2010 VMware, Inc.
+Copyright (c) 2008-2011 Apple Inc.
+Copyright (c) 2008-2016 VMware, Inc.
+Copyright (c) 2008-2018 The Khronos Group Inc.
+Copyright (c) 2008-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2008-2025 Broadcom. All Rights Reserved.
+Copyright (c) 2008-2026 The Khronos Group Inc.
+Copyright (c) 2009 Apple Inc.
+Copyright (c) 2009 VMware, Inc.
+Copyright (c) 2009-2011 Apple Inc.
+Copyright (c) 2009-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2009-2024 Broadcom. All Rights Reserved. The term
+Copyright (c) 2009-2026 Broadcom. All Rights Reserved.
+Copyright (c) 2010 VMware, Inc.
+Copyright (c) 2010-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2011 Apple Inc.
+Copyright (c) 2011 Intel Corporation
+Copyright (c) 2011 VMware, Inc.
+Copyright (c) 2011-2013 Luc Verhaegen <libv@skynet.be>
+Copyright (c) 2011-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2012 - 2023 Krzysztof Gabis
+Copyright (c) 2012 Apple Inc.
+Copyright (c) 2012 Intel Corporation
+Copyright (c) 2012-2013 Etnaviv Project
+Copyright (c) 2012-2015 Etnaviv Project
+Copyright (c) 2012-2015 NVIDIA Corporation
+Copyright (c) 2012-2017 Etnaviv Project
+Copyright (c) 2012-2019 Christian Rau <rauy@users.sourceforge.net>
+Copyright (c) 2012-2019 Etnaviv Project
+Copyright (c) 2012-2020 NVIDIA Corporation
+Copyright (c) 2012-2021 Broadcom. All Rights Reserved. The term
+Copyright (c) 2012-2022 Broadcom. All Rights Reserved. The term
+Copyright (c) 2012-2023 Broadcom. All Rights Reserved. The term
+Copyright (c) 2012-2024 Broadcom. All Rights Reserved. The term
+Copyright (c) 2013 Ben Brewer (ben.brewer@codethink.co.uk)
+Copyright (c) 2013 Codethink (http://www.codethink.co.uk)
+Copyright (c) 2013 Connor Abbott
+Copyright (c) 2013 Connor Abbott (connor@abbott.cx)
+Copyright (c) 2013-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2014 - 2020 Vivante Corporation
+Copyright (c) 2014 - 2023 Vivante Corporation
+Copyright (c) 2014 - 2024 Vivante Corporation
+Copyright (c) 2014 Scott Mansell
+Copyright (c) 2014 The Chromium OS Authors.
+Copyright (c) 2014-2015 Etnaviv Project
+Copyright (c) 2014-2016 The Khronos Group Inc.
+Copyright (c) 2014-2023 Intel Corporation
+Copyright (c) 2014-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2014-2026 Omar Cornut
+Copyright (c) 2015 Etnaviv Project
+Copyright (c) 2015 Intel Corporation
+Copyright (c) 2015-2019 Baldur Karlsson
+Copyright (c) 2015-2023 Intel Corporation
+Copyright (c) 2015-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2015-2025 Intel Corporation
+Copyright (c) 2016 Etnaviv Project
+Copyright (c) 2016 Intel Corporation
+Copyright (c) 2016 NVIDIA Corporation
+Copyright (c) 2016-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2017 Etnaviv Project
+Copyright (c) 2017 Intel Corporation
+Copyright (c) 2017 Lima Project
+Copyright (c) 2017 NVIDIA Corporation
+Copyright (c) 2017-2019 Lima Project
+Copyright (c) 2017-2022 Advanced Micro Devices, Inc.
+Copyright (c) 2017-2022 Hans-Kristian Arntzen
+Copyright (c) 2017-2023 Hans-Kristian Arntzen
+Copyright (c) 2018 Alyssa Rosenzweig
+Copyright (c) 2018 Collabora LTD
+Copyright (c) 2018 Intel Corporation
+Copyright (c) 2018 Lima Project
+Copyright (c) 2018 Vasily Khoruzhick <anarsoul@gmail.com>
+Copyright (c) 2018-2019 Alyssa Rosenzweig
+Copyright (c) 2018-2019 Lima Project
+Copyright (c) 2018-2021, The Linux Foundation. All rights reserved.
+Copyright (c) 2018-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2018-2026 The Khronos Group Inc.
+Copyright (c) 2019 Alyssa Rosenzweig
+Copyright (c) 2019 Andreas Baierl <ichgeh@imkreisrum.de>
+Copyright (c) 2019 Collabora, Ltd.
+Copyright (c) 2019 Connor Abbott
+Copyright (c) 2019 Connor Abbott <cwabbott0@gmail.com>
+Copyright (c) 2019 Etnaviv Project
+Copyright (c) 2019 Google, LLC
+Copyright (c) 2019 Lima Project
+Copyright (c) 2019 Qiang Yu <yuq825@gmail.com>
+Copyright (c) 2019 Vasily Khoruzhick <anarsoul@gmail.com>
+Copyright (c) 2019 Zodiac Inflight Innovations
+Copyright (c) 2019, Microsoft Corporation.
+Copyright (c) 2019, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2019-2026 The Khronos Group Inc.
+Copyright (c) 2020 Collabora, Ltd.
+Copyright (c) 2020 Etnaviv Project
+Copyright (c) 2020, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2021 Collabora LTD
+Copyright (c) 2021 Etnaviv Project
+Copyright (c) 2021 Lima Project
+Copyright (c) 2022 Alex Fan <alex.fan.q@gmail.com>
+Copyright (c) 2022 Amazon.com, Inc. or its affiliates.
+Copyright (c) 2022 Collabora Ltd.
+Copyright (c) 2022 Intel Corporation
+Copyright (c) 2022 Red Hat
+Copyright (c) 2022-2024 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (c) 2022-2024 Broadcom. All Rights Reserved.
+Copyright (c) 2022-2025 Intel Corporation
+Copyright (c) 2023 Collabora LTD
+Copyright (c) 2023 Imagination Technologies Ltd.
+Copyright (c) 2023 Intel Corporation
+Copyright (c) 2023 Valve Corporation
+Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2023-2024 Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Copyright (c) 2023-2026 The Khronos Group Inc.
+Copyright (c) 2024 Broadcom.
+Copyright (c) 2024 Intel Corporation
+Copyright (c) 2024 Pengutronix, Philipp Zabel
+Copyright (c) 2024 Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Copyright (c) 2025 Collabora, Ltd.
+Copyright (c) 2025 Intel Corporation
+Copyright (c) 2025 Lima Project
+Copyright (c) 2025 Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Copyright (c) 2025 Yonggang Luo
+Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+Copyright (c) 2026 Arm Ltd.
+Copyright (c) 2026 Arm, Ltd.
+Copyright (c) 2026 Collabora Ltd.
+Copyright (c) 2026 Lima Project
+Copyright (c) 2026 Valve Corporation
+Copyright 1998-1999 Precision Insight, Inc., Cedar Park, Texas.
+Copyright 1999 Precision Insight, Inc., Cedar Park, Texas.
+Copyright 1999-2006 Brian Paul
+Copyright 1999-2008  Brian Paul
+Copyright 2000 Precision Insight, Inc., Cedar Park, Texas.
+Copyright 2000 VA Linux Systems, Inc.
+Copyright 2000 VA Linux Systems, Inc., Fremont, California.
+Copyright 2000 VA Linux Systems, Inc., Sunnyvale, California.
+Copyright 2002 Tungsten Graphics, Inc., Cedar Park, Texas.
+Copyright 2002 VMware, Inc.
+Copyright 2002-2008 VMware, Inc.
+Copyright 2003 Tungsten Graphics, Inc., Cedar Park, Texas.
+Copyright 2003 VMware, Inc.
+Copyright 2004 VMware, Inc.
+Copyright 2004-2005 Nicolai Haehnle et al.
+Copyright 2005 Ben Skeggs.
+Copyright 2005 Stephane Marchesin.
+Copyright 2005 VMware, Inc.
+Copyright 2005, Google Inc.
+Copyright 2006 VMware, Inc.
+Copyright 2006 VMware, Inc., Bismarck, ND. USA.
+Copyright 2006, Google Inc.
+Copyright 2006-2008 VMware, Inc., USA
+Copyright 2007 Nouveau Project
+Copyright 2007 VMware, Inc.
+Copyright 2007 VMware, Inc., Bismarck, ND., USA
+Copyright 2007, Google Inc.
+Copyright 2007-2008 Red Hat, Inc.
+Copyright 2007-2008 VMware, Inc.
+Copyright 2007-2009 VMware, Inc.
+Copyright 2007-2010 VMware, Inc.
+Copyright 2007-2013 VMware, Inc.
+Copyright 2007-2018 VMware, Inc.
+Copyright 2007-2020 The Khronos Group Inc.
+Copyright 2007-2021 VMware, Inc.
+Copyright 2007-2023 VMware, Inc.
+Copyright 2008  VMware, Inc.  All rights reserved.
+Copyright 2008 Ben Skeggs
+Copyright 2008 Corbin Simpson <MostAwesomeDude@gmail.com>
+Copyright 2008 Dennis Smit
+Copyright 2008 George Sapountzis
+Copyright 2008 Google Inc.
+Copyright 2008 Nicolai Haehnle.
+Copyright 2008 VMware, Inc.
+Copyright 2008 VMware, Inc.  All rights Reserved.
+Copyright 2008 VMware, Inc.  All rights reserved.
+Copyright 2008, Google Inc.
+Copyright 2008-2009 Nicolai Haehnle.
+Copyright 2008-2009 VMware, Inc.
+Copyright 2008-2010 VMware, Inc.
+Copyright 2008-2010 VMware, Inc.  All rights reserved.
+Copyright 2008-2020 The Khronos Group Inc.
+Copyright 2008-2021 VMware, Inc.
+Copyright 2009 Artur Wyszynski <harakash@gmail.com>
+Copyright 2009 Corbin Simpson <MostAwesomeDude@gmail.com>
+Copyright 2009 Joakim Sindholt <opensource@zhasha.com>
+Copyright 2009 Marek Olšák <maraeo@gmail.com>
+Copyright 2009 Nicolai Haehnle <nhaehnle@gmail.com>
+Copyright 2009 Nicolai Haehnle.
+Copyright 2009 Nicolai Hähnle <nhaehnle@gmail.com>
+Copyright 2009 VMware, Inc.
+Copyright 2009 VMware, Inc.  All Rights Reserved.
+Copyright 2009 Younes Manton.
+Copyright 2009, VMware, Inc.
+Copyright 2009-2010 Chia-I Wu <olvaffe@gmail.com>
+Copyright 2009-2010 VMware, Inc.
+Copyright 2009-2010 VMware, Inc.  All Rights Reserved.
+Copyright 2009-2010 VMware, Inc.  All rights Reserved.
+Copyright 2009-2011 VMware, Inc.
+Copyright 2009-2013 VMware, Inc.
+Copyright 2009-2021 VMware, Inc.
+Copyright 2009-2023, Haiku, Inc. All Rights Reserved.
+Copyright 2010 Ben Skeggs
+Copyright 2010 Christian König
+Copyright 2010 Christoph Bumiller
+Copyright 2010 George Sapountzis <gsapountzis@gmail.com>
+Copyright 2010 Jerome Glisse <glisse@freedesktop.org>
+Copyright 2010 Luca Barbieri
+Copyright 2010 LunarG, Inc.
+Copyright 2010 Marek Olšák <maraeo@gmail.com>
+Copyright 2010 Red Hat Inc.
+Copyright 2010 Thomas Balling Sørensen & Orasanu Lucian.
+Copyright 2010 Tom Stellard <tstellar@gmail.com>
+Copyright 2010 VMware, Inc.
+Copyright 2010 VMware, Inc.  All Rights Reserved.
+Copyright 2010 VMware, Inc.  All rights reserved.
+Copyright 2010 VMware.
+Copyright 2010, VMware Inc.
+Copyright 2010, VMware, inc.
+Copyright 2010-2011 LunarG, Inc.
+Copyright 2010-2012 VMware, Inc.
+Copyright 2010-2018 VMware, Inc.
+Copyright 2010-2021 VMWare, Inc.
+Copyright 2010-2021 VMware, Inc.
+Copyright 2011 Adam Rak <adam.rak@streamnovation.com>
+Copyright 2011 Advanced Micro Devices, Inc.
+Copyright 2011 Christian König
+Copyright 2011 Christian König.
+Copyright 2011 Christoph Bumiller
+Copyright 2011 Dave Airlie (ARB_vertex_type_2_10_10_10_rev support)
+Copyright 2011 Google
+Copyright 2011 Google LLC
+Copyright 2011 Intel Corporation
+Copyright 2011 LunarG, Inc.
+Copyright 2011 Maarten Lankhorst
+Copyright 2011 Marek Olšák <maraeo@gmail.com>
+Copyright 2011 Nouveau Project
+Copyright 2011 Red Hat Inc.
+Copyright 2011 The Chromium OS authors.
+Copyright 2011 Tom Stellard <tstellar@gmail.com>
+Copyright 2011 VMware, Inc.
+Copyright 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018 The Regents of the
+Copyright 2011-2012 Advanced Micro Devices, Inc.
+Copyright 2011-2013 Maarten Lankhorst
+Copyright 2011-2013 Maarten Lankhorst, Ilia Mirkin
+Copyright 2012 Advanced Micro Devices, Inc.
+Copyright 2012 Christoph Bumiller
+Copyright 2012 Francisco Jerez
+Copyright 2012 Google, Inc
+Copyright 2012 Google, Inc.
+Copyright 2012 Intel Corporation
+Copyright 2012 Marek Olšák <maraeo@gmail.com>
+Copyright 2012 Nouveau Project
+Copyright 2012 Red Hat Inc.
+Copyright 2012 Rob Clark
+Copyright 2012 VMware, Inc.
+Copyright 2012 Vadim Girlin <vadimgirlin@gmail.com>
+Copyright 2012-2014, Haiku, Inc. All Rights Reserved.
+Copyright 2012-2016 Advanced Micro Devices, Inc.
+Copyright 2012-2016 Francisco Jerez
+Copyright 2012-2021 VMware, Inc.
+Copyright 2013
+Copyright 2013 Advanced Micro Devices, Inc.
+Copyright 2013 Alexander von Gluck IV <kallisti5@unixzen.com>
+Copyright 2013 Google
+Copyright 2013 Grigori Goronzy <greg@chown.ath.cx>
+Copyright 2013 Grigori Goronzy <greg@chown.ath.cx>.
+Copyright 2013 Ilia Mirkin
+Copyright 2013 Intel Corporation
+Copyright 2013 Marek Olšák <maraeo@gmail.com>
+Copyright 2013 Nouveau Project
+Copyright 2013 Red Hat
+Copyright 2013 VMware, Inc.
+Copyright 2013-2014 Alexander von Gluck IV <kallisti5@unixzen.com>
+Copyright 2013-2017 Advanced Micro Devices, Inc.
+Copyright 2013-2020 The Khronos Group Inc.
+Copyright 2014 Advanced Micro Devices, Inc.
+Copyright 2014 Broadcom
+Copyright 2014 Connor Abbott
+Copyright 2014 Ilia Mirkin. All Rights Reserved.
+Copyright 2014 Intel Corporation
+Copyright 2014 Marek Olšák <marek.olsak@amd.com>
+Copyright 2014 Red Hat Inc.
+Copyright 2014 VMware, Inc.
+Copyright 2014 Valve Corporation
+Copyright 2014, 2015 Red Hat.
+Copyright 2014-2015 Serge Martin
+Copyright 2014-2016 Jan Vesely
+Copyright 2014-2017 Broadcom
+Copyright 2014-2019 Advanced Micro Devices, Inc.
+Copyright 2014-2026 The Khronos Group Inc.
+Copyright 2015 Advanced Micro Devices, Inc.
+Copyright 2015 Intel Corporation
+Copyright 2015 Philip Taylor <philip@zaynar.co.uk>
+Copyright 2015 Red Hat
+Copyright 2015 Red Hat Inc.
+Copyright 2015 Samuel Pitoiset
+Copyright 2015 The Android Open Source Project
+Copyright 2015 VMware, Inc.
+Copyright 2015 Zoltan Gilian
+Copyright 2015, 2018 Collabora
+Copyright 2015, Google Inc.
+Copyright 2015-2016 Collabora Ltd.
+Copyright 2015-2021 Advanced Micro Devices, Inc.
+Copyright 2015-2023 LunarG, Inc.
+Copyright 2015-2023 The Khronos Group Inc.
+Copyright 2015-2023 Valve Corporation
+Copyright 2015-2026 The Khronos Group Inc.
+Copyright 2016 Advanced Micro Devices, Inc.
+Copyright 2016 Bas Nieuwenhuizen
+Copyright 2016 Broadcom
+Copyright 2016 Google LLC
+Copyright 2016 Ilia Mirkin
+Copyright 2016 Ilia Mirkin.
+Copyright 2016 Ilia Mirkin. All Rights Reserved.
+Copyright 2016 Intel
+Copyright 2016 Intel Corporation
+Copyright 2016 Red Hat.
+Copyright 2016 VMware, Inc.
+Copyright 2017 Advanced Micro Devices, Inc.
+Copyright 2017 Google
+Copyright 2017 Imagination Technologies.
+Copyright 2017 Intel Corporation
+Copyright 2017 Red Hat Inc.
+Copyright 2017 The ANGLE Project Authors. All rights reserved.
+Copyright 2017 The Android Open Source Project
+Copyright 2017 The TensorFlow Authors. All Rights Reserved.
+Copyright 2017 Timothy Arceri
+Copyright 2017 Valve Corporation
+Copyright 2017-2018 Alyssa Rosenzweig
+Copyright 2017-2018 Qiang Yu <yuq825@gmail.com>
+Copyright 2017-2019 Alyssa Rosenzweig
+Copyright 2017-2019 Connor Abbott
+Copyright 2017-2019 Lyude Paul
+Copyright 2017-2020 The Khronos Group Inc.
+Copyright 2017-2026 Intel Corporation
+Copyright 2018 Advanced Micro Devices, Inc.
+Copyright 2018 Alyssa Rosenzweig
+Copyright 2018 Broadcom
+Copyright 2018 Chromium.
+Copyright 2018 Collabora
+Copyright 2018 Collabora LTD
+Copyright 2018 Collabora Ltd.
+Copyright 2018 Google
+Copyright 2018 Google LLC
+Copyright 2018 Intel Corporation
+Copyright 2018 Red Hat Inc.
+Copyright 2018 The Android Open Source Project
+Copyright 2018 The TensorFlow Authors. All Rights Reserved.
+Copyright 2018 Timothy Arceri
+Copyright 2018 VMware, Inc.
+Copyright 2018-2019 Alyssa Rosenzweig
+Copyright 2018-2019 Collabora LTD
+Copyright 2018-2019 Collabora Ltd.
+Copyright 2018-2019 Collabora, Ltd.
+Copyright 2018-2021 Alyssa Rosenzweig
+Copyright 2019 Advanced Micro Devices, Inc.
+Copyright 2019 Broadcom
+Copyright 2019 Collabora LTD
+Copyright 2019 Collabora Ltd.
+Copyright 2019 Collabora, Ltd.
+Copyright 2019 Google
+Copyright 2019 Google LLC
+Copyright 2019 Imagination Technologies.
+Copyright 2019 Intel Corporation
+Copyright 2019 Raptor Engineering, LLC
+Copyright 2019 Red Hat
+Copyright 2019 Red Hat Inc.
+Copyright 2019 Red Hat.
+Copyright 2019 Sonny Jiang <sonnyj608@gmail.com>
+Copyright 2019 The Fuchsia Authors. All rights reserved.
+Copyright 2019 The TensorFlow Authors. All Rights Reserved.
+Copyright 2019 VMware, Inc.
+Copyright 2019 Valve Corporation
+Copyright 2019-2020 Collabora, Ltd.
+Copyright 2019-2020 Valve Corporation
+Copyright 2019-2021 Collabora, Ltd.
+Copyright 2019-2022 Collabora, Ltd.
+Copyright 2020 Advanced Micro Devices, Inc.
+Copyright 2020 Chromium
+Copyright 2020 Collabora LTD
+Copyright 2020 Collabora Ltd.
+Copyright 2020 Collabora, Ltd.
+Copyright 2020 Google
+Copyright 2020 Google LLC
+Copyright 2020 Google, Inc.
+Copyright 2020 Igalia S.L.
+Copyright 2020 Intel Corporation
+Copyright 2020 Lag Free Games, LLC
+Copyright 2020 Mike Blumenkrantz
+Copyright 2020 Raspberry Pi Ltd
+Copyright 2020 Red Hat
+Copyright 2020 Red Hat Inc.
+Copyright 2020 Red Hat, Inc.
+Copyright 2020 Red Hat.
+Copyright 2020 Serge Martin
+Copyright 2020 The TensorFlow Authors. All Rights Reserved.
+Copyright 2020 Valve Corporation
+Copyright 2020-2021 Collabora Ltd.
+Copyright 2020-2021 Collabora, Ltd.
+Copyright 2020-2022 Matias N. Goldberg
+Copyright 2021 Advanced Micro Devices, Inc.
+Copyright 2021 Alyssa Rosenzweig
+Copyright 2021 Collabora LTD
+Copyright 2021 Collabora Ltd.
+Copyright 2021 Collabora, Ltd.
+Copyright 2021 Google
+Copyright 2021 Google LLC
+Copyright 2021 Intel Corporation
+Copyright 2021 Red Hat Inc.
+Copyright 2021 Red Hat, Inc.
+Copyright 2021 Snap Inc.
+Copyright 2021 The Fuchsia Authors. All rights reserved.
+Copyright 2021 Valve Corporation
+Copyright 2021-2022 Alyssa Rosenzweig
+Copyright 2021-2022 Collabora, Ltd.
+Copyright 2022 Advanced Micro Devices, Inc.
+Copyright 2022 Alyssa Rosenzweig
+Copyright 2022 Amazon.com, Inc. or its affiliates.
+Copyright 2022 Asahi Lina
+Copyright 2022 Collabora LTD
+Copyright 2022 Collabora Ltd
+Copyright 2022 Collabora Ltd.
+Copyright 2022 Collabora Ltd. and Red Hat Inc.
+Copyright 2022 Collabora, Ltd.
+Copyright 2022 Google
+Copyright 2022 Google LLC
+Copyright 2022 Kylin Software Co., Ltd.
+Copyright 2022 LingMan
+Copyright 2022 LingMan.
+Copyright 2022 Red Hat
+Copyright 2022 Red Hat.
+Copyright 2022 The TensorFlow Authors. All Rights Reserved.
+Copyright 2022 Yonggang Luo
+Copyright 2022,2025 Collabora Ltd.
+Copyright 2022-2023 Collabora Ltd. and Red Hat Inc.
+Copyright 2022-2025 Advanced Micro Devices, Inc.
+Copyright 2023 Advanced Micro Devices, Inc.
+Copyright 2023 Alyssa Rosenzweig
+Copyright 2023 Antonio Gomes
+Copyright 2023 Asahi Lina
+Copyright 2023 Bas Nieuwenhuizen
+Copyright 2023 Google
+Copyright 2023 Google LLC
+Copyright 2023 Igalia S.L.
+Copyright 2023 Intel Corporation
+Copyright 2023 Pavel Ondračka <pavel.ondracka@gmail.com>
+Copyright 2023 Red Hat
+Copyright 2023 Red Hat Inc.
+Copyright 2023 Red Hat.
+Copyright 2023 Rose Hudson
+Copyright 2023 Valve Corpoation
+Copyright 2023 Valve Corporation
+Copyright 2023-2024 Alyssa Rosenzweig
+Copyright 2023-2024 Valve Corporation
+Copyright 2023-2025 Advanced Micro Devices, Inc.
+Copyright 2024 Advanced Micro Devices, Inc.
+Copyright 2024 Alyssa Rosenzweig
+Copyright 2024 Autodesk, Inc.
+Copyright 2024 Collabora Ltd
+Copyright 2024 Collabora Ltd.
+Copyright 2024 Collabora, Ltd.
+Copyright 2024 Google LLC
+Copyright 2024 Igalia S.L.
+Copyright 2024 Igalia, S.L.
+Copyright 2024 Intel Corporation
+Copyright 2024 Red Hat, Inc.
+Copyright 2024 Sergio Lopez
+Copyright 2024 Valve Corpoation
+Copyright 2024 Valve Corporation
+Copyright 2024-2025 Advanced Micro Devices, Inc.
+Copyright 2024-2025 Intel Corporation
+Copyright 2025 Advanced Micro Devices, Inc.
+Copyright 2025 Arm Ltd.
+Copyright 2025 Autodesk, Inc.
+Copyright 2025 Collabora Ltd
+Copyright 2025 Collabora Ltd.
+Copyright 2025 Collabora, Ltd.
+Copyright 2025 Google LLC
+Copyright 2025 Igalia S.L.
+Copyright 2025 Intel Corporation
+Copyright 2025 Lima Project
+Copyright 2025 LunarG, Inc.
+Copyright 2025 Mesa3D authors
+Copyright 2025 Raspberry Pi Ltd
+Copyright 2025 The Android Open Source Project
+Copyright 2025 Tomeu Vizoso
+Copyright 2025 Valve Corporation
+Copyright 2026 Advanced Micro Devices, Inc.
+Copyright 2026 Google
+Copyright 2026 Google LLC
+Copyright 2026 Igalia S.L.
+Copyright 2026 Intel Corporation
+Copyright 2026 LunarG, Inc.
+Copyright 2026 NXP
+Copyright 2026 Pavel Ondračka <pavel.ondracka@gmail.com>
+Copyright 2026 Valve Corporation
+Copyright 2026 Valve Corporation.
+Copyright yohhoy 2012.
+Copyright © 1988-2004 Keith Packard and Bart Massey.
+Copyright © 2003 Felix Kuehling
+Copyright © 2006 Intel Corporation
+Copyright © 2006-2015 Intel Corporation
+Copyright © 2006-2017 Intel Corporation
+Copyright © 2006-2022 Intel Corporation
+Copyright © 2007 Intel Corporation
+Copyright © 2007-2017 Intel Corporation
+Copyright © 2008 Intel Corporation
+Copyright © 2008 Jérôme Glisse
+Copyright © 2008 Keith Packard
+Copyright © 2008 Red Hat, Inc.
+Copyright © 2008, 2009 Intel Corporation
+Copyright © 2008, 2010 Intel Corporation
+Copyright © 2009 Corbin Simpson
+Copyright © 2009 Corbin Simpson <MostAwesomeDude@gmail.com>
+Copyright © 2009 Intel Corporation
+Copyright © 2009 Jakob Bornecrantz
+Copyright © 2009 Joakim Sindholt <opensource@zhasha.com>
+Copyright © 2009,2012 Intel Corporation
+Copyright © 2009-2012 Intel Corporation
+Copyright © 2010 Francisco Jerez <currojerez@riseup.net>
+Copyright © 2010 Intel Corporation
+Copyright © 2010 Jakob Bornecrantz
+Copyright © 2010 Luca Barbieri
+Copyright © 2010 Luca Barbieri <luca@luca-barbieri.com>
+Copyright © 2010 Marcin Kościelnicki <koriakin@0x04.net>
+Copyright © 2010 Marcin Slusarz <marcin.slusarz@gmail.com>
+Copyright © 2010 Marek Olšák <maraeo@gmail.com>
+Copyright © 2010 Martin Peres <martin.peres@ensi-bourges.fr>
+Copyright © 2010 Valve Software
+Copyright © 2010, 2011 Intel Corporation
+Copyright © 2010, 2022 Intel Corporation
+Copyright © 2010-2011 Intel Corporation
+Copyright © 2010-2011 Marcin Kościelnicki <koriakin@0x04.net>
+Copyright © 2010-2012 Intel Corporation
+Copyright © 2010-2014 Intel Corporation
+Copyright © 2010-2015 Intel Corporation
+Copyright © 2010-2016 Intel Corporation
+Copyright © 2010-2020 Intel Corporation
+Copyright © 2011 Apple Inc.
+Copyright © 2011 Benjamin Franzke
+Copyright © 2011 Bryan Cain
+Copyright © 2011 Intel Corporation
+Copyright © 2011 Kristian Høgsberg
+Copyright © 2011 Marcin Kościelnicki <koriakin@0x04.net>
+Copyright © 2011 Marek Olšák <maraeo@gmail.com>
+Copyright © 2011 Red Hat All Rights Reserved.
+Copyright © 2011-2012 Intel Corporation
+Copyright © 2011-2015 Intel Corporation
+Copyright © 2012 Collabora, Ltd.
+Copyright © 2012 Intel Corporation
+Copyright © 2012 Marcin Kościelnicki <koriakin@0x04.net>
+Copyright © 2012 Rob Clark <robclark@freedesktop.org>
+Copyright © 2012 Rob Clark <robdclark@gmail.com>
+Copyright © 2012,2015 Intel Corporation
+Copyright © 2012-2013 Rob Clark <robclark@freedesktop.org>
+Copyright © 2012-2014 Intel Corporation
+Copyright © 2012-2017 Intel Corporation
+Copyright © 2012-2018 Intel Corporation
+Copyright © 2012-2018 Rob Clark <robclark@freedesktop.org>
+Copyright © 2012-2018 Rob Clark <robdclark@gmail.com>
+Copyright © 2013 Gregory Hainaut <gregory.hainaut@gmail.com>
+Copyright © 2013 Intel Corporation
+Copyright © 2013 Keith Packard
+Copyright © 2013 Rob Clark <robclark@freedesktop.org>
+Copyright © 2013 Rob Clark <robdclark@gmail.com>
+Copyright © 2013-2015 Intel Corporation
+Copyright © 2014 - 2015 Collabora, Ltd.
+Copyright © 2014 Advanced Micro Devices, Inc.
+Copyright © 2014 Broadcom
+Copyright © 2014 Connor Abbott
+Copyright © 2014 Intel Corporation
+Copyright © 2014 Jon Turney
+Copyright © 2014 Red Hat
+Copyright © 2014 Rob Clark <robclark@freedesktop.org>
+Copyright © 2014 Timothy Arceri
+Copyright © 2014 Valentine Burley
+Copyright © 2014 Valve Corporation
+Copyright © 2014-2015 Broadcom
+Copyright © 2014-2017 Broadcom
+Copyright © 2014-2018 Broadcom
+Copyright © 2014-2018 NVIDIA Corporation
+Copyright © 2015 Advanced Micro Devices, Inc.
+Copyright © 2015 Boyan Ding
+Copyright © 2015 Broadcom
+Copyright © 2015 Connor Abbott
+Copyright © 2015 Intel
+Copyright © 2015 Intel Corporation
+Copyright © 2015 Red Hat
+Copyright © 2015 Rob Clark <robclark@freedesktop.org>
+Copyright © 2015 Thomas Helland
+Copyright © 2015-2016 Intel Corporation
+Copyright © 2015-2017 Broadcom
+Copyright © 2015-2018 Intel Corporation
+Copyright © 2015-2018 Rob Clark <robclark@freedesktop.org>
+Copyright © 2015-2019 Intel Corporation
+Copyright © 2015-2023 Intel Corporation
+Copyright © 2015-2026 Intel Corporation
+Copyright © 2016 Advanced Micro Devices, Inc.
+Copyright © 2016 Bas Nieuwenhuizen
+Copyright © 2016 Broadcom
+Copyright © 2016 Broadcom Limited
+Copyright © 2016 Collabora, Ltd.
+Copyright © 2016 Dave Airlie
+Copyright © 2016 Intel Corporation
+Copyright © 2016 Red Hat
+Copyright © 2016 Red Hat Inc.
+Copyright © 2016 Red Hat.
+Copyright © 2016 Rob Clark <robclark@freedesktop.org>
+Copyright © 2016-2017 Broadcom
+Copyright © 2016-2018 Broadcom
+Copyright © 2016-2018 Intel Corporation
+Copyright © 2016-2026 Intel Corporation
+Copyright © 2017 Advanced Micro Devices, Inc.
+Copyright © 2017 Broadcom
+Copyright © 2017 Connor Abbott
+Copyright © 2017 Faith Ekstrand
+Copyright © 2017 Google
+Copyright © 2017 Google, Inc.
+Copyright © 2017 Google.
+Copyright © 2017 Gražvydas Ignotas
+Copyright © 2017 Intel Corporation
+Copyright © 2017 Keith Packard
+Copyright © 2017 Lima Project
+Copyright © 2017 Red Hat
+Copyright © 2017 Rob Clark <robclark@freedesktop.org>
+Copyright © 2017 Rob Clark <robdclark@gmail.com>
+Copyright © 2017 Thomas Helland
+Copyright © 2017 Timothy Arceri
+Copyright © 2017 Valve Corporation.
+Copyright © 2017, Google Inc.
+Copyright © 2017-2018 Alyssa Rosenzweig
+Copyright © 2017-2018 Rob Clark <robclark@freedesktop.org>
+Copyright © 2018 Advanced Micro Devices, Inc.
+Copyright © 2018 Alyssa Rosenzweig
+Copyright © 2018 Broadcom
+Copyright © 2018 Google
+Copyright © 2018 Google, Inc.
+Copyright © 2018 Intel Corporation
+Copyright © 2018 Jonathan Marek <jonathan@marek.ca>
+Copyright © 2018 Red Hat
+Copyright © 2018 Red Hat Inc.
+Copyright © 2018 Red Hat.
+Copyright © 2018 Rob Clark <robclark@freedesktop.org>
+Copyright © 2018 Rob Clark <robdclark@gmail.com>
+Copyright © 2018 Timothy Arceri
+Copyright © 2018 Valve Corporation
+Copyright © 2018, Google Inc.
+Copyright © 2018-2019 Google, Inc.
+Copyright © 2018-2019 Igalia S.L.
+Copyright © 2019 Advanced Micro Devices, Inc.
+Copyright © 2019 Alyssa Rosenzweig
+Copyright © 2019 Broadcom
+Copyright © 2019 Collabora Ltd
+Copyright © 2019 Collabora Ltd.
+Copyright © 2019 Collabora ltd.
+Copyright © 2019 Google LLC
+Copyright © 2019 Google, Inc
+Copyright © 2019 Google, Inc.
+Copyright © 2019 Google, LLC
+Copyright © 2019 Google.
+Copyright © 2019 Igalia S.L.
+Copyright © 2019 Intel Corporation
+Copyright © 2019 Jonathan Marek <jonathan@marek.ca>
+Copyright © 2019 Khaled Emara <ekhaled1836@gmail.com>
+Copyright © 2019 Raspberry Pi
+Copyright © 2019 Raspberry Pi Ltd
+Copyright © 2019 Red Hat
+Copyright © 2019 Red Hat Inc.
+Copyright © 2019 Red Hat, Inc
+Copyright © 2019 Red Hat.
+Copyright © 2019 Rob Clark <robclark@freedesktop.org>
+Copyright © 2019 Timothy Arceri
+Copyright © 2019 Valve Corporation
+Copyright © 2019 Valve Corporation.
+Copyright © 2019 Vasily Khoruzhick <anarsoul@gmail.com>
+Copyright © 2019-2020 Collabora, Ltd.
+Copyright © 2019-2021 Collabora, Ltd.
+Copyright © 2019-2026 Google LLC
+Copyright © 2020 Advanced Micro Devices, Inc.
+Copyright © 2020 Collabora Ltd.
+Copyright © 2020 Collabora, Ltd.
+Copyright © 2020 Google LLC
+Copyright © 2020 Google, Inc.
+Copyright © 2020 Igalia S.L.
+Copyright © 2020 Intel Corporation
+Copyright © 2020 Jonathan Marek
+Copyright © 2020 Julian Winkler
+Copyright © 2020 Microsoft Corporation
+Copyright © 2020 Mike Blumenkrantz
+Copyright © 2020 Raspberry Pi Ltd
+Copyright © 2020 Red Hat Inc.
+Copyright © 2020 Valve Corporation
+Copyright © 2020-2021 Collabora, Ltd.
+Copyright © 2021 Advanced Micro Devices, Inc.
+Copyright © 2021 Bas Nieuwenhuizen
+Copyright © 2021 Collabora Ltd.
+Copyright © 2021 Collabora, Ltd.
+Copyright © 2021 Google
+Copyright © 2021 Google LLC
+Copyright © 2021 Google, Inc.
+Copyright © 2021 Igalia S.L.
+Copyright © 2021 Ilia Mirkin
+Copyright © 2021 Ilia Mirkin <imirkin@alum.mit.edu>
+Copyright © 2021 Intel Corporation
+Copyright © 2021 NVIDIA Corporation
+Copyright © 2021 Raspberry Pi Ltd
+Copyright © 2021 Red Hat
+Copyright © 2021 Valve Corporation
+Copyright © 2021, Google Inc.
+Copyright © 2022 Advanced Micro Devices, Inc.
+Copyright © 2022 Collabora Ltc.
+Copyright © 2022 Collabora Ltd
+Copyright © 2022 Collabora Ltd.
+Copyright © 2022 Collabora Ltd. and Red Hat Inc.
+Copyright © 2022 Collabora, LTD
+Copyright © 2022 Collabora, Ltd
+Copyright © 2022 Collabora, Ltd.
+Copyright © 2022 Friedrich Vock
+Copyright © 2022 Google LLC
+Copyright © 2022 Google, Inc.
+Copyright © 2022 Igalia S.L.
+Copyright © 2022 Imagination Technologies Ltd.
+Copyright © 2022 Intel Corporation
+Copyright © 2022 Konstantin Seurer
+Copyright © 2022 Mary Guillemard
+Copyright © 2022 Pavel Ondračka
+Copyright © 2022 Raspberry Pi Ltd
+Copyright © 2022 Red Hat, Inc.
+Copyright © 2022 Valve Corporation
+Copyright © 2022 Yonggang Luo
+Copyright © 2023 Advanced Micro Devices, Inc.
+Copyright © 2023 Bas Nieuwenhuizen
+Copyright © 2023 Collabora Ltd.
+Copyright © 2023 Collabora Ltd. and Red Hat Inc.
+Copyright © 2023 Collabora, Ltd
+Copyright © 2023 Collabora, Ltd.
+Copyright © 2023 Google Inc.
+Copyright © 2023 Google LLC
+Copyright © 2023 Google, Inc.
+Copyright © 2023 Igalia S.L.
+Copyright © 2023 Imagination Technologies Ltd.
+Copyright © 2023 Intel Corporation
+Copyright © 2023 Intel Corporation.
+Copyright © 2023 Raspberry Pi Ltd
+Copyright © 2023 Timothy Arceri <tarceri@itsqueeze.com>
+Copyright © 2023 Valve Corporation
+Copyright © 2023 Valve Corporation.
+Copyright © 2023-2025 Amazon.com, Inc. or its affiliates.
+Copyright © 2024 Advanced Micro Devices, Inc.
+Copyright © 2024 Alyssa Rosenzweig
+Copyright © 2024 Arm Ltd.
+Copyright © 2024 Collabora Ltd.
+Copyright © 2024 Collabora Ltd. and Red Hat Inc.
+Copyright © 2024 Collabora, Ltd.
+Copyright © 2024 Google, Inc.
+Copyright © 2024 Igalia
+Copyright © 2024 Igalia S.L.
+Copyright © 2024 Imagination Technologies Ltd.
+Copyright © 2024 Intel Corporation
+Copyright © 2024 Raspberry Pi Ltd
+Copyright © 2024 Tomeu Vizoso
+Copyright © 2024 Valentine Burley
+Copyright © 2024 Valve Corp.
+Copyright © 2024 Valve Corporation
+Copyright © 2024, Google Inc.
+Copyright © 2024,2026 Collabora Ltd.
+Copyright © 2025 Advanced Micro Devices, Inc.
+Copyright © 2025 Arm Ltd
+Copyright © 2025 Arm Ltd.
+Copyright © 2025 Autumn Ashton
+Copyright © 2025 Broadcom
+Copyright © 2025 Collabora Ltd
+Copyright © 2025 Collabora Ltd.
+Copyright © 2025 Collabora Ltd. and Igalia S.L.
+Copyright © 2025 Collabora Ltd. and Red Hat Inc.
+Copyright © 2025 Collabora, Ltd.
+Copyright © 2025 Igalia S.L.
+Copyright © 2025 Igalia SL
+Copyright © 2025 Imagination Technologies Ltd.
+Copyright © 2025 Intel Corporation
+Copyright © 2025 Lorenzo Rossi
+Copyright © 2025 LunarG, Inc
+Copyright © 2025 Raspberry Pi Ltd
+Copyright © 2025 Red Hat
+Copyright © 2025 Red Hat Inc.
+Copyright © 2025 Valve Corporation
+Copyright © 2026 Amazon.com, Inc. or its affiliates.
+Copyright © 2026 Arm Ltd
+Copyright © 2026 Arm Ltd.
+Copyright © 2026 Arm, Ltd.
+Copyright © 2026 Collabora Ltd.
+Copyright © 2026 Collabora, Ltd.
+Copyright © 2026 Google LLC
+Copyright © 2026 Igalia S.L.
+Copyright © 2026 Imagination Technologies Ltd.
+Copyright © 2026 Intel Corporation
+Copyright © 2026 NXP
+Copyright © 2026 Raspberry Pi Ltd
+Copyright © 2026 Valve Corporation
+Copyright © 2026 Valve Corporation.
+Copyright ©2021 Collabora Ltd.
+Copyright � 2026 Igalia S.L.
+Copyright(C) 2015 Intel Ltd
+Copyright: 2014-2024 The Khronos Group Inc.
+Modifications Copyright (C) 2025-2026 Advanced Micro Devices, Inc. All rights reserved.
+SPDX-FileCopyrightText: 2014-2024 The Khronos Group Inc.
+SPDX-FileCopyrightText: 2015-2024 The Khronos Group Inc.
+SPDX-FileCopyrightText: 2018-2024 The Khronos Group Inc.
+SPDX-FileCopyrightText: Copyright (c) 1993-2004 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 1993-2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 1993-2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 1993-2024 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 2001-2010 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 2001-2021 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 2003-2021 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-FileCopyrightText: Copyright (c) 2003-2022 NVIDIA CORPORATION & AFFILIATES
+SPDX-FileCopyrightText: Copyright (c) 2003-2023 NVIDIA CORPORATION & AFFILIATES
+SPDX-FileCopyrightText: Copyright (c) 2025 Tomeu Vizoso <tomeu@tomeuvizoso.net>
+SPDX-FileCopyrightText: Copyright 2020-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+SPDX-FileCopyrightText: Copyright 2021-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
+SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+SPDX-FileCopyrightText: Copyright 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+© Copyright 2017-2018 Alyssa Rosenzweig
+© Copyright 2018 Alyssa Rosenzweig
+© Copyright 2019 Alyssa Rosenzweig
+© Copyright 2019 Collabora, Ltd.
+© Copyright2018-2019 Alyssa Rosenzweig
+﻿/* Copyright 2022-2026 Advanced Micro Devices, Inc.

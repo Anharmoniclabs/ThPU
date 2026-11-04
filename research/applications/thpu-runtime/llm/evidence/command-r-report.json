@@ -1,0 +1,598 @@
+{
+  "model_parameters": 34980831232,
+  "model_sha256": "7a1cc81d5f8cd99b11ed92ce1a70dfca257e81f8ace7b391f5a033b4c227a779",
+  "model_bytes": 13817386816,
+  "model_url": "https://huggingface.co/bartowski/c4ai-command-r-v01-GGUF/resolve/7ff1d6d10321b0219c9816e716e46354920792d4/c4ai-command-r-v01-Q2_K.gguf",
+  "language": "Command-R 35B original Q2_K GGUF",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "host_cpu_threads_for_llama": 4,
+  "measurement": "One run per backend and prompt, timing in llama_decode plus logit synchronize, excluding loader, hashing and score writes. Host memory mapping, page cache and other activity affect elapsed time. No silicon claim.",
+  "limb_backend": "all four products of each Q/K rotary pair from four CPU-hosted functional ISA tile instances, host final sum and rounding",
+  "q15_backend": "four Verilated tile instances, per-pair Q15 scaling, full return verification",
+  "offload_scope": "Q/K RoPE in all 40 layers only. Dense and other operators executed by native llama.cpp CPU.",
+  "cases": [
+    {
+      "name": "capital",
+      "prompt": "What is the capital of France? Answer with just the city name.",
+      "backends": {
+        "native": {
+          "text": "Paris.",
+          "tokens": [
+            38754,
+            21,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 20,
+          "prefill_seconds": 9.820025105,
+          "decode_seconds": 9.132967117,
+          "model_evaluation_seconds": 18.952992222,
+          "rope_seconds": 0,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score_vectors": 3,
+          "raw_score_sha256": "926deadf7ba802a440f764e5ea70cfb66b3f8833c0d7eddbbf0102739106dddd",
+          "raw_score_bytes": 3072000,
+          "runtime_sha256": "1c3d7f98359ec4beb77d485784a2efcf672e9c4f3e7ed3cf423678e6b7e27b85"
+        },
+        "q15": {
+          "text": "Paris.",
+          "tokens": [
+            38754,
+            21,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 20,
+          "prefill_seconds": 17.439831087,
+          "decode_seconds": 8.049190024,
+          "model_evaluation_seconds": 25.489021111,
+          "rope_seconds": 7.147523475,
+          "scale_seconds": 0.330709246,
+          "tile_instructions": [
+            10813440,
+            10813440,
+            10813440,
+            10813440
+          ],
+          "score_vectors": 3,
+          "verified_qk_layer_steps": 240,
+          "raw_score_sha256": "32e5d434407a213b92b915178d4329e1dd7162e85fc2309cf9d536dd7b54b0c8",
+          "raw_score_bytes": 3072000,
+          "runtime_sha256": "1c3d7f98359ec4beb77d485784a2efcf672e9c4f3e7ed3cf423678e6b7e27b85"
+        },
+        "limb": {
+          "text": "Paris.",
+          "tokens": [
+            38754,
+            21,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 20,
+          "prefill_seconds": 13.015032357,
+          "decode_seconds": 10.280629282,
+          "model_evaluation_seconds": 23.295661639,
+          "rope_seconds": 2.003410817,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            90465449,
+            90470689,
+            90469778,
+            90467569
+          ],
+          "score_vectors": 3,
+          "verified_qk_layer_steps": 240,
+          "raw_score_sha256": "926deadf7ba802a440f764e5ea70cfb66b3f8833c0d7eddbbf0102739106dddd",
+          "raw_score_bytes": 3072000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        }
+      },
+      "q15_vs_native": {
+        "same_history_positions": 3,
+        "same_history_top1_matches": 3,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          false,
+          false,
+          false
+        ],
+        "all_score_vectors_byte_exact": false,
+        "relative_l2_percent_by_position": [
+          5.590293013362957,
+          6.477923699768143,
+          7.368762774422437
+        ],
+        "mean_relative_l2_percent": 6.478993162517845,
+        "max_relative_l2_percent": 7.368762774422437
+      },
+      "limb_vs_native": {
+        "same_history_positions": 3,
+        "same_history_top1_matches": 3,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          true,
+          true,
+          true
+        ],
+        "all_score_vectors_byte_exact": true,
+        "relative_l2_percent_by_position": [
+          0,
+          0,
+          0
+        ],
+        "mean_relative_l2_percent": 0,
+        "max_relative_l2_percent": 0
+      }
+    },
+    {
+      "name": "months",
+      "prompt": "Name the first four months of the year, separated by commas.",
+      "backends": {
+        "native": {
+          "text": "January, February, March, April",
+          "tokens": [
+            38232,
+            19,
+            5397,
+            19,
+            4537,
+            19,
+            4707,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 19,
+          "prefill_seconds": 10.465128947,
+          "decode_seconds": 37.643284914,
+          "model_evaluation_seconds": 48.108413861,
+          "rope_seconds": 0,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score_vectors": 8,
+          "raw_score_sha256": "55897c53cbe3afe8acfb8354fc0074d3883f79ec90478999f485ef6ede23251c",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "1c3d7f98359ec4beb77d485784a2efcf672e9c4f3e7ed3cf423678e6b7e27b85"
+        },
+        "q15": {
+          "text": "January, February, March, April",
+          "tokens": [
+            38232,
+            19,
+            5397,
+            19,
+            4537,
+            19,
+            4707,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 19,
+          "prefill_seconds": 18.078372817,
+          "decode_seconds": 44.618397155,
+          "model_evaluation_seconds": 62.696769972,
+          "rope_seconds": 9.55710234,
+          "scale_seconds": 0.403471258,
+          "tile_instructions": [
+            12779520,
+            12779520,
+            12779520,
+            12779520
+          ],
+          "score_vectors": 8,
+          "verified_qk_layer_steps": 640,
+          "raw_score_sha256": "26475945c43337ae0ee055db06bb07e08453bdff0c3a6421dd574ca291e66003",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "1c3d7f98359ec4beb77d485784a2efcf672e9c4f3e7ed3cf423678e6b7e27b85"
+        },
+        "limb": {
+          "text": "January, February, March, April",
+          "tokens": [
+            38232,
+            19,
+            5397,
+            19,
+            4537,
+            19,
+            4707,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 19,
+          "prefill_seconds": 12.763884359,
+          "decode_seconds": 43.027332486,
+          "model_evaluation_seconds": 55.791216845,
+          "rope_seconds": 2.427484738,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            107223936,
+            107239403,
+            107231182,
+            107228977
+          ],
+          "score_vectors": 8,
+          "verified_qk_layer_steps": 640,
+          "raw_score_sha256": "55897c53cbe3afe8acfb8354fc0074d3883f79ec90478999f485ef6ede23251c",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        }
+      },
+      "q15_vs_native": {
+        "same_history_positions": 8,
+        "same_history_top1_matches": 8,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "all_score_vectors_byte_exact": false,
+        "relative_l2_percent_by_position": [
+          4.770892718436605,
+          7.382671856461089,
+          5.174593600215255,
+          5.5770825983254815,
+          3.9933812396827655,
+          8.208039621169323,
+          11.305840733062944,
+          5.2977148378805525
+        ],
+        "mean_relative_l2_percent": 6.463777150654252,
+        "max_relative_l2_percent": 11.305840733062944
+      },
+      "limb_vs_native": {
+        "same_history_positions": 8,
+        "same_history_top1_matches": 8,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "all_score_vectors_byte_exact": true,
+        "relative_l2_percent_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_relative_l2_percent": 0,
+        "max_relative_l2_percent": 0
+      }
+    },
+    {
+      "name": "arithmetic",
+      "prompt": "Answer with just the number. What is three plus four?",
+      "backends": {
+        "native": {
+          "text": "7.",
+          "tokens": [
+            30,
+            21,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 18,
+          "prefill_seconds": 11.729478497,
+          "decode_seconds": 11.914162771,
+          "model_evaluation_seconds": 23.643641268,
+          "rope_seconds": 0,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score_vectors": 3,
+          "raw_score_sha256": "ed34cbf6f09e4735a3da047748c54df0eb85bce9629ea058ee1a6c354acc4bd0",
+          "raw_score_bytes": 3072000,
+          "runtime_sha256": "1c3d7f98359ec4beb77d485784a2efcf672e9c4f3e7ed3cf423678e6b7e27b85"
+        },
+        "q15": {
+          "text": "7.",
+          "tokens": [
+            30,
+            21,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 18,
+          "prefill_seconds": 18.090266545,
+          "decode_seconds": 9.566693767,
+          "model_evaluation_seconds": 27.656960312,
+          "rope_seconds": 7.138660094,
+          "scale_seconds": 0.302261684,
+          "tile_instructions": [
+            9830400,
+            9830400,
+            9830400,
+            9830400
+          ],
+          "score_vectors": 3,
+          "verified_qk_layer_steps": 240,
+          "raw_score_sha256": "17e9124e7e387a95f653d4d139bef3485b1e3564d1d85ceddca1ce4f00144601",
+          "raw_score_bytes": 3072000,
+          "runtime_sha256": "1c3d7f98359ec4beb77d485784a2efcf672e9c4f3e7ed3cf423678e6b7e27b85"
+        },
+        "limb": {
+          "text": "7.",
+          "tokens": [
+            30,
+            21,
+            255001
+          ],
+          "stop_reason": "end of generation",
+          "prompt_tokens": 18,
+          "prefill_seconds": 12.18016077,
+          "decode_seconds": 10.348224106,
+          "model_evaluation_seconds": 22.528384876,
+          "rope_seconds": 1.791678392,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            81635942,
+            81650749,
+            81637612,
+            81642922
+          ],
+          "score_vectors": 3,
+          "verified_qk_layer_steps": 240,
+          "raw_score_sha256": "ed34cbf6f09e4735a3da047748c54df0eb85bce9629ea058ee1a6c354acc4bd0",
+          "raw_score_bytes": 3072000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        }
+      },
+      "q15_vs_native": {
+        "same_history_positions": 3,
+        "same_history_top1_matches": 3,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          false,
+          false,
+          false
+        ],
+        "all_score_vectors_byte_exact": false,
+        "relative_l2_percent_by_position": [
+          8.160855280629518,
+          5.671082976926719,
+          7.643577834353321
+        ],
+        "mean_relative_l2_percent": 7.158505363969852,
+        "max_relative_l2_percent": 8.160855280629518
+      },
+      "limb_vs_native": {
+        "same_history_positions": 3,
+        "same_history_top1_matches": 3,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          true,
+          true,
+          true
+        ],
+        "all_score_vectors_byte_exact": true,
+        "relative_l2_percent_by_position": [
+          0,
+          0,
+          0
+        ],
+        "mean_relative_l2_percent": 0,
+        "max_relative_l2_percent": 0
+      }
+    },
+    {
+      "name": "science",
+      "prompt": "In one sentence, describe why ice floats on water.",
+      "backends": {
+        "native": {
+          "text": "Ice floats on water because it's less",
+          "tokens": [
+            80669,
+            108616,
+            1812,
+            4611,
+            3787,
+            1894,
+            1914,
+            5405
+          ],
+          "stop_reason": "token budget",
+          "prompt_tokens": 17,
+          "prefill_seconds": 9.958541188,
+          "decode_seconds": 35.459533431,
+          "model_evaluation_seconds": 45.418074619,
+          "rope_seconds": 0,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score_vectors": 8,
+          "raw_score_sha256": "d837dbd7cbe11eb7622f02169611ffd93b0c07084420f276c02b53d651a32f2a",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        },
+        "limb": {
+          "text": "Ice floats on water because it's less",
+          "tokens": [
+            80669,
+            108616,
+            1812,
+            4611,
+            3787,
+            1894,
+            1914,
+            5405
+          ],
+          "stop_reason": "token budget",
+          "prompt_tokens": 17,
+          "prefill_seconds": 11.916558707,
+          "decode_seconds": 36.967540355,
+          "model_evaluation_seconds": 48.884099062,
+          "rope_seconds": 2.239452489,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            98354695,
+            98355657,
+            98350311,
+            98358064
+          ],
+          "score_vectors": 8,
+          "verified_qk_layer_steps": 640,
+          "raw_score_sha256": "d837dbd7cbe11eb7622f02169611ffd93b0c07084420f276c02b53d651a32f2a",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        }
+      },
+      "limb_vs_native": {
+        "same_history_positions": 8,
+        "same_history_top1_matches": 8,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "all_score_vectors_byte_exact": true,
+        "relative_l2_percent_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_relative_l2_percent": 0,
+        "max_relative_l2_percent": 0
+      }
+    },
+    {
+      "name": "code",
+      "prompt": "Continue this Python function with its return line: def square(x):",
+      "backends": {
+        "native": {
+          "text": "def square(x):\n    return x",
+          "tokens": [
+            3545,
+            14856,
+            15,
+            95,
+            2884,
+            1856,
+            2383,
+            2982
+          ],
+          "stop_reason": "token budget",
+          "prompt_tokens": 20,
+          "prefill_seconds": 10.871941179,
+          "decode_seconds": 48.858344847,
+          "model_evaluation_seconds": 59.730286026,
+          "rope_seconds": 0,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score_vectors": 8,
+          "raw_score_sha256": "579b26452a4e2c967727641954adaff0c59c5731ac6939790219cb9d712454a3",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        },
+        "limb": {
+          "text": "def square(x):\n    return x",
+          "tokens": [
+            3545,
+            14856,
+            15,
+            95,
+            2884,
+            1856,
+            2383,
+            2982
+          ],
+          "stop_reason": "token budget",
+          "prompt_tokens": 20,
+          "prefill_seconds": 12.444304831,
+          "decode_seconds": 36.610140216,
+          "model_evaluation_seconds": 49.054445047,
+          "rope_seconds": 2.556409696,
+          "scale_seconds": 0,
+          "tile_instructions": [
+            111595864,
+            111600303,
+            111592580,
+            111588573
+          ],
+          "score_vectors": 8,
+          "verified_qk_layer_steps": 640,
+          "raw_score_sha256": "579b26452a4e2c967727641954adaff0c59c5731ac6939790219cb9d712454a3",
+          "raw_score_bytes": 8192000,
+          "runtime_sha256": "4cb117e2df0caa1e13d94226cf2d361d65a75c54aeb749ab0f132561c92a7d66"
+        }
+      },
+      "limb_vs_native": {
+        "same_history_positions": 8,
+        "same_history_top1_matches": 8,
+        "all_tokens_equal": true,
+        "aligned_score_vectors_byte_exact": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "all_score_vectors_byte_exact": true,
+        "relative_l2_percent_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_relative_l2_percent": 0,
+        "max_relative_l2_percent": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "game": "Red Eclipse 2.0.0",
+  "scene": "institute",
+  "archive_sha256": "b15c14214e4b86c232828b39d3531fa9217b41bc695892f10166aef746387190",
+  "physical_gpu_device_available": false,
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits) (Mesa)",
+  "opengl_driver": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+  "glsl": "4.50",
+  "native_vs_tile": {
+    "different_pixels": 0,
+    "total_pixels": 230400,
+    "exact_percent": 100.0,
+    "mean_abs_rgb_255": 0.0,
+    "max_channel_delta": 0
+  },
+  "tile_vs_perturb": {
+    "different_pixels": 191788,
+    "total_pixels": 230400,
+    "exact_percent": 16.758680555555554,
+    "mean_abs_rgb_255": 9.347414641203704,
+    "max_channel_delta": 202
+  },
+  "claim_boundary": "The live game consumed exact matrices reconstructed by the four-tile ThPU path without a physical GPU. Mesa llvmpipe still executed the remaining graphics pipeline."
+}

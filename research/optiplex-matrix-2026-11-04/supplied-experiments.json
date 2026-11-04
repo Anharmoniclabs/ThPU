@@ -1,0 +1,66 @@
+{
+  "provided_folder": "ThPU_Grok_Tile_Growth_Experiments",
+  "files": [
+    {
+      "path": "packed/confirmation.json",
+      "bytes": 2333,
+      "sha256": "0e69654acde11dd72e9239c5c455ca0388944e57cb8dc5042490ecc713edf602"
+    },
+    {
+      "path": "packed/native_projection.cpp",
+      "bytes": 6428,
+      "sha256": "851bb9df62989518b5aa56425b221f1cbfa1f26f3b3d7cf114ab899b2ce54872"
+    },
+    {
+      "path": "packed/README.md",
+      "bytes": 2809,
+      "sha256": "087f337d46ba8d045c3305c98383e82015ea40276a55953796859b98241f276d"
+    },
+    {
+      "path": "packed/run.py",
+      "bytes": 2914,
+      "sha256": "9a7454536c93a11891e5de58afa96ff8bbf34c3569d98b8ab2a41b253698e2e3"
+    },
+    {
+      "path": "projection/check_projection.py",
+      "bytes": 5068,
+      "sha256": "288ef33b157635edf2e2d7f232f8b742524d61cfe0d1fd2d35a1b4436b0f9fcf"
+    },
+    {
+      "path": "projection/README.md",
+      "bytes": 2020,
+      "sha256": "594e9d2b5ecad9c8cf5fb6e10ec3365451fdd34024eb7b33f39ce40a5217224f"
+    },
+    {
+      "path": "projection/result.json",
+      "bytes": 740,
+      "sha256": "eea791eeb6b2c07deaac6de6956ecd3b721f38a51fc0c075ed164b920b47e8ef"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1738,
+      "sha256": "e68f99a03c73045b7eec69dca71769b3fd301f418c8952215d9d5c2b8e12f177"
+    },
+    {
+      "path": "rope/README.md",
+      "bytes": 2043,
+      "sha256": "e6b42105dbc924df2792914264ffe7c6aad92f04546b3ffd7205a7750323eccf"
+    },
+    {
+      "path": "rope/result.json",
+      "bytes": 1656,
+      "sha256": "775060fa18095869dc231e52cfcd02d89598490c6bfb1da085288d61a9bb7fa7"
+    },
+    {
+      "path": "rope/run.py",
+      "bytes": 4890,
+      "sha256": "08f575505b41b19b2b8aa2b5c2d50f70e58dc7b3d8b6abf1329e1f9935c68820"
+    },
+    {
+      "path": "rope/tile-count.patch",
+      "bytes": 4810,
+      "sha256": "9c02b2188f8a41b75fd5e06b6087f5e927619f89e581b4e67ca14f3d86f3cb06"
+    }
+  ],
+  "archive_host": "EPYC; separate from new OptiPlex results"
+}

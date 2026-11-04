@@ -1,0 +1,78 @@
+{
+  "pinned_checkout_commit": "e5253db2b4d9240e0bfafa4ee19fbef3fb5e8fe7",
+  "full_checkout": true,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "blender": "5.2.3 LTS",
+  "blender_build": "e13b728c6880",
+  "release_archive_sha256": "4885fb3b6f1318adfee6092ae91e6a336653a6c224a28d0283edde11da2f0bb5",
+  "warm_baseline_median_ms": {
+    "scene_gather": 74.5508,
+    "vertex_project": 18.4128,
+    "raster_api": 188.4265,
+    "engine_other": 1579.7558,
+    "blender_other": 13.4703,
+    "total": 1894.4795
+  },
+  "warm_development_median_ms": {
+    "scene_gather": 72.518,
+    "vertex_project": 17.7136,
+    "raster_api": 187.2668,
+    "engine_other": 44.3448,
+    "blender_other": 11.874,
+    "total": 332.2935
+  },
+  "warm_speed_ratio": 5.7012234666040715,
+  "baseline_launcher_ms": {
+    "staging_and_setup": 8411.4646,
+    "child_startup_renders_and_shutdown": 22076.2222,
+    "total_before_cleanup": 30487.6868
+  },
+  "development_launcher_ms": {
+    "staging_and_setup": 9758.5957,
+    "child_startup_renders_and_shutdown": 14378.2855,
+    "total_before_cleanup": 24136.8812
+  },
+  "transfer_before_ms": 1545.6828,
+  "transfer_after_ms": 0.84,
+  "baseline_peak_working_set_bytes": 357752832,
+  "bulk_peak_working_set_bytes": 281972736,
+  "before_after_png_differing_pixels": 0,
+  "controls": {
+    "host_reference_differing_pixels": 0,
+    "perturb_tile_0_changed_pixels": 153600
+  },
+  "next_signin": {
+    "state": "pending",
+    "same_session_check": "deferred; no job submitted",
+    "normal_logon_observed": false
+  },
+  "viewport_review": {
+    "result": "PASS",
+    "pid": 1020,
+    "generations": [
+      2,
+      2,
+      3,
+      3
+    ]
+  },
+  "interactive_selection": "UNRESOLVED: GPU selection crashed in Blender VolumeModule with privately staged Mesa",
+  "runtime": {
+    "kind": "development",
+    "base_commit": "e5253db2b4d9240e0bfafa4ee19fbef3fb5e8fe7",
+    "base_archive_sha256": "4885fb3b6f1318adfee6092ae91e6a336653a6c224a28d0283edde11da2f0bb5",
+    "overrides": [
+      {
+        "path": "blender/thpu_engine.py",
+        "bytes": 14472,
+        "sha256": "e3779273aab369a87a03f5effaf7a84d8b0928c24e4f758b695976b52f22d503"
+      },
+      {
+        "path": "thpu.py",
+        "bytes": 6238,
+        "sha256": "e3398cf99af8883e53028d2a0ef0e8ed23d844f8f14d15bac0b00c5c443358da"
+      }
+    ],
+    "native_libraries_changed": false
+  }
+}

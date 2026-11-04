@@ -1,0 +1,16 @@
+{
+  "archive": "ThPU-Grok314-NeoX-linux-x86_64-v3.tar.gz",
+  "bytes": 2709762,
+  "sha256": "80c55c57487706b119d61530b8935c6406fa9e7137531ce18cbc795b410bdf6d",
+  "platform": "Linux x86-64 AVX2",
+  "version": "thpu-grok314-v3",
+  "source_sha256": {
+    "generate.cpp": "f8dd8af53f86c63aafaa69591eeff417f6c6af4e746ce645a6f13b1c6f61507a",
+    "isa.cpp": "1b99df3f12eea10ffb538d9e22d393f9c104e478de4262b9aa4b409eca994593",
+    "operator_test.cpp": "38981993c304dc6c22e986fd84f4eb92b729ed9c86b94800c362fd299a5e7a0b",
+    "grok_rope.hpp": "633bddc7c1c73026217dc8003496cd69d61beec726b67c83537629517ca7ff05",
+    "demand_mmap.c": "5df910866f11ef66748ec6b84b9d3941cd9eb65925bf11f8f46a6ccb982f797b",
+    "demand_mmap_test.c": "95e3ed0e3d7825249874da095bfe56d936bb27b68ce14b1d1bb98134dff6c03f"
+  },
+  "upstream_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e"
+}

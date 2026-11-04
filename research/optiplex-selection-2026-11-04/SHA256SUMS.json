@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "baseline-launch.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "baseline-textures.json",
+      "bytes": 3235,
+      "sha256": "4b9d2461634ef019afe5e134e49d80eb96385baeb61be25f911ab8922035fcac"
+    },
+    {
+      "path": "cold-framed-direct-launch.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "cold-framed-direct-textures.json",
+      "bytes": 3125,
+      "sha256": "3172e77e2a75ceb99e63d96d73c71ba926d3d5817a73b6f699d50a27b5dd2379"
+    },
+    {
+      "path": "cold-framed-selection-launch.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "cold-framed-selection-textures.json",
+      "bytes": 601,
+      "sha256": "6ef2078fbfded1fc484ba62ab94a21734b150d5673af6bcaa2cf753554b1feb7"
+    },
+    {
+      "path": "cold-selection-events-launch.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "cold-selection-events-textures.json",
+      "bytes": 583,
+      "sha256": "86f16c89621c26668b3a91202721d353e00a79893e9fb1a80a1be8cc0ba7e36b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2773,
+      "sha256": "3555f940552d33b995dfadb711c2d54927464b08306efefdcdf1b1abf0d21e8c"
+    },
+    {
+      "path": "select-from-timer-launch.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "select-from-timer-textures.json",
+      "bytes": 3325,
+      "sha256": "3850207c03761b315b6a188153a32146342c8d27a1d2876365527f0a380dcd88"
+    },
+    {
+      "path": "two-project-selection-launch.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "two-project-selection-textures.json",
+      "bytes": 8982,
+      "sha256": "6e863d713f3aff0316487d379b93f6753bb5cf356e9498f8d72143721b822623"
+    }
+  ]
+}

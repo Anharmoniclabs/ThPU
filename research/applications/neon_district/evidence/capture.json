@@ -1,0 +1,26 @@
+{
+  "frames": 60,
+  "median_ms": 6.356509999932314,
+  "p95_ms": 10.021265000978019,
+  "p99_ms": 10.996547059821747,
+  "movie": "/tmp/thpu-neon-capture/neon_district.mp4",
+  "title": "NEON DISTRICT // ThPU",
+  "mode": "tile",
+  "frame": 88,
+  "frame_ms": 5.856485999174765,
+  "camera": {
+    "x": -9.570634864486088,
+    "y": 2.1,
+    "z": -2.4173355375148575,
+    "yaw": -0.21750000000000003
+  },
+  "vertices": 672,
+  "buildings": 84,
+  "qmuls_by_tile": [
+    1261644,
+    1265544,
+    1493640,
+    1489740
+  ],
+  "nontrivial_products": 374304
+}

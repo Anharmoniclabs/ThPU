@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "size": [
+    159,
+    113
+  ],
+  "pixel_count": 17967,
+  "host_rgb_differences": 0,
+  "host_depth_differences": 0,
+  "projected_coordinates_checked": 320,
+  "transform": {
+    "vertices": 80,
+    "tile_qmuls": [
+      4866,
+      4867,
+      4802,
+      4915
+    ],
+    "nontrivial_products": 1280
+  },
+  "clipped_plane_cases": 6,
+  "perturb_changed_in_each_quadrant": [
+    4560,
+    4503,
+    4480,
+    4424
+  ],
+  "tile_seconds": 0.004083757994521875,
+  "stats": {
+    "input_triangles": 6,
+    "raster_triangles": 7,
+    "clipped_out": 1,
+    "degenerate": 0,
+    "tiles": [
+      {
+        "edge_qmuls": 5381,
+        "shade_qmuls": 22239,
+        "candidate_samples": 16486,
+        "covered_samples": 7525,
+        "depth_rejects": 112,
+        "color_writes": 7413,
+        "completed": 27620,
+        "texture_samples": 0
+      },
+      {
+        "edge_qmuls": 5673,
+        "shade_qmuls": 22155,
+        "candidate_samples": 16540,
+        "covered_samples": 7653,
+        "depth_rejects": 268,
+        "color_writes": 7385,
+        "completed": 27828,
+        "texture_samples": 0
+      },
+      {
+        "edge_qmuls": 5192,
+        "shade_qmuls": 16233,
+        "candidate_samples": 12828,
+        "covered_samples": 5652,
+        "depth_rejects": 241,
+        "color_writes": 5411,
+        "completed": 21425,
+        "texture_samples": 0
+      },
+      {
+        "edge_qmuls": 5476,
+        "shade_qmuls": 23121,
+        "candidate_samples": 16921,
+        "covered_samples": 7916,
+        "depth_rejects": 209,
+        "color_writes": 7707,
+        "completed": 28597,
+        "texture_samples": 0
+      }
+    ],
+    "mode": "four_tile_isa"
+  },
+  "independent_mesa": {
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+    "different_pixels": 0,
+    "max_channel_delta": 0,
+    "mean_abs_channel_delta": 0.0
+  },
+  "independent_mesa_perspective_characterization": [
+    {
+      "seed": 5,
+      "pixels": 21971,
+      "different_pixels": 1,
+      "max_channel_delta": 62
+    },
+    {
+      "seed": 6,
+      "pixels": 21971,
+      "different_pixels": 0,
+      "max_channel_delta": 0
+    },
+    {
+      "seed": 7,
+      "pixels": 21971,
+      "different_pixels": 0,
+      "max_channel_delta": 0
+    },
+    {
+      "seed": 8,
+      "pixels": 21971,
+      "different_pixels": 0,
+      "max_channel_delta": 0
+    }
+  ]
+}
