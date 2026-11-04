@@ -1,0 +1,156 @@
+{
+  "independent_dense_tests": {
+    "max_abs": 3.552713678800501e-15,
+    "repeat_edit_rows": 257,
+    "last_factor_reuses": 254,
+    "last_avx2_elements": 16510,
+    "last_active_owners": 144,
+    "last_published_groups": 18
+  },
+  "graphics_abi_cases": [
+    {
+      "width": 120,
+      "rows": 80,
+      "previous_ms": [
+        0.597763,
+        0.315547,
+        0.472113,
+        0.761431,
+        0.306052,
+        0.284821,
+        0.375658,
+        0.393835,
+        0.303298,
+        0.292442
+      ],
+      "shared_ms": [
+        0.306723,
+        0.479675,
+        0.301826,
+        0.318071,
+        0.445102,
+        0.397241,
+        0.416459,
+        0.406465,
+        0.722692,
+        0.302247
+      ],
+      "median_ms": [
+        0.34560250000000003,
+        0.401853
+      ],
+      "different_float_bits": 0
+    },
+    {
+      "width": 480,
+      "rows": 270,
+      "previous_ms": [
+        4.760443,
+        3.984441,
+        4.280979,
+        3.867145,
+        4.346248,
+        6.431203,
+        8.85447,
+        5.907997,
+        6.796201,
+        3.989108
+      ],
+      "shared_ms": [
+        2.814533,
+        2.654321,
+        2.982592,
+        3.86198,
+        5.344732,
+        3.390635,
+        6.116864,
+        3.332236,
+        3.699726,
+        3.020104
+      ],
+      "median_ms": [
+        4.553345500000001,
+        3.3614355
+      ],
+      "different_float_bits": 0
+    },
+    {
+      "width": 1024,
+      "rows": 1024,
+      "previous_ms": [
+        39.265798,
+        29.309592,
+        38.317199,
+        42.452784,
+        33.698674,
+        35.99152,
+        43.369374,
+        33.945588,
+        37.621262,
+        34.637604
+      ],
+      "shared_ms": [
+        29.569385,
+        17.439874,
+        17.861982,
+        21.464627,
+        19.291928,
+        22.749343,
+        31.679142,
+        25.259131,
+        31.436807,
+        22.114399
+      ],
+      "median_ms": [
+        36.806391000000005,
+        22.431871
+      ],
+      "different_float_bits": 0
+    }
+  ],
+  "matched_asm": {
+    "rows": 288,
+    "width": 1024,
+    "edits": 12,
+    "workers": 3,
+    "scalar_ms": [
+      5.311676,
+      5.796269,
+      3.819332,
+      4.033145,
+      4.291185,
+      3.635233,
+      4.299407,
+      3.135088,
+      3.987936,
+      4.420831,
+      2.709805,
+      3.510194
+    ],
+    "native_ms": [
+      3.147176,
+      4.554643,
+      3.534891,
+      2.810257,
+      4.477085,
+      2.399406,
+      2.092172,
+      3.106124,
+      2.211873,
+      2.255879,
+      2.839691,
+      2.663435
+    ],
+    "native_asm_elements": 45969408,
+    "median_ms": [
+      4.0105405,
+      2.824974
+    ],
+    "different_float_bits": 0
+  },
+  "host": "AMD EPYC 9V74, Linux x86-64",
+  "compiler": "GCC 13.3.0 -O2",
+  "baseline_commit": "f7e088834a4cae275bcf0c15b9b35f3fee2920d3",
+  "scope": "synthetic FP64, no model or camera render; same FFTW backend for all variants",
+  "timing": "Alternating order per round. One warmup. Ten timed whole adapter calls per variant and size. Twelve timed warm prepared batches for the matched ASM comparison. Graphics ABI baseline serial; new engine requests 3 workers. Both ASM comparison variants use 3 workers."
+}

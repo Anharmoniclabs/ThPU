@@ -92,7 +92,10 @@ class Fabric {
     std::exception_ptr error_;
     Receipt working_{}, latest_{};
 
-    void service() {
+    inline static thread_local unsigned worker_index_ = group_count;
+
+    void service(unsigned slot) {
+        worker_index_ = slot;
         std::unique_lock<std::mutex> lock(mutex_);
         for (;;) {
             ready_.wait(lock, [this] { return stopping_ || next_group_ < group_count; });
@@ -122,13 +125,17 @@ class Fabric {
     }
 
 public:
+    // Valid only on a pool thread inside its current command. Native kernels
+    // can reuse one private FFT plan/scratch buffer per worker across owners.
+    static unsigned current_worker_index() { return worker_index_; }
+
     explicit Fabric(unsigned workers = 3) {
         if (workers < 1 || workers > group_count)
             throw std::invalid_argument("ThPU worker count must be in [1,18]");
         workers_.reserve(workers);
         try {
             for (unsigned i = 0; i < workers; ++i)
-                workers_.emplace_back(&Fabric::service, this);
+                workers_.emplace_back(&Fabric::service, this, i);
         } catch (...) {
             stop();
             throw;

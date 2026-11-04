@@ -16,6 +16,8 @@ Use this page to locate the implementation behind a claim, the run that tested i
 | What did the video model execute? | [LTX worker and model recipe](applications/thpu-runtime/ltx/README.md) | [Actual 17-frame clip and stage timings](optiplex-ltx-2026-11-04/README.md), [180-profile matrix checks](evidence/fabric180/ltx/benchmark.json). The published full clip used the eight-owner path. |
 | What ran on a desktop or in hardware? | [Windows launcher](applications/always-on-thpu/README.md), [RTL and functional references](../hardware/topogpu/README.md) | [OptiPlex deployment](optiplex-always-on-2026-11-04/README.md), [selection investigation](optiplex-selection-2026-11-04/README.md), [earlier Windows research and storage investigation](optiplex-2026-11-03/README.md), [hardware report](applications/vulkan/evidence/hardware.json). Synthesis, functional emulation and physical execution require different evidence. |
 
+**Shared native tile engine.** The [ABI and dispatch rules](applications/thpu-runtime/fabric180/STRUCTURED.md) and [matched native benchmark](evidence/shared-structured/benchmark.json) document reusable FP64 structured execution below the application layer. Distinguish the previous serial-adapter comparison from the three-worker C++/ASM comparison.
+
 ## 2. Verify archived claims without downloading model weights
 
 Run from the repository root. These scripts inspect the committed artifacts. A successful verification checks the saved evidence; a fresh performance replication requires the hardware and protocol in the corresponding report.

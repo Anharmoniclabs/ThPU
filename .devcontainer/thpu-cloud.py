@@ -86,6 +86,7 @@ def smoke(runtime, out, fabric):
     run(PY, gfx / "verify_texture.py", "--out", out / "texture", env=classic)
     if fabric == "180":
         run(PY, gfx / "verify_fabric180.py", "--out", out / "fabric180")
+        run(PY, SRC / "fabric180/test_structured.py", runtime / "rft/libthpu_structured_tiles.so")
         run(PY, SRC / "compute/graphics/verify.py",
             env={**classic, "THPU_GRAPHICS_LIGHT_LIB": str(runtime / "rft/libthpu_graphics_light.so")})
     run(PY, "-m", "unittest", "discover", "-s", SRC / "toeplitz", "-p", "test_backend.py")
@@ -129,7 +130,9 @@ def main():
     key.update((SRC / "blender/structured_light.py").read_bytes())
     if args.fabric == "180":
         key.update(b"fabric180-v1")
-        for extra in ("compute/graphics/build.py",
+        for extra in ("fabric180/structured.cpp", "fabric180/structured.h", "fabric180/build_structured.py",
+                      "fabric180/green_update_x86_64.S",
+                      "compute/graphics/build.py",
                       "compute/graphics/light.cpp", "compute/thpu_compute.h"):
             key.update((SRC / extra).read_bytes())
         for source in (SRC / "gfx/build.py",

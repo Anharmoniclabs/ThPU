@@ -28,6 +28,8 @@ Normal installation: `python3 .devcontainer/thpu-cloud.py start --fabric 180` bu
 * The 144 compute owners and 36 controllers continue to dispatch the supported raster workload. FFTW, NumPy, the small correction solve and the reference solvers run on the CPU. The structured pass reports zero tile ISA instructions. Native counters report actual FFT applications and preparations.
 * A free-grid solve, dense model weight matrix, irregular visibility query and arbitrary shader have different mathematical contracts. This hook accepts only its own defined lighting operator. Blender still evaluates the scene and the existing adapters retain their supported command sets. There is no operating-system-wide graphics driver in this change.
 
+The current horizontal structured stage delegates its returned products and edge correction to the [shared fabric ABI](../../fabric180/STRUCTURED.md). Parallel runs can prepare multiple worker-local spectra. The figures below describe the original measured integration.
+
 ## Results
 
 On the 336,611-triangle, 3840×2160 Limestone Falls HQ frame, 6,233,763 displayed RGB pixels changed when enabling the effect. The two implementations gave byte-identical final RGBA and identical camera depth. The structured route made 270 native Toeplitz applications (541 FFT executions, one preparation), corrected 1,060 interior horizontal edges across scanlines, and adjusted 16 edges in the 480×270 two-dimensional grid. Its 2D relative residual was 6.28e-15. The CPU control took 115 CG iterations and reached 9.94e-13.

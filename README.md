@@ -15,6 +15,8 @@ From the root of this checkout on a supported Linux Codespace:
 
 The startup installs and verifies the runtime, tests the matrix operators, starts the resident transform service, and renders a Blender camera frame. It leaves the large model workers parked. The 180 endpoints comprise 144 logical compute owners and 36 controllers sharing host CPU workers. [Runtime layout and reproduction](research/applications/thpu-runtime/fabric180/README.md)
 
+The [native structured tile ABI](research/applications/thpu-runtime/fabric180/STRUCTURED.md) accepts Toeplitz batches and supported Green–Gram solves from C, C++ or ASM callers.
+
 ## Find an implementation or measurement
 
 | If you want to… | Start here |
