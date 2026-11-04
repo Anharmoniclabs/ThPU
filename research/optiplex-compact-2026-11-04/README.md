@@ -18,6 +18,8 @@ The [read-only live profile](live-profile.json) observed a 20-token prefill for 
 
 The user's intended ThPU can be a native CPU execution engine; separate accelerator hardware is not a prerequisite for software speedups. The topology must earn its advantage through work scheduling, locality, packing, fusion and transfers. This result measures a SIMD/representation improvement to the ThPU engine, not a demonstrated topology advantage over optimized GGML.
 
-**Current state:** candidate built and operator-tested; installed frontend unchanged on resident-v2. A 32-token user reply was active, and permission to stop it for an end-to-end comparison remained pending. The reply was not cancelled. Full-model accuracy/timing comparison and deployment remain outstanding. The original reference runtimes and source are intact.
+**State at the original operator measurement:** candidate built and operator-tested; installed frontend unchanged on resident-v2. A 32-token user reply was active, and permission to stop it for an end-to-end comparison remained pending. The reply was not cancelled. Full-model accuracy/timing comparison and deployment remain outstanding. The original reference runtimes and source are intact.
 
 `python verify_evidence.py` checks source/artifact hashes, operand-test counts and all recorded zero-error operator comparisons without loading the model.
+
+The subsequent authorized [live-model comparison](../optiplex-compact-live-2026-11-04/README.md) records the completed model accuracy/timing test and final runtime choice. The original source hashes above are verified against their published commit when current documentation has advanced.

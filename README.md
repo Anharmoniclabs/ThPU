@@ -12,6 +12,8 @@ The separate [packed matrix backend](research/applications/thpu-runtime/llm300/m
 
 [ThPU Local Studio](research/applications/thpu-runtime/llm300/matrix/resident/README.md) adds a local chat/completion frontend and a persistent model worker. Windows sign-in startup loads the model; consecutive requests reuse its model, context allocation, tile workers and packed-weight cache. The checkpoint remains SSD-paged because it exceeds available RAM.
 
+The [native C++/AVX2 ThPU comparison](research/optiplex-compact-live-2026-11-04/README.md) checks four real 314B requests and 1,048,576 exact logits. Median request time was 472.401 s with the earlier ThPU runtime and 451.594 s with compact; the report separates matrix-kernel improvement from whole-request latency.
+
 The [research and application index](research/README.md) connects the original WARP/ThPU studies to runnable CPU-hosted heterogeneous applications. Start with the [stock OpenArena game](research/applications/openarena/AnharmonicLabs_ThPU_OpenArena.ipynb), the [four-tile Vulkan driver](research/applications/vulkan/AnharmonicLabs_ThPU_Vulkan.ipynb), or [Command-R 35B](research/applications/command-r/ThPU_CommandR_Heterogeneous_Inference.ipynb). For the scientific record, see [findings, including failed experiments](research/notes/FINDINGS.md), [original design and predecessor studies](research/heritage/README.md), [journal catalog](research/journals/README.md), [future goals](research/notes/PROJECT_DIRECTION.md), and [raw evidence and verification](research/archive_index/README.md).
 
 The original repository notes below describe the earlier experiments. The dated research index tracks the later software emulator and application builds.

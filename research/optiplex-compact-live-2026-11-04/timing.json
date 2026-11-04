@@ -1,0 +1,71 @@
+{
+  "trials": [
+    {
+      "index": 0,
+      "mode": "reference",
+      "native_generation_seconds": 480.730961517,
+      "request_wall_seconds": 480.76303696632385,
+      "first_eval_seconds": 353.69568575,
+      "second_eval_seconds": 127.033917767,
+      "matrix_callback_seconds": 28.035539424,
+      "worker_load_seconds": 0.915678606,
+      "observed_process_cpu_seconds": 207.45,
+      "observed_major_faults": 276163
+    },
+    {
+      "index": 1,
+      "mode": "compact",
+      "native_generation_seconds": 439.380420824,
+      "request_wall_seconds": 439.41405606269836,
+      "first_eval_seconds": 320.803122534,
+      "second_eval_seconds": 118.57536799,
+      "matrix_callback_seconds": 5.104285414,
+      "worker_load_seconds": 0.979693945,
+      "observed_process_cpu_seconds": 149.88,
+      "observed_major_faults": 273000
+    },
+    {
+      "index": 2,
+      "mode": "compact",
+      "native_generation_seconds": 463.736706982,
+      "request_wall_seconds": 463.774409532547,
+      "first_eval_seconds": 342.934993707,
+      "second_eval_seconds": 120.800483775,
+      "matrix_callback_seconds": 5.082988193,
+      "worker_load_seconds": 0.894440394,
+      "observed_process_cpu_seconds": 144.9,
+      "observed_major_faults": 277088
+    },
+    {
+      "index": 3,
+      "mode": "reference",
+      "native_generation_seconds": 463.999497409,
+      "request_wall_seconds": 464.03851675987244,
+      "first_eval_seconds": 337.993438228,
+      "second_eval_seconds": 126.003160681,
+      "matrix_callback_seconds": 28.283271966,
+      "worker_load_seconds": 0.999960494,
+      "observed_process_cpu_seconds": 202.58,
+      "observed_major_faults": 273937
+    }
+  ],
+  "medians": {
+    "reference": {
+      "native_generation_seconds": 472.365229463,
+      "request_wall_seconds": 472.40077686309814,
+      "first_eval_seconds": 345.844561989,
+      "second_eval_seconds": 126.518539224,
+      "matrix_callback_seconds": 28.159405695,
+      "worker_load_seconds": 0.95781955
+    },
+    "compact": {
+      "native_generation_seconds": 451.558563903,
+      "request_wall_seconds": 451.5942327976227,
+      "first_eval_seconds": 331.8690581205,
+      "second_eval_seconds": 119.6879258825,
+      "matrix_callback_seconds": 5.0936368035,
+      "worker_load_seconds": 0.9370671694999999
+    }
+  },
+  "observer_limit": "Process counters sampled every two seconds; last samples precede worker exit."
+}

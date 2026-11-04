@@ -1,0 +1,21 @@
+{
+  "archive": "ThPU-Grok314-compact-v1-linux-x86_64.tar.gz",
+  "bytes": 2838276,
+  "sha256": "e29f762fa27b32eb4f81376db03c5a5c3500af86a5205cd137fd694ec9835e6c",
+  "version": "thpu-grok314-compact-v1",
+  "platform": "Linux x86-64 AVX2/FMA",
+  "worker_sha256": "1c2897485e6b436b6039e13cd132e69dc00d7e77b740b99bd94ca85208ae9909",
+  "source_sha256": {
+    "bench.py": "3843224848eefaebed655c51b420490c260603f524419a948440b0d1be9e077c",
+    "build.py": "6cd271f4047eec3f901854ab2b871616669b9c82614a8c7d5033646e302778ca",
+    "isa_fast.cpp": "7a2fcd143ae274ad9c254d04dfbabb5bccc9778ec72cc0a66d6614f42a1efb90",
+    "isa_test.cpp": "00234a196552d61afbdcb0da8bca75f07ec97f4d3deed73b4c3f949f4bd1bc0f",
+    "live_compare.py": "64d24a3340b5ee9ff8471dcfd3eb996aa40d7b8faaa2f1aea40423f203f1f2e8",
+    "observe_compare.py": "81c5df5753f2b7eb2e525b5da81b3fce26945c54a056243e4d25b2cc6aa5a4a0",
+    "package.py": "3ac744209a3e8fc980eac1c1be90a7439fe6c15ba0e9c057f4f65028a37b95f2",
+    "packed_qmul.h": "946841de50b790e69d610e0711083704349436a5411ee16f13a86d18949d47a0",
+    "profile_live.py": "735105f821c2d6a60d6f5f09762df79380da9963491379a881b060c816600712",
+    "README.md": "3863c72ea173a935a1ea1044de5bc38d06fce8f36fa794153c4b208ce6c7206e"
+  },
+  "resident_entry_point_sha256": "3e2e392995d2db043d60dff15b6a73499eaeb7ae0c8dd5e1098edb2e2616a839"
+}

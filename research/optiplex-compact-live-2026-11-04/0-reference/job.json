@@ -1,0 +1,85 @@
+{
+  "id": "1c0b70de06d449a8a63aeda9ff0d6bfa",
+  "state": "completed",
+  "prompt": "Hello",
+  "text": " World!",
+  "created": 1793767940.2385342,
+  "events": [
+    {
+      "type": "started",
+      "id": "1c0b70de06d449a8a63aeda9ff0d6bfa",
+      "prompt_tokens": 2
+    },
+    {
+      "type": "token",
+      "id": "1c0b70de06d449a8a63aeda9ff0d6bfa",
+      "index": 0,
+      "token": 2528,
+      "eog": false,
+      "hex": "20576f726c64",
+      "eval_ns": 353695685750,
+      "matrix_tiles": [
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752
+      ],
+      "rope_tiles": [
+        3605010,
+        3609327,
+        3610423,
+        3607035
+      ],
+      "cache_bytes": 523763712,
+      "cache_hits": 0,
+      "cache_misses": 13
+    },
+    {
+      "type": "token",
+      "id": "1c0b70de06d449a8a63aeda9ff0d6bfa",
+      "index": 1,
+      "token": 130166,
+      "eog": false,
+      "hex": "21",
+      "eval_ns": 127033917767,
+      "matrix_tiles": [
+        151781376,
+        151781376,
+        151781376,
+        151781376,
+        151781376,
+        151781376,
+        151781376,
+        151781376
+      ],
+      "rope_tiles": [
+        3302832,
+        3301665,
+        3302610,
+        3301684
+      ],
+      "cache_bytes": 527302656,
+      "cache_hits": 4,
+      "cache_misses": 3
+    },
+    {
+      "type": "done",
+      "id": "1c0b70de06d449a8a63aeda9ff0d6bfa",
+      "tokens": 2,
+      "elapsed_ns": 480730961517,
+      "reason": "limit"
+    }
+  ],
+  "max_tokens": 2,
+  "worker_pid": 6583,
+  "worker_session": "a640dc9fa8f7482fb4f3d4884a53872c",
+  "prompt_tokens": 2,
+  "finished": 1793768421.0015712,
+  "reason": "limit",
+  "elapsed_ns": 480730961517,
+  "tokens": 2
+}

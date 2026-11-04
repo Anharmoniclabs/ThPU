@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-11-04T05:24:39.8193774Z",
+  "runtime": "thpu-grok314-compact-v1",
+  "state": "ready",
+  "worker_pid": 9182,
+  "server_pid": 9174,
+  "model_loads": 1,
+  "loaded_at": 1793769878.5909133,
+  "startup_link_present": true,
+  "startup_target_exists": true,
+  "startup_supervisor_arguments_match": true,
+  "supervisor_alive": true,
+  "supervisor_pid": 10408,
+  "supervisor_unchanged": true,
+  "graphics_dispatcher_preserved": true,
+  "graphics_dispatcher_pid": 13620,
+  "normal_windows_signin_observed": false,
+  "runtime_matches_comparison": true
+}
