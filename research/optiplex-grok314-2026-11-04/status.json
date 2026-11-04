@@ -1,0 +1,28 @@
+{
+  "state": "completed",
+  "started": 1793757947.5762959,
+  "runs": {
+    "thpu": {
+      "pid": 579,
+      "started": 1793757947.7632906,
+      "exit_code": 0,
+      "process_wall_seconds": 429.48452430199995,
+      "summary": {
+        "mode": "L",
+        "parameters": 315684820992,
+        "vocab": 131072,
+        "layers": 64,
+        "wall_ns": 424522842943,
+        "peak_rss_kib": 31821084
+      },
+      "text": " World!"
+    }
+  },
+  "backend": "CPU-emulated ThPU four-tile functional ISA",
+  "checkpoint_validation": "local SHA-256 download receipt plus size/mtime",
+  "mapping_policy": "GGUF demand paging",
+  "current": "thpu",
+  "heartbeat": 1793758375.230257,
+  "finished": 1793758377.2621164,
+  "total_seconds": 429.68582129478455
+}

@@ -16,7 +16,7 @@ function Convert-ToWslPath([string]$Path) {
 }
 $script = Convert-ToWslPath (Join-Path $PSScriptRoot 'run.py')
 if (-not $Runtime) {
-    $Runtime = & wsl.exe -d Ubuntu --exec python3 -c "from pathlib import Path; print(Path.home()/'.local/share/thpu-grok314-v2/runtime')"
+    $Runtime = & wsl.exe -d Ubuntu --exec python3 -c "from pathlib import Path; print(Path.home()/'.local/share/thpu-grok314-v3/runtime')"
     if ($LASTEXITCODE -ne 0) { throw 'Cannot locate the WSL user runtime' }
     $Runtime = $Runtime.Trim()
 }

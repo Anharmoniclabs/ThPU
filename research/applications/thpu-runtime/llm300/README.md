@@ -2,6 +2,8 @@
 
 This separate adapter ports the released four-tile functional ISA bridge to the real Grok-1 314B model. The existing Command-R 35B calibration stays pinned and unchanged. Grok's IQ2_XXS checkpoint occupies 83,943,910,400 bytes across nine GGUF shards. Weights remain outside Git.
 
+The [completed OptiPlex test](../../../optiplex-grok314-2026-11-04/README.md) generated ` World!` from `Hello` in 429.5 seconds, with complete Q/K coverage on all 64 layers and all four tiles. No full-model CPU baseline was run. The evidence includes full logit vectors and a verifier that does not load the model.
+
 **Execution boundary:** the ThPU functional ISA is emulated on the CPU. Its returned QMUL values supply the binary32 significand products for Q/K rotary position embeddings. This is neither an SSD-controller program nor physical GPU execution. CPU llama.cpp still performs embedding lookup, expert selection, expert/dense matrix operations, attention, normalization, activation functions, and token selection. The host also computes trigonometric coefficients and reconstructs/rounds the tile limb products.
 
 Grok uses 64 layers, 48 query heads, eight key heads, 128 values per head, NeoX half-head pairing, and a frequency base of 10,000. Eight experts exist per layer; two are selected per token. The bridge rejects other rotation layouts, scaled angles, frequency-factor tensors, and unsupported types. Each decode step must account for 3,072 Q pairs and 512 K pairs per layer per input token. Head `h` uses tile `h % 4`; the host executes these four tile addresses serially.
@@ -43,6 +45,8 @@ The pinned 2024 GGUF stores expert matrices individually. Current llama.cpp expe
 `run.py` verifies full checkpoint SHA-256 hashes by default. `--verified-download` instead reuses trusted local download/conversion receipts after checking their revision, expected hashes, file sizes, and exact modification times. The Windows launcher uses those receipts by default; `-FullVerify` forces another full scan. Receipt reuse is for the task-owned local files, not an authenticity check on a receipt supplied by an untrusted party. Runtime binary hashes are always verified. The runner sets the library search path for its child only, so the transitive GGML CPU library resolves independently of the working directory.
 
 Only one model session runs at a time. Outputs are `status.json`, `metadata.json`, per-run `generation.txt`, `runner.log`, `summary.json`, `steps.tsv`, `coverage.tsv`, and complete `scores.f32` logit vectors. Optional comparison uses the first shared prompt vector; it does not compare later free-generation positions after a token divergence. A completed fault control must change the logits. The owner requested omitting the full-model CPU comparison for the OptiPlex run.
+
+Version 3 uses `demand_mmap.c` for the model child only. The pinned loader normally sets Linux `MAP_POPULATE` and issues `WILLNEED` advice for entire GGUF files. That caused lengthy eager loading of an 84 GB checkpoint into a 32 GiB WSL memory budget. This library removes those optional eager-read hints for tracked `.gguf` mappings, preserving protection flags, data, and other advice. Inference then faults in the weights it actually touches. It does not change Windows or WSL configuration. `demand_mmap_test.c` checks both mapping APIs, preserved bytes, error forwarding, and unmapping. Model setup time with this policy does not include the later demand reads during generation.
 
 ## Build and operator validation
 

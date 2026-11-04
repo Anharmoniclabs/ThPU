@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -39,10 +40,14 @@ def main():
           '-l:libllama.so.0','-l:libggml.so.0','-l:libggml-base.so.0','-l:libggml-cpu.so.0']
     for name,source in [('generate','generate.cpp'),('operator-test','operator_test.cpp')]:
         subprocess.run([*common,str(ROOT/source),*link,'-o',str(runtime/name)],check=True)
+    subprocess.run(['gcc','-shared','-fPIC','-O2',str(ROOT/'demand_mmap.c'),'-ldl','-pthread',
+                    '-o',str(runtime/'lib/libthpu_demand_mmap.so')],check=True)
+    subprocess.run(['gcc','-O2',str(ROOT/'demand_mmap_test.c'),'-o',str(runtime/'demand-test')],check=True)
     report={'upstream_archive_sha256':ARCHIVE_SHA,'files':{p.relative_to(runtime).as_posix():digest(p)
             for p in runtime.rglob('*') if p.is_file()}}
     (runtime/'build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(runtime,flush=True)
     subprocess.run([runtime/'operator-test'],check=True)
+    subprocess.run([runtime/'demand-test'],env=dict(os.environ,LD_PRELOAD=str(runtime/'lib/libthpu_demand_mmap.so')),check=True)
 
 if __name__=='__main__': main()

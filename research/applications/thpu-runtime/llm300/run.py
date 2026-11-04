@@ -111,6 +111,11 @@ def main():
             env=dict(os.environ)
             # libggml's CPU dependency is transitive; RUNPATH on generate alone is insufficient.
             env['LD_LIBRARY_PATH']=str(runtime/'lib')
+            demand=runtime/'lib/libthpu_demand_mmap.so'
+            if demand.exists():
+                env['LD_PRELOAD']=str(demand)
+                env['THPU_DEMAND_TRACE']='1'
+            status['mapping_policy']='GGUF demand paging' if demand.exists() else 'upstream eager prefetch'
             env.pop('THPU_TEST_ZERO_TILE',None)
             if label=='fault-tile0': env['THPU_TEST_ZERO_TILE']='0'
             tokens=1 if label=='fault-tile0' else args.new_tokens

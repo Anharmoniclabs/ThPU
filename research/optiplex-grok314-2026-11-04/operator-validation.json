@@ -25,5 +25,5 @@
   "fault_exit_code": 0,
   "restored_archive_operator_test_exit_code": 0,
   "full_model_cpu_comparison": "omitted at user request",
-  "full_model_generation": "pending checkpoint download"
+  "full_model_generation": "completed; see status.json and thpu/"
 }

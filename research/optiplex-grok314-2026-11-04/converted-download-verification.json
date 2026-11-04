@@ -1,0 +1,78 @@
+{
+  "state": "verified",
+  "revision": "d4359f592cfb45165813558f2cb33ca042ae9403",
+  "files": [
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00001-of-00010.gguf",
+      "bytes": 8510599360,
+      "sha256": "118e57be402a3eed896d9cf569180981f07160613b7256a3766ec9ed87b9b821",
+      "verified": true,
+      "mtime_ns": 1793756519290637500
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00002-of-00010.gguf",
+      "bytes": 8417383584,
+      "sha256": "d015ef8f490c2cb8a4885b0b3015e2359cb7b461db0f0d11d910928bee55e612",
+      "verified": true,
+      "mtime_ns": 1793756589844489800
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00003-of-00010.gguf",
+      "bytes": 8563069696,
+      "sha256": "c78b9b6528c051f76d14352495f411666ae874d2fc92b28760c4c0c1d43dff63",
+      "verified": true,
+      "mtime_ns": 1793756664268284300
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00004-of-00010.gguf",
+      "bytes": 8190891232,
+      "sha256": "a1f9ad01a75a2b62cbe2a0f9c0fffa369eca205e033210ee992f2744d1d6d26f",
+      "verified": true,
+      "mtime_ns": 1793756739204708700
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00005-of-00010.gguf",
+      "bytes": 8563069696,
+      "sha256": "5acccad4e380245b7060f5e0d0e314bbc6dddac3b66c35fd8ed42782d84d883c",
+      "verified": true,
+      "mtime_ns": 1793757130326905500
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00006-of-00010.gguf",
+      "bytes": 8190891232,
+      "sha256": "18f9f4db1d9fb0309d22515c76defaec92bf70261793b792768ff131dcaf9817",
+      "verified": true,
+      "mtime_ns": 1793757196217760500
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00007-of-00010.gguf",
+      "bytes": 8563069696,
+      "sha256": "af8a38ab958e24b92fa243a74c0631c69b235304677e15f89563ce78b00e1cfc",
+      "verified": true,
+      "mtime_ns": 1793757263181498300
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00008-of-00010.gguf",
+      "bytes": 8190891232,
+      "sha256": "848c57fe7a601ee0eada09d67de4a453523cf785fdab5e1ee4b92f811120503f",
+      "verified": true,
+      "mtime_ns": 1793757328689352400
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00009-of-00010.gguf",
+      "bytes": 8563069696,
+      "sha256": "42fc6bde69f139e34fd8ba6173ee6e139642b79bb24c075893792c2b1efb3767",
+      "verified": true,
+      "mtime_ns": 1793757395506692600
+    },
+    {
+      "path": "grok-1-grouped-IQ2_XXS-00010-of-00010.gguf",
+      "bytes": 8190891232,
+      "sha256": "0fcae1a8ce47e5d13a49637df40e3a56355b3c1b2461c4718883018f6f4044ed",
+      "verified": true,
+      "mtime_ns": 1793757462574838600
+    }
+  ],
+  "finished": 1793757482.2268603,
+  "total_bytes": 83943826656
+}

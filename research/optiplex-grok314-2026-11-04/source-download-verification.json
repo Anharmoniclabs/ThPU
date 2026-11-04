@@ -1,0 +1,76 @@
+{
+  "state": "verified",
+  "revision": "d4359f592cfb45165813558f2cb33ca042ae9403",
+  "total_bytes": 83943910400,
+  "started": 1793754098.9935114,
+  "files": [
+    {
+      "path": "grok-1-IQ2_XXS-00001-of-00009.gguf",
+      "bytes": 10734246592,
+      "sha256": "a56a0d653f7d03f597f81f6e6db7d7a7f07f6d5ac35bb663e4d217cc688e8cdb",
+      "verified": true,
+      "mtime_ns": 1793754224064266500
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00003-of-00009.gguf",
+      "bytes": 9440148384,
+      "sha256": "5f4d111f19359b791e7b632ee49ef957d7ee20ffaffb1a45b93047a8135ab25b",
+      "verified": true,
+      "mtime_ns": 1793754534749205500
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00002-of-00009.gguf",
+      "bytes": 9601760064,
+      "sha256": "7d2fe30c41fab881f40afec20dbb6d9038e9636e512c8ed7e6234f62817724fa",
+      "verified": true,
+      "mtime_ns": 1793754555524727900
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00004-of-00009.gguf",
+      "bytes": 9112796032,
+      "sha256": "8c45e332298b2d062ed402375c98d5e2791dda06979fb122e0812e83fd3344b7",
+      "verified": true,
+      "mtime_ns": 1793754752328847200
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00005-of-00009.gguf",
+      "bytes": 9488513952,
+      "sha256": "acec7a7cc03ef496814aba2a3a7e533beae3f165f5bdc5d204b67bfe5f0c1d93",
+      "verified": true,
+      "mtime_ns": 1793755013784047800
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00006-of-00009.gguf",
+      "bytes": 9488513952,
+      "sha256": "93a081a8683a366e5c9243c59063c1496d312c41dafd1adb38be7826e67f8485",
+      "verified": true,
+      "mtime_ns": 1793755278611478300
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00007-of-00009.gguf",
+      "bytes": 9323658144,
+      "sha256": "6a3f228e263a43ebcaf012bb70fba805a4ee15c75bfc1ce67a8fae04be057eb7",
+      "verified": true,
+      "mtime_ns": 1793755282408560600
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00008-of-00009.gguf",
+      "bytes": 9229286304,
+      "sha256": "7823d78086715ecd3f08990d251b455dd478bd3bfbd510dd9a3b16f4013ecb10",
+      "verified": true,
+      "mtime_ns": 1793755540256067300
+    },
+    {
+      "path": "grok-1-IQ2_XXS-00009-of-00009.gguf",
+      "bytes": 7524986976,
+      "sha256": "a4dd3b28646e5385619c8119b7ab0195a331c1b8692635721a4089f365bcf085",
+      "verified": true,
+      "mtime_ns": 1793755814899135600
+    }
+  ],
+  "transfers": {},
+  "heartbeat": 1793755812.851645,
+  "finished": 1793755835.3281262,
+  "stat_snapshot_note": "Task-owned checkpoint: native download SHA-256 checks already passed; no intervening writes were made. Size/mtime snapshot added for WSL reuse.",
+  "stat_snapshot_time": 1793756152.78101
+}
