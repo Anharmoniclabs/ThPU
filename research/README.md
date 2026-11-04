@@ -1,5 +1,7 @@
 # ThPU research and applications
 
+Start with the [claim-to-evidence guide](AUDIT.md) for current structured lighting, the 180-endpoint runtime, large-model and video results, and archived verification commands. The application catalog below also covers earlier four-tile deployments.
+
 AnharmonicLabs is developing a CPU-hosted, software-defined accelerator. Applications can submit work to addressed tile instances, consume their results, and leave other operations with the host. The stock OpenArena test uses a native instruction emulator. The Vulkan and Command-R studies retain the earlier Verilator-backed implementation. The physical design is a separate optional research track.
 
 ## Graphics and language runtime
