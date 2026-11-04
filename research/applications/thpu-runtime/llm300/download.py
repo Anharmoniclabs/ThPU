@@ -8,7 +8,7 @@ import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 import threading
-from locking import acquire
+from locking import acquire,atomic_json,atomic_replace
 
 MANIFEST=Path(__file__).with_name('checkpoint.json')
 def digest(path):
@@ -45,9 +45,7 @@ def main():
     lock=threading.RLock()
     def save():
         with lock:
-            temp=root/'download-status.tmp'
-            temp.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-            temp.replace(root/'download-status.json')
+            atomic_json(root/'download-status.json',report)
     save()
     def transfer(row):
             name=PurePosixPath(row['path']).name
@@ -70,12 +68,13 @@ def main():
                 if process.returncode: raise RuntimeError(f'curl failed ({process.returncode}); inspect download.log')
                 if partial.stat().st_size!=row['bytes'] or digest(partial)!=row['sha256']:
                     raise ValueError(f'Checkpoint verification failed: {name}')
-                partial.replace(final)
+                atomic_replace(partial,final)
             elif final.stat().st_size!=row['bytes'] or digest(final)!=row['sha256']:
                 raise ValueError(f'Existing checkpoint verification failed: {name}')
             with lock:
                 report['transfers'].pop(name,None)
-                report['files'].append({'path':name,'bytes':row['bytes'],'sha256':row['sha256'],'verified':True})
+                report['files'].append({'path':name,'bytes':row['bytes'],'sha256':row['sha256'],'verified':True,
+                                        'mtime_ns':final.stat().st_mtime_ns})
                 save()
     try:
         with ThreadPoolExecutor(max_workers=args.workers) as pool:

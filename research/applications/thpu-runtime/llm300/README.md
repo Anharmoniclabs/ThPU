@@ -32,12 +32,17 @@ Download/resume into a dedicated ordinary data directory. This does not modify d
 
 ```powershell
 python download.py --directory E:\AI-Models\GGUF\LLM\ThPU-Grok-1-314B-IQ2_XXS --workers 4
+python convert_experts.py --source E:\AI-Models\GGUF\LLM\ThPU-Grok-1-314B-IQ2_XXS --out E:\AI-Models\GGUF\LLM\ThPU-Grok-1-314B-IQ2_XXS-modern --verified-download
 .\Run-Grok314.ps1 -Prompt 'The meaning of life is' -NewTokens 2
 ```
 
 `Run-Grok314.ps1` calls WSL Ubuntu with argument arrays. Its defaults point to the versioned local build and E: checkpoint. It does not restart WSL, alter its memory settings, or stop the graphics dispatcher. Each run uses a fresh result directory and records the prompt locally. Default compute uses three CPU threads. Increase `-NewTokens` for a longer completion after reviewing the first run's latency. `-Compare` runs a normal tile completion, a CPU control, and a separate one-token tile-0 perturbation control.
 
-`run.py` verifies every checkpoint SHA-256 before execution, verifies its runtime hashes, and enforces one model session at a time. Outputs are `status.json`, `metadata.json`, per-run `generation.txt`, `runner.log`, `summary.json`, `steps.tsv`, `coverage.tsv`, and complete `scores.f32` logit vectors. Its comparison uses the first shared prompt vector; it does not compare later free-generation positions after a token divergence. A completed fault control must change the logits.
+The pinned 2024 GGUF stores expert matrices individually. Current llama.cpp expects three-dimensional grouped expert tensors. `convert_experts.py` writes a separate, lossless copy: it concatenates the eight expert payloads in index order and changes their descriptors, without dequantizing or requantizing. It preserves the original shards, checks every written shard against the copied-byte digest, and records all tensor payload hashes. Plan for approximately **168 GB** to retain both copies. Windows Python performs this copy directly on E: to avoid slow WSL file transfers. Use `--converted` with `run.py` for the new directory; the PowerShell launcher detects its conversion receipt automatically.
+
+`run.py` verifies full checkpoint SHA-256 hashes by default. `--verified-download` instead reuses trusted local download/conversion receipts after checking their revision, expected hashes, file sizes, and exact modification times. The Windows launcher uses those receipts by default; `-FullVerify` forces another full scan. Receipt reuse is for the task-owned local files, not an authenticity check on a receipt supplied by an untrusted party. Runtime binary hashes are always verified. The runner sets the library search path for its child only, so the transitive GGML CPU library resolves independently of the working directory.
+
+Only one model session runs at a time. Outputs are `status.json`, `metadata.json`, per-run `generation.txt`, `runner.log`, `summary.json`, `steps.tsv`, `coverage.tsv`, and complete `scores.f32` logit vectors. Optional comparison uses the first shared prompt vector; it does not compare later free-generation positions after a token divergence. A completed fault control must change the logits. The owner requested omitting the full-model CPU comparison for the OptiPlex run.
 
 ## Build and operator validation
 

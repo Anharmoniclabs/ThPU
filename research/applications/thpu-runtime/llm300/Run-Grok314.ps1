@@ -2,10 +2,11 @@ param(
     [ValidateNotNullOrEmpty()][string]$Prompt = 'The meaning of life is',
     [ValidateRange(1,256)][int]$NewTokens = 2,
     [ValidateRange(1,4)][int]$Threads = 3,
-    [string]$ModelDirectory = 'E:\AI-Models\GGUF\LLM\ThPU-Grok-1-314B-IQ2_XXS',
+    [string]$ModelDirectory = 'E:\AI-Models\GGUF\LLM\ThPU-Grok-1-314B-IQ2_XXS-modern',
     [string]$Runtime = '',
     [string]$Results = 'E:\AI-Models\GGUF\LLM\ThPU-Grok-1-results',
-    [switch]$Compare
+    [switch]$Compare,
+    [switch]$FullVerify
 )
 $ErrorActionPreference = 'Stop'
 function Convert-ToWslPath([string]$Path) {
@@ -25,6 +26,8 @@ $promptData = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($Prompt))
 $arguments = @('-d','Ubuntu','--exec','python3','-B',$script,'--directory',$models,'--runtime',$Runtime,
                '--out',$result,'--prompt-base64',$promptData,'--new-tokens',"$NewTokens",'--threads',"$Threads")
 if ($Compare) { $arguments += '--compare' }
+if (-not $FullVerify) { $arguments += '--verified-download' }
+if (Test-Path -LiteralPath (Join-Path $ModelDirectory 'conversion.json')) { $arguments += '--converted' }
 & wsl.exe @arguments
 if ($LASTEXITCODE -ne 0) { throw "Grok run failed. Evidence: $result" }
 Write-Output "Evidence: $result"

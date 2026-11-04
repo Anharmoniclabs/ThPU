@@ -5,7 +5,7 @@ import struct
 
 FORMATS = {0:'B',1:'b',2:'H',3:'h',4:'I',5:'i',6:'f',7:'?',10:'Q',11:'q',12:'d'}
 
-def inspect(path):
+def inspect(path,include_tensors=False):
     with open(path,'rb') as f:
         def number(fmt):
             return struct.unpack('<'+fmt,f.read(struct.calcsize('<'+fmt)))[0]
@@ -29,7 +29,17 @@ def inspect(path):
         for _ in range(count):
             key=string()
             meta[key]=value(number('I'))
-        return {'version':version,'tensors_in_shard':tensors,'metadata':meta,'header_bytes':f.tell()}
+        result={'version':version,'tensors_in_shard':tensors,'metadata':meta,'header_bytes':f.tell()}
+        if include_tensors:
+            result['tensors']=[]
+            for _ in range(tensors):
+                name=string(); dimensions=number('I')
+                shape=[number('Q') for _ in range(dimensions)]
+                kind=number('I'); offset=number('Q')
+                result['tensors'].append({'name':name,'shape':shape,'type':kind,'offset':offset})
+            alignment=meta.get('general.alignment',32)
+            result['data_offset']=(f.tell()+alignment-1)//alignment*alignment
+        return result
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -10,20 +10,29 @@ import platform
 import subprocess
 import time
 from inspect_gguf import inspect
-from locking import acquire
+from locking import acquire,atomic_json
 
 ROOT=Path(__file__).resolve().parent
 
 def digest(path):
     with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 
-def verify(directory):
+def verify(directory,use_download_receipt=False,converted=False):
     manifest=json.loads((ROOT/'checkpoint.json').read_text(encoding='utf-8-sig'))
+    if converted:
+        conversion=json.loads((directory/'conversion.json').read_text())
+        if conversion['source_manifest']!=manifest or conversion.get('state')!='verified':
+            raise ValueError('Conversion is not verified against the pinned source checkpoint')
+        manifest=conversion['checkpoint']
     if json.loads((directory/'checkpoint.json').read_text(encoding='utf-8-sig'))!=manifest:
         raise ValueError('Checkpoint manifest mismatch')
     receipt=directory/'download-status.json'
-    if receipt.exists() and json.loads(receipt.read_text()).get('state')!='verified':
+    saved=json.loads(receipt.read_text()) if receipt.exists() else {}
+    if receipt.exists() and saved.get('state')!='verified':
         raise ValueError('Checkpoint download has not completed verification')
+    cached={r['path']:r for r in saved.get('files',[])}
+    if use_download_receipt and (saved.get('state')!='verified' or saved.get('revision')!=manifest['revision']):
+        raise ValueError('No completed download receipt for this revision')
     for row in manifest['files']:
         path=directory/PurePosixPath(row['path']).name
         if not path.is_file() or path.stat().st_size!=row['bytes']:
@@ -31,7 +40,12 @@ def verify(directory):
     for row in manifest['files']:
         path=directory/PurePosixPath(row['path']).name
         print('Verifying '+path.name,flush=True)
-        if path.stat().st_size!=row['bytes'] or digest(path)!=row['sha256']:
+        cached_row=cached.get(path.name,{})
+        if use_download_receipt:
+            if (not cached_row.get('verified') or cached_row.get('sha256')!=row['sha256'] or
+                cached_row.get('bytes')!=row['bytes'] or cached_row.get('mtime_ns')!=path.stat().st_mtime_ns):
+                raise ValueError('Download receipt does not match current file: '+path.name)
+        elif path.stat().st_size!=row['bytes'] or digest(path)!=row['sha256']:
             raise ValueError('Checkpoint verification failed: '+path.name)
     first=directory/PurePosixPath(manifest['files'][0]['path']).name
     meta=inspect(first)
@@ -66,6 +80,8 @@ def main():
     ap.add_argument('--threads',type=int,default=3)
     ap.add_argument('--mode',choices=['L','A'],default='L')
     ap.add_argument('--compare',action='store_true',help='Also run CPU and tile-0 fault controls')
+    ap.add_argument('--verified-download',action='store_true',help='Reuse trusted local download SHA-256 receipts when size and modification time match')
+    ap.add_argument('--converted',action='store_true',help='Use the lossless legacy-expert conversion in this directory')
     args=ap.parse_args()
     if args.prompt_base64 is not None:
         args.prompt=base64.b64decode(args.prompt_base64,validate=True).decode('utf-8')
@@ -80,20 +96,21 @@ def main():
         if digest(runtime/name)!=sha: raise ValueError('Runtime checksum mismatch: '+name)
     args.out=args.out.resolve(); args.out.mkdir(parents=True,exist_ok=False)
     started=time.time()
-    status={'state':'verifying','started':started,'runs':{},'backend':'CPU-emulated ThPU four-tile functional ISA'}
+    status={'state':'verifying','started':started,'runs':{},'backend':'CPU-emulated ThPU four-tile functional ISA',
+            'checkpoint_validation':'local SHA-256 download receipt plus size/mtime' if args.verified_download else 'full SHA-256 scan'}
     def save():
-        temp=args.out/'status.tmp'
-        temp.write_text(json.dumps(status,indent=2)+'\n')
-        temp.replace(args.out/'status.json')
+        atomic_json(args.out/'status.json',status)
     save()
     try:
-        model,metadata=verify(args.directory.resolve())
+        model,metadata=verify(args.directory.resolve(),args.verified_download,args.converted)
         (args.out/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
         (args.out/'prompt.txt').write_text(args.prompt,encoding='utf-8')
         modes=[('thpu','L'),('cpu','A'),('fault-tile0','L')] if args.compare else [('thpu' if args.mode=='L' else 'cpu',args.mode)]
         for label,mode in modes:
             folder=args.out/label; folder.mkdir()
             env=dict(os.environ)
+            # libggml's CPU dependency is transitive; RUNPATH on generate alone is insufficient.
+            env['LD_LIBRARY_PATH']=str(runtime/'lib')
             env.pop('THPU_TEST_ZERO_TILE',None)
             if label=='fault-tile0': env['THPU_TEST_ZERO_TILE']='0'
             tokens=1 if label=='fault-tile0' else args.new_tokens
