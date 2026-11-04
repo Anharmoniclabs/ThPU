@@ -1,0 +1,50 @@
+[
+  {
+    "attempt": "optiplex-matrix-live-v1",
+    "status": {
+      "state": "failed",
+      "started": 1793760494.698201,
+      "runs": {
+        "thpu": {
+          "pid": 414,
+          "started": 1793760494.8526638,
+          "exit_code": 1,
+          "process_wall_seconds": 2.0190568710000036
+        }
+      },
+      "backend": "CPU-emulated ThPU four-tile functional ISA",
+      "checkpoint_validation": "local SHA-256 download receipt plus size/mtime",
+      "mapping_policy": "GGUF demand paging",
+      "current": "thpu",
+      "heartbeat": 1793760494.856479,
+      "error": "thpu exited 1; inspect $MODEL_ROOT/ThPU-Grok-1-results/optiplex-matrix-live-v1/thpu/runner.log",
+      "finished": 1793760496.8769755
+    },
+    "runner_log": "THPU_DEMAND_MAP bytes=8510599360\nTHPU_DEMAND_MAP bytes=8417383584\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nLOAD 0%\nLOAD 10%\nLOAD 20%\nLOAD 30%\nLOAD 40%\nLOAD 50%\nLOAD 60%\nLOAD 70%\nLOAD 80%\nLOAD 90%\nLOAD 100%\nMODEL params=315684820992 layers=64 vocab=131072 prompt_tokens=2 load_ns=669514756\ngraph_compute: ggml_backend_sched_graph_compute_async failed with error -1\nprocess_ubatch: failed to compute graph, compute status: -1\ndecode: removing memory module entries for seq_id = 0, pos = [0, +inf)\nllama_decode: failed to decode, ret = -3\nERROR llama_decode failed.\n",
+    "interpretation": "Stopped before token generation: copied weight names were not recognized. v2 added diagnostics; v3 canonicalizes names and keys its immutable cache by tensor identity."
+  },
+  {
+    "attempt": "optiplex-matrix-live-v2",
+    "status": {
+      "state": "failed",
+      "started": 1793760573.4607222,
+      "runs": {
+        "thpu": {
+          "pid": 434,
+          "started": 1793760573.622115,
+          "exit_code": 1,
+          "process_wall_seconds": 2.0166665499999965
+        }
+      },
+      "backend": "CPU-emulated ThPU four-tile functional ISA",
+      "checkpoint_validation": "local SHA-256 download receipt plus size/mtime",
+      "mapping_policy": "GGUF demand paging",
+      "current": "thpu",
+      "heartbeat": 1793760573.6261714,
+      "error": "thpu exited 1; inspect $MODEL_ROOT/ThPU-Grok-1-results/optiplex-matrix-live-v2/thpu/runner.log",
+      "finished": 1793760575.6444767
+    },
+    "runner_log": "THPU_DEMAND_MAP bytes=8510599360\nTHPU_DEMAND_MAP bytes=8417383584\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nTHPU_DEMAND_MAP bytes=8563069696\nTHPU_DEMAND_MAP bytes=8190891232\nLOAD 0%\nLOAD 10%\nLOAD 20%\nLOAD 30%\nLOAD 40%\nLOAD 50%\nLOAD 60%\nLOAD 70%\nLOAD 80%\nLOAD 90%\nLOAD 100%\nMODEL params=315684820992 layers=64 vocab=131072 prompt_tokens=2 load_ns=498139229\nUNSUPPORTED op=MUL_MAT name=Vcur-0 weight=ThPU#blk.0.attn_v.weight#0 dims=1024,2,1 type=f32\ngraph_compute: ggml_backend_sched_graph_compute_async failed with error -1\nprocess_ubatch: failed to compute graph, compute status: -1\ndecode: removing memory module entries for seq_id = 0, pos = [0, +inf)\nllama_decode: failed to decode, ret = -3\nERROR llama_decode failed.\n",
+    "interpretation": "Stopped before token generation: copied weight names were not recognized. v2 added diagnostics; v3 canonicalizes names and keys its immutable cache by tensor identity."
+  }
+]

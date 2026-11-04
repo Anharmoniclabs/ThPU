@@ -1,0 +1,45 @@
+{
+  "generation": " World!",
+  "parameters": 315684820992,
+  "process_seconds": 471.595487956,
+  "peak_rss_gib": 30.297386169433594,
+  "matrix_operators": 8,
+  "matrix_qmuls_per_tile": [
+    455344128,
+    455344128,
+    455344128,
+    455344128,
+    455344128,
+    455344128,
+    455344128,
+    455344128
+  ],
+  "matrix_callback_seconds": 27.825443701,
+  "cache_hits": 4,
+  "cache_misses": 16,
+  "cache_evictions": 6,
+  "max_cache_bytes": 527302656,
+  "logit_comparison_to_archived_rope_only": [
+    {
+      "step": 0,
+      "matching_input_history": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "different_values": 0,
+      "same_argmax": true
+    },
+    {
+      "step": 1,
+      "matching_input_history": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "different_values": 0,
+      "same_argmax": true
+    }
+  ],
+  "full_model_cpu_baseline": false,
+  "audited_live_matrix_values": 433152,
+  "live_matrix_different_values": 0,
+  "live_native_operator_audit_seconds": 0.125730428,
+  "timing_comparison": "Historical reference only; cache, paging and run order were not controlled. No speedup claim."
+}

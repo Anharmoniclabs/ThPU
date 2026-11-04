@@ -4,6 +4,8 @@ This separate adapter ports the released four-tile functional ISA bridge to the 
 
 The [completed OptiPlex test](../../../optiplex-grok314-2026-11-04/README.md) generated ` World!` from `Hello` in 429.5 seconds, with complete Q/K coverage on all 64 layers and all four tiles. No full-model CPU baseline was run. The evidence includes full logit vectors and a verifier that does not load the model.
 
+The opt-in [packed matrix extension](matrix/README.md) adds layer-zero value projection and selected expert gate/up/down matrix products, persistent workers and a bounded weight cache. It has its own versioned runtime and launcher. This parent launcher retains the original rotation-only scope.
+
 **Execution boundary:** the ThPU functional ISA is emulated on the CPU. Its returned QMUL values supply the binary32 significand products for Q/K rotary position embeddings. This is neither an SSD-controller program nor physical GPU execution. CPU llama.cpp still performs embedding lookup, expert selection, expert/dense matrix operations, attention, normalization, activation functions, and token selection. The host also computes trigonometric coefficients and reconstructs/rounds the tile limb products.
 
 Grok uses 64 layers, 48 query heads, eight key heads, 128 values per head, NeoX half-head pairing, and a frequency base of 10,000. Eight experts exist per layer; two are selected per token. The bridge rejects other rotation layouts, scaled angles, frequency-factor tensors, and unsupported types. Each decode step must account for 3,072 Q pairs and 512 K pairs per layer per input token. Head `h` uses tile `h % 4`; the host executes these four tile addresses serially.

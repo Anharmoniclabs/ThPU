@@ -1,0 +1,9 @@
+{
+  "logical_matrix_tiles": 8,
+  "matrix_workers": 3,
+  "expert_layers": 1,
+  "value_projection": "blk.0.attn_v.weight",
+  "cache_limit_mib": 512,
+  "backend": "CPU functional ISA; eight matrix addresses use two independent four-address fabrics",
+  "full_model_cpu_baseline": false
+}

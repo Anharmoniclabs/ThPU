@@ -1,0 +1,83 @@
+{
+  "commit": "b05af7414d4c50a5cb6c8a38ddcd3a4b1212ab85",
+  "platform": "Linux x86_64",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "scope": "Serial single-operator fixture compared against native GGML CPU RoPE",
+  "positions": [
+    0,
+    1,
+    7,
+    4095,
+    8191
+  ],
+  "head_dimension": 128,
+  "query_heads": 48,
+  "key_heads": 8,
+  "mt19937_seed": 314,
+  "runs": [
+    {
+      "logical_tiles": 4,
+      "zero_tile": null,
+      "compared_f32": 35840,
+      "different_bits": 0,
+      "max_abs_error": 0,
+      "tile_instructions": [
+        220237,
+        220210,
+        220148,
+        220371
+      ],
+      "outside_fault_lane": 0
+    },
+    {
+      "logical_tiles": 4,
+      "zero_tile": 3,
+      "compared_f32": 35840,
+      "different_bits": 8960,
+      "max_abs_error": 745.346252441,
+      "tile_instructions": [
+        220237,
+        220210,
+        220148,
+        220371
+      ],
+      "outside_fault_lane": 0
+    },
+    {
+      "logical_tiles": 8,
+      "zero_tile": null,
+      "compared_f32": 35840,
+      "different_bits": 0,
+      "max_abs_error": 0,
+      "tile_instructions": [
+        110171,
+        110035,
+        110038,
+        110111,
+        110066,
+        110175,
+        110110,
+        110260
+      ],
+      "outside_fault_lane": 0
+    },
+    {
+      "logical_tiles": 8,
+      "zero_tile": 7,
+      "compared_f32": 35840,
+      "different_bits": 4480,
+      "max_abs_error": 745.346252441,
+      "tile_instructions": [
+        110171,
+        110035,
+        110038,
+        110111,
+        110066,
+        110175,
+        110110,
+        110260
+      ],
+      "outside_fault_lane": 0
+    }
+  ]
+}

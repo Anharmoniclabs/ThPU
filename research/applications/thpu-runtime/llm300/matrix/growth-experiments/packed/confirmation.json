@@ -1,0 +1,87 @@
+{
+  "oracle": "pinned GGML Q4_K x Q8_K single-thread row dots",
+  "oracle_ms_median_5": 0.265566,
+  "rows": 1024,
+  "width": 6144,
+  "samples": [
+    {
+      "tiles": 4,
+      "workers": 1,
+      "median_ms": 38.965052,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 1572864,
+      "fault_changed_rows": 256
+    },
+    {
+      "tiles": 4,
+      "workers": 2,
+      "median_ms": 30.076055,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 1572864,
+      "fault_changed_rows": 256
+    },
+    {
+      "tiles": 4,
+      "workers": 3,
+      "median_ms": 29.358543,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 1572864,
+      "fault_changed_rows": 256
+    },
+    {
+      "tiles": 4,
+      "workers": 4,
+      "median_ms": 19.911059,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 1572864,
+      "fault_changed_rows": 256
+    },
+    {
+      "tiles": 8,
+      "workers": 1,
+      "median_ms": 40.906042,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 786432,
+      "fault_changed_rows": 128
+    },
+    {
+      "tiles": 8,
+      "workers": 2,
+      "median_ms": 28.35905,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 786432,
+      "fault_changed_rows": 128
+    },
+    {
+      "tiles": 8,
+      "workers": 3,
+      "median_ms": 23.306392,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 786432,
+      "fault_changed_rows": 128
+    },
+    {
+      "tiles": 8,
+      "workers": 4,
+      "median_ms": 24.149892,
+      "relative_l2": 3.2828854e-07,
+      "max_abs": 5.36441803e-07,
+      "qmul_per_tile_per_clean_pass": 786432,
+      "fault_changed_rows": 128
+    }
+  ],
+  "model_revision": "d4359f592cfb45165813558f2cb33ca042ae9403",
+  "tensor_name": "blk.0.attn_v.weight",
+  "tensor_sha256": "f09ae891f3ac11f949280884df347b6aa4369cb82bafebabb5e8a865ce64ac9d",
+  "synthetic_input": "LCG32 seed 314, upper 24 bits scaled to [-1,1)",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor"
+}

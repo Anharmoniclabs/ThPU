@@ -1,0 +1,32 @@
+THPU_DEMAND_MAP bytes=8510599360
+THPU_DEMAND_MAP bytes=8417383584
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+THPU_DEMAND_MAP bytes=8563069696
+THPU_DEMAND_MAP bytes=8190891232
+LOAD 0%
+LOAD 10%
+LOAD 20%
+LOAD 30%
+LOAD 40%
+LOAD 50%
+LOAD 60%
+LOAD 70%
+LOAD 80%
+LOAD 90%
+LOAD 100%
+MODEL params=315684820992 layers=64 vocab=131072 prompt_tokens=2 load_ns=491343517
+MATRIX step=0 weight=ThPU#blk.0.attn_v.weight#0 tokens=2 qmul=12582912 ms=86.758 cache=3538944
+MATRIX step=0 weight=ThPU#blk.0.ffn_gate_exps.weight#0 tokens=2 qmul=805306368 ms=5712.398 cache=211156992
+MATRIX step=0 weight=ThPU#blk.0.ffn_up_exps.weight#0 tokens=2 qmul=805306368 ms=5784.576 cache=418775040
+MATRIX step=0 weight=ThPU#blk.0.ffn_down_exps.weight#0 tokens=2 qmul=805306368 ms=5052.535 cache=523763712
+step=0 token=2528 tile_instructions=14434039
+MATRIX step=1 weight=ThPU#blk.0.attn_v.weight#0 tokens=1 qmul=6291456 ms=45.516 cache=527302656
+MATRIX step=1 weight=ThPU#blk.0.ffn_gate_exps.weight#0 tokens=1 qmul=402653184 ms=2770.568 cache=527302656
+MATRIX step=1 weight=ThPU#blk.0.ffn_up_exps.weight#0 tokens=1 qmul=402653184 ms=2675.606 cache=527302656
+MATRIX step=1 weight=ThPU#blk.0.ffn_down_exps.weight#0 tokens=1 qmul=402653184 ms=2351.807 cache=527302656
+step=1 token=130166 tile_instructions=13207867
