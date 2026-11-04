@@ -17,7 +17,12 @@ def main():
     parser.add_argument('--fabric',choices=('classic','180'),default='classic')
     args=parser.parse_args()
     source=Path(__file__).resolve().parent.parent/'thpu-runtime'
-    changes=['blender/thpu_engine.py','thpu.py']
+    changes=['blender/thpu_engine.py','blender/structured_light.py','thpu.py']
+    changes.append("blender/green_grid.py")
+    def origin(relative):
+        if relative == "blender/green_grid.py":
+            return source.parents[1]/"green-gram/src/thpu_engine/geometries.py"
+        return source/relative
     grouped=args.fabric=='180'
     native='gfx/bin/libthpu_scene.so'
     if grouped:
@@ -32,7 +37,7 @@ def main():
         assert sha(args.release/row['path'])==row['sha256'],row['path']
     if not args.verify_existing:
         shutil.copytree(args.release,args.out)
-        for relative in changes: shutil.copyfile(source/relative,args.out/relative)
+        for relative in changes: shutil.copyfile(origin(relative),args.out/relative)
         if grouped:
             subprocess.run([sys.executable,source/'gfx/build.py','--output',args.out/native],check=True)
             native_digest=sha(args.out/native)
@@ -48,7 +53,7 @@ def main():
     overrides=[]
     for row in listing['files']:
         relative=row['path']
-        expected=source/relative if relative in changes else args.release/relative
+        expected=origin(relative) if relative in changes else args.release/relative
         actual=args.out/relative
         expected_digest=native_digest if grouped and relative==native else sha(expected)
         assert sha(actual)==expected_digest,f'Development file differs: {relative}'

@@ -2,6 +2,8 @@
 
 ## Run the ThPU or inspect the results
 
+[Structured graphics lighting](research/applications/thpu-runtime/compute/graphics/README.md) connects the native Toeplitz FFTW backend and the original two-dimensional Green–Gram solver to the Blender camera and viewport. Run the matched lighting comparison without model weights using `python3 research/applications/thpu-runtime/compute/graphics/run.py`.
+
 The opt-in [180-endpoint CPU fabric](research/applications/thpu-runtime/fabric180/README.md) connects the Blender rasterizer and AI matrix operators to 18 groups of eight compute owners and two controllers. The same scheduler also runs selected draws in the Vulkan and OpenArena adapters. Start it without model weights using `python3 .devcontainer/thpu-cloud.py start --fabric 180`. [Rendered frame, operator checks and timings](research/evidence/fabric180/)
 
 For the Windows OptiPlex, start with the [always-on Blender dispatcher](research/applications/always-on-thpu/README.md) and [local Codex deployment instructions](research/applications/always-on-thpu/LOCAL-CODEX.md). The [offline distribution in this checkout](research/distributions/runtime-offline/README.md) restores the tested graphics and language runtime, including native libraries and the private Mesa display provider.

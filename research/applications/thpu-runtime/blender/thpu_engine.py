@@ -1,5 +1,6 @@
 """Blender 5.2 engine for the classic and grouped ThPU opaque mesh rasterizers."""
 
+from functools import lru_cache
 import hashlib
 import importlib.util
 import os
@@ -177,6 +178,15 @@ def scene_arrays(depsgraph, view_projection, local_space=None):
             np.empty((0, 3), dtype=np.float32), np.empty(0, dtype=np.float32), projection, tex_args, surfaces)
 
 
+@lru_cache(maxsize=1)
+def light_backend():
+    path = Path(__file__).with_name("structured_light.py")
+    spec = importlib.util.spec_from_file_location("_thpu_structured_light", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.apply
+
+
 def raster_layout(scene):
     choice = scene.thpu_fabric_layout
     return os.getenv("THPU_FABRIC", "classic") if choice == "INHERIT" else choice
@@ -196,8 +206,14 @@ def draw_scene(depsgraph, projection, w, h, kind, local_space=None):
     record = {"kind": kind, "sequence": LAST_FRAME.get("sequence", 0) + 1,
               "width": w, "height": h, "vertices": len(clip), "triangles": len(tris),
               "perturb_tile": scene.thpu_perturb_tile, "projection": transform, "surfaces": surfaces, "native": native}
+    light_mode = scene.thpu_structured_light
+    if light_mode == "inherit":
+        light_mode = os.getenv("THPU_GRAPHICS_LIGHT", "off")
+    if light_mode != "off":
+        rgba, record["structured_light"] = light_backend()(rgba, light_mode)
     if os.getenv("THPU_FRAME_HASH") == "1":
         record["rgba_sha256"] = hashlib.sha256(rgba.tobytes()).hexdigest()
+    LAST_FRAME.clear()
     LAST_FRAME.update(record)
     return rgba
 
@@ -249,7 +265,7 @@ class ThPURenderEngine(bpy.types.RenderEngine):
         rw, rh = max(1, round(w * scale)), max(1, round(h * scale))
         matrix = context.region_data.perspective_matrix
         key = (rw, rh, np.asarray(matrix, dtype=np.float32).tobytes(),
-               context.scene.thpu_perturb_tile, raster_layout(context.scene))
+               context.scene.thpu_perturb_tile, context.scene.thpu_structured_light, raster_layout(context.scene))
         if getattr(self, "_scene_changed", True) or getattr(self, "_view_key", None) != key:
             pixels = draw_scene(depsgraph, matrix, rw, rh, "viewport", context.space_data)
             # Blender textures have their origin at lower left. Only this copy
@@ -287,6 +303,7 @@ class THPU_PT_settings(bpy.types.Panel):
     def draw(self, context):
         self.layout.prop(context.scene, "thpu_view_limit")
         self.layout.prop(context.scene, "thpu_fabric_layout")
+        self.layout.prop(context.scene, "thpu_structured_light")
         self.layout.label(text="Opaque meshes / nearest UV textures / studio light")
         receipt = LAST_FRAME.get("native", {})
         if raster_layout(context.scene) == "180" and receipt.get("mode") == "grouped_tile_isa":
@@ -304,6 +321,14 @@ def settings_changed(scene, context):
 
 
 def register():
+    bpy.types.Scene.thpu_structured_light = bpy.props.EnumProperty(
+        name="Highlight diffusion", default="inherit", update=settings_changed,
+        items=[("inherit", "Session default", "Use THPU_GRAPHICS_LIGHT"),
+               ("off", "Disabled", "Return original framebuffer"),
+               ("green", "Toeplitz + Green–Gram", "Native CPU FFTW with edge correction"),
+               ("green2d", "Structured 2D scatter", "Toeplitz streak followed by the research GreenGrid solver"),
+               ("native2d", "CPU 2D control", "Tridiagonal streak followed by a stencil solve"),
+               ("native", "CPU tridiagonal", "Solve the same lighting equations directly")])
     bpy.types.Scene.thpu_fabric_layout = bpy.props.EnumProperty(
         name="Raster layout", default="INHERIT", update=settings_changed,
         items=[("INHERIT", "Session default", "Use the layout selected at startup"),
@@ -324,4 +349,5 @@ def unregister():
     bpy.utils.unregister_class(ThPURenderEngine)
     del bpy.types.Scene.thpu_view_limit
     del bpy.types.Scene.thpu_perturb_tile
+    del bpy.types.Scene.thpu_structured_light
     del bpy.types.Scene.thpu_fabric_layout

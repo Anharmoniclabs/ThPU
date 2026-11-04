@@ -1,0 +1,230 @@
+[
+  {
+    "mode": "off",
+    "warmup": true,
+    "wall_s": 0.3873592109885067,
+    "cpu_s": 0.777763931,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+    "light": {},
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 372.96484375
+  },
+  {
+    "mode": "green2d",
+    "warmup": true,
+    "wall_s": 0.3733901679952396,
+    "cpu_s": 0.7397136789999998,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "eda3d51fc74765aa6116280a8876554d482bad0cce5b0c64413ccf31c9369756",
+    "light": {
+      "backend": "green2d",
+      "grid": [
+        120,
+        80
+      ],
+      "edited_interior_edges": 205,
+      "toeplitz_calls": 80,
+      "fft_executions": 161,
+      "spectrum_preparations": 1,
+      "solve_ns": 11254755,
+      "pass_ns": 33537605,
+      "tile_instructions": 0,
+      "grid_edges": 16,
+      "relative_residual": 5.089835304223828e-15,
+      "cg_iterations": 0,
+      "grid_backend": "GreenGrid.free"
+    },
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 402.984375
+  },
+  {
+    "mode": "native2d",
+    "warmup": true,
+    "wall_s": 0.3633163810009137,
+    "cpu_s": 0.7550741249999997,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "eda3d51fc74765aa6116280a8876554d482bad0cce5b0c64413ccf31c9369756",
+    "light": {
+      "backend": "native2d",
+      "grid": [
+        120,
+        80
+      ],
+      "edited_interior_edges": 205,
+      "toeplitz_calls": 0,
+      "fft_executions": 0,
+      "spectrum_preparations": 0,
+      "solve_ns": 9406543,
+      "pass_ns": 33879284,
+      "tile_instructions": 0,
+      "grid_edges": 16,
+      "relative_residual": 7.872163249530714e-13,
+      "cg_iterations": 116,
+      "grid_backend": "CPU stencil CG"
+    },
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 403.859375
+  },
+  {
+    "mode": "off",
+    "warmup": false,
+    "wall_s": 0.3227205550065264,
+    "cpu_s": 0.70352798,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+    "light": {},
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 404.00390625
+  },
+  {
+    "mode": "green2d",
+    "warmup": false,
+    "wall_s": 0.3971251639886759,
+    "cpu_s": 0.7935691669999998,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "eda3d51fc74765aa6116280a8876554d482bad0cce5b0c64413ccf31c9369756",
+    "light": {
+      "backend": "green2d",
+      "grid": [
+        120,
+        80
+      ],
+      "edited_interior_edges": 205,
+      "toeplitz_calls": 80,
+      "fft_executions": 161,
+      "spectrum_preparations": 1,
+      "solve_ns": 4615671,
+      "pass_ns": 26386299,
+      "tile_instructions": 0,
+      "grid_edges": 16,
+      "relative_residual": 5.089835304223828e-15,
+      "cg_iterations": 0,
+      "grid_backend": "GreenGrid.free"
+    },
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 404.48046875
+  },
+  {
+    "mode": "native2d",
+    "warmup": false,
+    "wall_s": 0.37397080699156504,
+    "cpu_s": 0.7648402919999997,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "eda3d51fc74765aa6116280a8876554d482bad0cce5b0c64413ccf31c9369756",
+    "light": {
+      "backend": "native2d",
+      "grid": [
+        120,
+        80
+      ],
+      "edited_interior_edges": 205,
+      "toeplitz_calls": 0,
+      "fft_executions": 0,
+      "spectrum_preparations": 0,
+      "solve_ns": 9757414,
+      "pass_ns": 28881444,
+      "tile_instructions": 0,
+      "grid_edges": 16,
+      "relative_residual": 7.872163249530714e-13,
+      "cg_iterations": 116,
+      "grid_backend": "CPU stencil CG"
+    },
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 404.59375
+  },
+  {
+    "mode": "native2d",
+    "warmup": false,
+    "wall_s": 0.44243056200502906,
+    "cpu_s": 0.9149645589999995,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "eda3d51fc74765aa6116280a8876554d482bad0cce5b0c64413ccf31c9369756",
+    "light": {
+      "backend": "native2d",
+      "grid": [
+        120,
+        80
+      ],
+      "edited_interior_edges": 205,
+      "toeplitz_calls": 0,
+      "fft_executions": 0,
+      "spectrum_preparations": 0,
+      "solve_ns": 25223514,
+      "pass_ns": 72578856,
+      "tile_instructions": 0,
+      "grid_edges": 16,
+      "relative_residual": 7.872163249530714e-13,
+      "cg_iterations": 116,
+      "grid_backend": "CPU stencil CG"
+    },
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 404.9140625
+  },
+  {
+    "mode": "green2d",
+    "warmup": false,
+    "wall_s": 0.34831942699383944,
+    "cpu_s": 0.7333828349999996,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "eda3d51fc74765aa6116280a8876554d482bad0cce5b0c64413ccf31c9369756",
+    "light": {
+      "backend": "green2d",
+      "grid": [
+        120,
+        80
+      ],
+      "edited_interior_edges": 205,
+      "toeplitz_calls": 80,
+      "fft_executions": 161,
+      "spectrum_preparations": 1,
+      "solve_ns": 3925573,
+      "pass_ns": 22134720,
+      "tile_instructions": 0,
+      "grid_edges": 16,
+      "relative_residual": 5.089835304223828e-15,
+      "cg_iterations": 0,
+      "grid_backend": "GreenGrid.free"
+    },
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 404.9765625
+  },
+  {
+    "mode": "off",
+    "warmup": false,
+    "wall_s": 0.2985455260059098,
+    "cpu_s": 0.6779039710000001,
+    "width": 960,
+    "height": 640,
+    "triangles": 20304,
+    "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+    "light": {},
+    "raster_qmuls": 21415072,
+    "depth_sha256": null,
+    "process_peak_mib": 404.9921875
+  }
+]

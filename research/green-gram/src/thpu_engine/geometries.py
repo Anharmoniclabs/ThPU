@@ -9,7 +9,7 @@ import operator
 import warnings
 
 import numpy as np
-from scipy.linalg import LinAlgWarning, lu_factor, lu_solve
+
 
 
 class GreenGrid:
@@ -92,7 +92,7 @@ class GreenGrid:
             block += sign * self._kernel[distances]
         return block
 
-    def factor(self, changes):
+    def factor(self, changes, *, solve_small=None):
         """Factor signed edge updates (u, v, delta) once; return a reusable solve."""
         changes = np.asarray(changes)
         if changes.shape in ((0,), (0, 3)):
@@ -111,16 +111,26 @@ class GreenGrid:
         small -= self._entries(b, a)
         small += self._entries(b, b)
         small[np.diag_indices_from(small)] += 1 / delta
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", LinAlgWarning)
-            try:
-                factors = lu_factor(small.astype(np.complex128), overwrite_a=True)
-            except LinAlgWarning as exc:
-                raise np.linalg.LinAlgError("singular Green-Gram update") from exc
+        # Embedders such as Blender can provide a small dense solver using
+        # bundled NumPy. Ordinary callers retain reusable SciPy LU factors.
+        if solve_small is None:
+            from scipy.linalg import LinAlgWarning, lu_factor, lu_solve
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", LinAlgWarning)
+                try:
+                    factors = lu_factor(small.astype(np.complex128), overwrite_a=True)
+                except LinAlgWarning as exc:
+                    raise np.linalg.LinAlgError("singular Green-Gram update") from exc
+
+            def correction(v):
+                return lu_solve(factors, v)
+        else:
+            def correction(v):
+                return solve_small(small, v)
 
         def solve(rhs):
             y = self.solve_clean(rhs)
-            alpha = lu_solve(factors, y[a] - y[b])
+            alpha = correction(y[a] - y[b])
             corrected = np.array(rhs, dtype=np.complex128, copy=True)
             np.add.at(corrected, a, -alpha)
             np.add.at(corrected, b, alpha)

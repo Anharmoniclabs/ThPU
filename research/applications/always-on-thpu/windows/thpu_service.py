@@ -187,10 +187,13 @@ def start_job(cfg, folder, job):
     if job["scene"]:
         cmd.extend(["--scene", job["scene"]])
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    env = {**os.environ, "THPU_FABRIC": cfg.get("fabric", "classic")}
+    if job["kind"] == "selftest":
+        env["THPU_GRAPHICS_LIGHT"] = "off"  # Archived frame is the base raster.
     with (folder / ("audio.log" if job["kind"] == "toeplitz-filter" else "blender.log")).open("xb") as log:
         return subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log,
                                 stderr=subprocess.STDOUT, creationflags=flags,
-                                env={**os.environ, "THPU_FABRIC": cfg.get("fabric", "classic")})
+                                env=env)
 
 
 def read_json(path):

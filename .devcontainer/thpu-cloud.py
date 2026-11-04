@@ -73,6 +73,9 @@ def restore(target, fabric):
             raise ValueError("RFT archive checksum mismatch")
     with tarfile.open(archive) as tar:
         tar.extractall(target / "rft", filter="data")
+    if fabric == "180":
+        run(PY, SRC / "compute/graphics/build.py", "--compute", target / "rft/libthpu_compute.so",
+            "--out", target / "rft/libthpu_graphics_light.so")
 
 
 def smoke(runtime, out, fabric):
@@ -83,6 +86,8 @@ def smoke(runtime, out, fabric):
     run(PY, gfx / "verify_texture.py", "--out", out / "texture", env=classic)
     if fabric == "180":
         run(PY, gfx / "verify_fabric180.py", "--out", out / "fabric180")
+        run(PY, SRC / "compute/graphics/verify.py",
+            env={**classic, "THPU_GRAPHICS_LIGHT_LIB": str(runtime / "rft/libthpu_graphics_light.so")})
     run(PY, "-m", "unittest", "discover", "-s", SRC / "toeplitz", "-p", "test_backend.py")
     for binary, libraries in [
         ("rft/test_compute", "rft"),
@@ -120,8 +125,13 @@ def main():
                    *sorted((SRC/"ltx").glob("*.h")),
                    Path(thpu_cloud_ltx.__file__), Path(__file__)):
         key.update(source.read_bytes())
+    key.update((ROOT / "research/green-gram/src/thpu_engine/geometries.py").read_bytes())
+    key.update((SRC / "blender/structured_light.py").read_bytes())
     if args.fabric == "180":
         key.update(b"fabric180-v1")
+        for extra in ("compute/graphics/build.py",
+                      "compute/graphics/light.cpp", "compute/thpu_compute.h"):
+            key.update((SRC / extra).read_bytes())
         for source in (SRC / "gfx/build.py",
                        SRC / "gfx/thpu_raster_api.py", SRC / "gfx/verify_fabric180.py",
                        *sorted(p for p in (SRC/"gfx/src").iterdir() if p.suffix in (".cpp", ".hpp", ".h")),
