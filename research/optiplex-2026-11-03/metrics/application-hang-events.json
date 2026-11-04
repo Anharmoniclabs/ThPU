@@ -1,0 +1,9 @@
+{
+  "event_id": 1002,
+  "provider": "Application Hang",
+  "local_time": "2026-11-03 20:43:33",
+  "application": "blender.exe 5.2.3.0",
+  "cause": "unknown",
+  "finding": "A successful viewport startup was followed by an application hang; interactive stability is unverified.",
+  "raw_event_record_kept_local": true
+}

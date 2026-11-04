@@ -1,0 +1,408 @@
+{
+  "source_commit": "f21135922a7c0e3bd935ef95088b727478083e31",
+  "note": "Original local file hashes. Published paths and runner locations were normalized; see SHA256SUMS.json for final files.",
+  "files": [
+    {
+      "path": "baseline/20261103-201626-2db48e36/blender-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path_normalized": false
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/blender-stdout.log",
+      "original_sha256": "c8603e0ec2775954c599156cd66adfb59e4bf05e33d51baeb10e9227db74840d",
+      "copied_sha256": "674696a33e3afea37c3e6c22e7c244cf9b4264e5549eaf3b51d25fcd256fdad5",
+      "path_normalized": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/copy.log",
+      "original_sha256": "336e2b9db5ed0ffc83902c8b0a81748a1b81541fd2193bda03e8b3c61ddbd649",
+      "copied_sha256": "336e2b9db5ed0ffc83902c8b0a81748a1b81541fd2193bda03e8b3c61ddbd649",
+      "path_normalized": false
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/launcher.log",
+      "original_sha256": "7d66c5a24db4a3f510b7c3485532044006ff70932be738ae2c2ffd651425d874",
+      "copied_sha256": "1439da6c371b06e0d235830580f36aa8e63769d9eafeadeb546b063c578b2a41",
+      "path_normalized": true
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/report.json",
+      "original_sha256": "814ca6a6d8ebac4fff78521d62a54fe062634de8bbaf0e4202988dec2a8ef12c",
+      "copied_sha256": "814ca6a6d8ebac4fff78521d62a54fe062634de8bbaf0e4202988dec2a8ef12c",
+      "path_normalized": false
+    },
+    {
+      "path": "baseline/20261103-201626-2db48e36/SHA256.json",
+      "original_sha256": "cc235646f13f0ce200a1c9802d5b02623756020d416628b3944e345990f87f40",
+      "copied_sha256": "51991dca34edf1e62cbb6c5221d3382f6868fbefd453d415dd9642136757d03c",
+      "path_normalized": true
+    },
+    {
+      "path": "validation/native-matrix.txt",
+      "original_sha256": "f934c8740402f0aa9218680430127611343d863d819cb929dcbe82c4dff17913",
+      "copied_sha256": "4615c9be252842071e9936700a10124714c8f780eb6ee1968b7ef09839261ef7",
+      "path_normalized": true
+    },
+    {
+      "path": "windows-build/Launch.ps1",
+      "original_sha256": "07bfbe4bca60158d4948d1516fe243b6e177517a7cf6f19e019f42e6d4991018",
+      "copied_sha256": "07bfbe4bca60158d4948d1516fe243b6e177517a7cf6f19e019f42e6d4991018",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/LLVM-LICENSE.txt",
+      "original_sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "copied_sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/copyright-lines.txt",
+      "original_sha256": "bc9bdd038170f515a4bbbddd6a7a4e678d3273f840762bb901b8d8232dfe8291",
+      "copied_sha256": "bc9bdd038170f515a4bbbddd6a7a4e678d3273f840762bb901b8d8232dfe8291",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/docs/license.rst",
+      "original_sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+      "copied_sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/Apache-2.0",
+      "original_sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12",
+      "copied_sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/BSL-1.0",
+      "original_sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d",
+      "copied_sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/exceptions/Linux-Syscall-Note",
+      "original_sha256": "9b4084655174654608fd037e9ddb4feeadfada01cd042e9c17b05aa7105b2b9f",
+      "copied_sha256": "9b4084655174654608fd037e9ddb4feeadfada01cd042e9c17b05aa7105b2b9f",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/GPL-1.0-or-later",
+      "original_sha256": "8ff76f1528e6e4e9400c0f6b1f2d19d4979aaac3bcc44bb707a55389132825c4",
+      "copied_sha256": "8ff76f1528e6e4e9400c0f6b1f2d19d4979aaac3bcc44bb707a55389132825c4",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/GPL-2.0-only",
+      "original_sha256": "6667ad4063569cd53b13500550d93fcd3dc11bcf82c5514296af013a0b720ba5",
+      "copied_sha256": "6667ad4063569cd53b13500550d93fcd3dc11bcf82c5514296af013a0b720ba5",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/MIT",
+      "original_sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f",
+      "copied_sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/mesa-notices/licenses/SGI-B-2.0",
+      "original_sha256": "686bf035a1fd22076416fd3b90370ac67771e884bf57f55693d51f8ce7c710a7",
+      "copied_sha256": "686bf035a1fd22076416fd3b90370ac67771e884bf57f55693d51f8ce7c710a7",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/mesa/PROVENANCE.txt",
+      "original_sha256": "f003cea986178ec126951c69abbb8897acf894d1236193a512c9d0b25a01879e",
+      "copied_sha256": "f003cea986178ec126951c69abbb8897acf894d1236193a512c9d0b25a01879e",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/probe.py",
+      "original_sha256": "4d80ddbbbd68a8be6abd361fa7518885d7c97f9c5ff62e78634fc93b4d662a8d",
+      "copied_sha256": "4d80ddbbbd68a8be6abd361fa7518885d7c97f9c5ff62e78634fc93b4d662a8d",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/READ_ME.txt",
+      "original_sha256": "10133e72e9c0d7ae6890f0f067578ec80d9bb84f1e07a19868826ab1a047fcfb",
+      "copied_sha256": "10133e72e9c0d7ae6890f0f067578ec80d9bb84f1e07a19868826ab1a047fcfb",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/reference-linux/report.json",
+      "original_sha256": "cb1af0e591ecfdf19b1f7055e999bd5d27860e3220675bbbd1c2e8cb2a8af00e",
+      "copied_sha256": "cb1af0e591ecfdf19b1f7055e999bd5d27860e3220675bbbd1c2e8cb2a8af00e",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/reference-linux/viewport.png",
+      "original_sha256": "33eb4386f230ef1456faba77e69050b2fbef76db4ec753749db8ac03b0c1abb7",
+      "copied_sha256": "33eb4386f230ef1456faba77e69050b2fbef76db4ec753749db8ac03b0c1abb7",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/BUILD.md",
+      "original_sha256": "94505b1c5544bb8c292e98b609ed16499271c6eb0f89dee3cca93c684d5fbb51",
+      "copied_sha256": "94505b1c5544bb8c292e98b609ed16499271c6eb0f89dee3cca93c684d5fbb51",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/emulator/isa.cpp",
+      "original_sha256": "61021937e13f9d0db685ace225740ea7a006dc84daddbc2819b37c9b893cb0db",
+      "copied_sha256": "61021937e13f9d0db685ace225740ea7a006dc84daddbc2819b37c9b893cb0db",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/include/fabric.h",
+      "original_sha256": "bd010b358f6ed945265f8446fd986554d1536f1ef055cc5786da4db1918e2709",
+      "copied_sha256": "bd010b358f6ed945265f8446fd986554d1536f1ef055cc5786da4db1918e2709",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/include/tgpu_host.h",
+      "original_sha256": "09f92731983c0e84103167e1f7f8c672dfca80cc1dac942fffc7f909640e2dd2",
+      "copied_sha256": "09f92731983c0e84103167e1f7f8c672dfca80cc1dac942fffc7f909640e2dd2",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/include/TILE_ORIGIN.json",
+      "original_sha256": "cc08018735b03430d8cf49a65cd76c92ccf46ef75f80bab16b17f129bfa6a69b",
+      "copied_sha256": "cc08018735b03430d8cf49a65cd76c92ccf46ef75f80bab16b17f129bfa6a69b",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/math/matrix.cpp",
+      "original_sha256": "81fa858a6159c5c9db04243ec2050e46ce98c34199f074e77dce86e2cf9932c6",
+      "copied_sha256": "81fa858a6159c5c9db04243ec2050e46ce98c34199f074e77dce86e2cf9932c6",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/math/matrix.h",
+      "original_sha256": "a0881aed179fe3c8612a520e8055ebbb417d23bd8bab0a64cc2fdbbe8ca1972f",
+      "copied_sha256": "a0881aed179fe3c8612a520e8055ebbb417d23bd8bab0a64cc2fdbbe8ca1972f",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/math/test_matrix.py",
+      "original_sha256": "09b0c596356ee210ccabbfb50dab7cd32cd2f40a5a1a299a6e6ee0c60c35ff25",
+      "copied_sha256": "09b0c596356ee210ccabbfb50dab7cd32cd2f40a5a1a299a6e6ee0c60c35ff25",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/src/thpu_matrix.def",
+      "original_sha256": "b85ae53375240c38b7489f774a94757e78b63c935963e0d5bfe2cc2009200627",
+      "copied_sha256": "b85ae53375240c38b7489f774a94757e78b63c935963e0d5bfe2cc2009200627",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/Start.cmd",
+      "original_sha256": "302cedd31a4cb4dd64e4852b0efd2fc74dfd29ffce0ee09dc8d6f45b8e252dad",
+      "copied_sha256": "302cedd31a4cb4dd64e4852b0efd2fc74dfd29ffce0ee09dc8d6f45b8e252dad",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-build/thpu_matrix.dll",
+      "original_sha256": "b04eeff9ebda7191a1775b9f148d83e02ed94ef41b1a9dbe311a96dd6839dd03",
+      "copied_sha256": "b04eeff9ebda7191a1775b9f148d83e02ed94ef41b1a9dbe311a96dd6839dd03",
+      "path_normalized": false
+    },
+    {
+      "path": "metrics/assessment.json",
+      "original_sha256": "74b7f39b3c9f743b0527ce23b505304f749610c4376fbb6c8360bdc005da664d",
+      "copied_sha256": "f78b5bdbb3c6b18d736a2c236be01c57a6331f0b9c5de5e98905c86702f1cebb",
+      "path_normalized": true
+    },
+    {
+      "path": "metrics/benchmark_matrix.py",
+      "original_sha256": "6edebf88080d7d9860744d0c570c988fa31fac0147e932a0c2fbfc4945a1d3d7",
+      "copied_sha256": "6edebf88080d7d9860744d0c570c988fa31fac0147e932a0c2fbfc4945a1d3d7",
+      "path_normalized": false
+    },
+    {
+      "path": "metrics/cycles-cpu-256.png",
+      "original_sha256": "bc4053204fcb48215bba7f05f60ee3b429aa017aa793fb5ba30c4b6783d4e3cb",
+      "copied_sha256": "bc4053204fcb48215bba7f05f60ee3b429aa017aa793fb5ba30c4b6783d4e3cb",
+      "path_normalized": false
+    },
+    {
+      "path": "metrics/cycles-cpu-console.log",
+      "original_sha256": "2294ad02d076735fd50edc3d62040cc92ad10f56fb2c261a59fdea5aab83479b",
+      "copied_sha256": "2294ad02d076735fd50edc3d62040cc92ad10f56fb2c261a59fdea5aab83479b",
+      "path_normalized": false
+    },
+    {
+      "path": "metrics/cycles-cpu-report.json",
+      "original_sha256": "f12491e68a6f782c73887987c66beb6bd25f167edde01321c3986ec058b3ff93",
+      "copied_sha256": "98a37455b35af28144af5f032392e90632dbe3ec6967c443e5dd912efb4f13fb",
+      "path_normalized": true
+    },
+    {
+      "path": "metrics/matrix-benchmark.json",
+      "original_sha256": "62f026580f1d31feda14dc1baad85f67e0a741c01675c9f8f5afdc046517d3ca",
+      "copied_sha256": "62f026580f1d31feda14dc1baad85f67e0a741c01675c9f8f5afdc046517d3ca",
+      "path_normalized": false
+    },
+    {
+      "path": "metrics/render_cpu.py",
+      "original_sha256": "70ca8954cb435d8b9c1674d22c4660bb3ea9217dc8ef2d401100d948006101b7",
+      "copied_sha256": "70ca8954cb435d8b9c1674d22c4660bb3ea9217dc8ef2d401100d948006101b7",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/blender_check.py",
+      "original_sha256": "71b6580b337d668fd5043ebaa49482226504657d1b41d50a2b8228b351611a55",
+      "copied_sha256": "71b6580b337d668fd5043ebaa49482226504657d1b41d50a2b8228b351611a55",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/build/compile.log",
+      "original_sha256": "ac31ddab29dd6a433b8665cd5061d4f399bfa5b09b1958476e5fd056695468dd",
+      "copied_sha256": "6fd87bf043bf6beeb0dc8e9020be3931f0a6431177b6253f6eaaedf3b7dee2bc",
+      "path_normalized": true
+    },
+    {
+      "path": "windows-gfx/build/manifest.json",
+      "original_sha256": "b04d7ae0c3a4d45a877bcacd6f0bf9e935d031ef4fc9375955f3c70f30ec7fd8",
+      "copied_sha256": "df88d81b7a009f5ede1234f8d23c0a382c6ef2e8ebd593e85ed52bca6a639ef6",
+      "path_normalized": true
+    },
+    {
+      "path": "windows-gfx/build/thpu_gfx.def",
+      "original_sha256": "982a55403b04cb4f957be14ac985463fad14aefba9d90ffdad2b81c5ca6defba",
+      "copied_sha256": "982a55403b04cb4f957be14ac985463fad14aefba9d90ffdad2b81c5ca6defba",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/build/thpu_gfx.dll",
+      "original_sha256": "98151d107760de309b6e29a68b2a7ace8e2ad92504edbc95aaa8e31c19ab81c7",
+      "copied_sha256": "98151d107760de309b6e29a68b2a7ace8e2ad92504edbc95aaa8e31c19ab81c7",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/build/thpu_gfx.lib",
+      "original_sha256": "e04f465e23f4f467b384eb96c88b31ffa745715e7890219b3cfa7f5ba0f3100d",
+      "copied_sha256": "e04f465e23f4f467b384eb96c88b31ffa745715e7890219b3cfa7f5ba0f3100d",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/build.py",
+      "original_sha256": "2b0351b1abbce37212aa5e3e91f8a5861fa1f8e73964b18a3fdfa96bb7504f92",
+      "copied_sha256": "2b0351b1abbce37212aa5e3e91f8a5861fa1f8e73964b18a3fdfa96bb7504f92",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/check_saved.py",
+      "original_sha256": "1e724a0f1fdeac9387fbe3edf801211e78f6219761bb26924bb45e5066d9b391",
+      "copied_sha256": "1e724a0f1fdeac9387fbe3edf801211e78f6219761bb26924bb45e5066d9b391",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/gfx.py",
+      "original_sha256": "4f34bbe54d94b5862c93ff132c026db53a50166be58294c14bc3c140d022a56c",
+      "copied_sha256": "4f34bbe54d94b5862c93ff132c026db53a50166be58294c14bc3c140d022a56c",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/latest.json",
+      "original_sha256": "d786f971ca53e2cd4671dc6b7c7fd5d0b6613621d7a876fe8177dc868a1bf4f3",
+      "copied_sha256": "f8ff9f5710105cf7e3d12d9d63116bb2eb5de92c24f9e579277cad4c6111c5a3",
+      "path_normalized": true
+    },
+    {
+      "path": "windows-gfx/READ_ME.txt",
+      "original_sha256": "aab3d4422bf494c5e8d88f2ac520ef7fcecdbea6b613c6b2384e6e0f6cadcf40",
+      "copied_sha256": "f45dfee04006339bbeaf0ea8fa799ff494096f954454f19302ad177cec4ee224",
+      "path_normalized": true
+    },
+    {
+      "path": "windows-gfx/Run.ps1",
+      "original_sha256": "f6cb52ee053a428846ac5624edae4f9c0c22fa0148852591eba2e1477fe1dff5",
+      "copied_sha256": "f6cb52ee053a428846ac5624edae4f9c0c22fa0148852591eba2e1477fe1dff5",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/alternate.png",
+      "original_sha256": "a025cd18dd7ed72efc5d73e3a8464a21926dce2bf396dda1e1003bf883e14187",
+      "copied_sha256": "a025cd18dd7ed72efc5d73e3a8464a21926dce2bf396dda1e1003bf883e14187",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/alternate.rgba",
+      "original_sha256": "0b53530ea97a9a02f166efbeaf32d9e4637ac26f3c8e67787d5f94c6af833de5",
+      "copied_sha256": "0b53530ea97a9a02f166efbeaf32d9e4637ac26f3c8e67787d5f94c6af833de5",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/blender-alternate.png",
+      "original_sha256": "baca75c10fad6abe92711d70209c97dc55a495b9af25a2c8b8ba79c3e333d2e3",
+      "copied_sha256": "baca75c10fad6abe92711d70209c97dc55a495b9af25a2c8b8ba79c3e333d2e3",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/blender-normal.png",
+      "original_sha256": "65b7c81ab061b3f82d219ca6a33b0aa8bcfaa9bbef58514c824f4aaeecad1f23",
+      "copied_sha256": "65b7c81ab061b3f82d219ca6a33b0aa8bcfaa9bbef58514c824f4aaeecad1f23",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/blender-report.json",
+      "original_sha256": "30d64485aa7f990093bfb23747c7d2902500211eeb3a5c1050a64b2eb5a11ca0",
+      "copied_sha256": "ead6fcd86ea7b0856f7242eb880933bed1de938bdc2a390140a42ead1b32a2b0",
+      "path_normalized": true
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/normal.png",
+      "original_sha256": "7b7a7dbaf487f08ff1aac710166f585bd35583fa5e3c3392566436d204ddb064",
+      "copied_sha256": "7b7a7dbaf487f08ff1aac710166f585bd35583fa5e3c3392566436d204ddb064",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/normal.rgba",
+      "original_sha256": "27f4493b0f03c6a4c8ccc692fc4e1544139786ba27dc6919eef53367a4744812",
+      "copied_sha256": "27f4493b0f03c6a4c8ccc692fc4e1544139786ba27dc6919eef53367a4744812",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/report.json",
+      "original_sha256": "0e3b460b322eb791d14e2e2cddd5ff6b3fbfbbc0b0dfce62ec7036b0cb0fa0f8",
+      "copied_sha256": "0e3b460b322eb791d14e2e2cddd5ff6b3fbfbbc0b0dfce62ec7036b0cb0fa0f8",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/runs/20261103T222800.987479Z/ThPU-GFX.blend",
+      "original_sha256": "3ad8712af41a5e4b4c1ea40a10f9ee44eef666543538121659dc1d3367998632",
+      "copied_sha256": "3ad8712af41a5e4b4c1ea40a10f9ee44eef666543538121659dc1d3367998632",
+      "path_normalized": false
+    },
+    {
+      "path": "windows-gfx/verify.py",
+      "original_sha256": "5760f21dd8955a25b81c042ce2a4bb1c64d834ee7c20686d07a0d1a9b561e930",
+      "copied_sha256": "5760f21dd8955a25b81c042ce2a4bb1c64d834ee7c20686d07a0d1a9b561e930",
+      "path_normalized": false
+    },
+    {
+      "path": "topology-review/build_view.py",
+      "original_sha256": "f5921320d6620835adb7e1da7108423ec2f5e59e25b7e2e616e94e5b53a71bf4",
+      "copied_sha256": "f5921320d6620835adb7e1da7108423ec2f5e59e25b7e2e616e94e5b53a71bf4",
+      "path_normalized": false
+    },
+    {
+      "path": "topology-review/view.template.html",
+      "original_sha256": "6fd8ee2b93af5e23c21ad15f175eeffc881252d1ac03332c08ba683432c8019e",
+      "copied_sha256": "6fd8ee2b93af5e23c21ad15f175eeffc881252d1ac03332c08ba683432c8019e",
+      "path_normalized": false
+    },
+    {
+      "path": "topology-review/ThPU-structure.png",
+      "original_sha256": "10a978ed95f3bccda4df98effed77fe6fcbad8dd74324cdf5f87f6e79afe30dc",
+      "copied_sha256": "10a978ed95f3bccda4df98effed77fe6fcbad8dd74324cdf5f87f6e79afe30dc",
+      "path_normalized": false
+    },
+    {
+      "path": "build-verification.json",
+      "original_sha256": "82f486f93d31fdb906a01c39bc969f047fe82e062cabaf26edee2e7a4680b5d5",
+      "copied_sha256": "618e38e78450cf4ec8d58cde81ae5e852bcc84f36dde55cd2c78fcfbf6572591",
+      "path_normalized": true
+    }
+  ]
+}

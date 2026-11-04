@@ -1,0 +1,73 @@
+{
+  "worker": {
+    "state": "running",
+    "pid": 13620,
+    "heartbeat": 1793752122.0776143
+  },
+  "config": {
+    "runtime": "<runtime-releases>\\dev-e5253db-bulk-pass-v1\\ThPU-Runtime",
+    "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe"
+  },
+  "jobs": {
+    "released-selftest": {
+      "id": "533e0a0d5fff4b87a51d229964505f63",
+      "kind": "selftest",
+      "scene": "<runtime-releases>\\4885fb3b6f1318ad\\ThPU-Runtime\\blender\\demo\\thpu-lab-demo.blend",
+      "state": "passed",
+      "submitted": 1793750769.7587714,
+      "started": 1793750769.9788072,
+      "finished": 1793750797.1371102,
+      "detail": "Native four-tile frame in frame.png.json"
+    },
+    "development-selftest": {
+      "id": "785e256c17e840f88f3f168a65955127",
+      "kind": "selftest",
+      "scene": "<runtime-releases>\\dev-e5253db-bulk-pass-v1\\ThPU-Runtime\\blender\\demo\\thpu-lab-demo.blend",
+      "state": "passed",
+      "submitted": 1793751520.5833251,
+      "started": 1793751520.626325,
+      "finished": 1793751542.7400603,
+      "detail": "Native four-tile frame in frame.png.json"
+    },
+    "second-camera": {
+      "id": "5f7c5895e0e3405bb69d87a322028646",
+      "kind": "render",
+      "scene": "<local-evidence>\\second-mesh.blend",
+      "state": "passed",
+      "submitted": 1793751809.2407298,
+      "started": 1793751809.3917625,
+      "finished": 1793751828.6611135,
+      "detail": "Native four-tile frame in frame.png.json"
+    },
+    "second-camera-cleanup-failure": {
+      "id": "19df7895746641e38cccfdc788a791fc",
+      "kind": "render",
+      "scene": "<local-evidence>\\second-mesh.blend",
+      "state": "failed",
+      "submitted": 1793751669.058395,
+      "started": 1793751669.4746056,
+      "finished": 1793751687.0604193,
+      "detail": "Blender launcher exited 1; inspect blender.log"
+    },
+    "viewport-review": {
+      "id": "e4e37e11fe5845cda96ccdd7b4aa242a",
+      "kind": "viewport",
+      "scene": null,
+      "state": "passed",
+      "submitted": 1793751520.7113254,
+      "started": 1793751521.1438344,
+      "finished": 1793751667.340932,
+      "detail": "Viewport closed; verified frame for 'second-mesh.blend' in view.json"
+    },
+    "viewport-selection-failure": {
+      "id": "006705518e1c47f8adbb4af4aa77cedd",
+      "kind": "viewport",
+      "scene": null,
+      "state": "failed",
+      "submitted": 1793751053.2387657,
+      "started": 1793751053.2557683,
+      "finished": 1793751518.6250086,
+      "detail": "Blender launcher exited 4294967295; inspect blender.log"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "pid": 7400,
+  "file": "thpu-lab-demo.blend",
+  "file_generation": 2,
+  "routing_enabled": true,
+  "selected_engine": "THPU_RASTER",
+  "scope": "opaque_mesh_preview_and_camera",
+  "scene_object_types_at_selection": {
+    "CAMERA": 1,
+    "MESH": 94
+  },
+  "last_native_frame": {
+    "kind": "viewport",
+    "sequence": 24,
+    "width": 640,
+    "height": 366,
+    "vertices": 11044,
+    "triangles": 20304,
+    "perturb_tile": -1,
+    "projection": {
+      "vertices": 11044,
+      "tile_qmuls": [
+        341947,
+        342702,
+        349875,
+        349674
+      ],
+      "nontrivial_products": 97707
+    },
+    "surfaces": {
+      "textured_triangles": 0,
+      "display_fallback_triangles": 0,
+      "images": 0
+    },
+    "native": {
+      "input_triangles": 20304,
+      "raster_triangles": 20299,
+      "clipped_out": 8,
+      "degenerate": 1,
+      "tiles": [
+        {
+          "edge_qmuls": 562482,
+          "shade_qmuls": 487899,
+          "candidate_samples": 1212381,
+          "covered_samples": 190032,
+          "depth_rejects": 27399,
+          "color_writes": 162633,
+          "completed": 1050381,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 418801,
+          "shade_qmuls": 448386,
+          "candidate_samples": 1197079,
+          "covered_samples": 170119,
+          "depth_rejects": 20657,
+          "color_writes": 149462,
+          "completed": 867187,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 448880,
+          "shade_qmuls": 554988,
+          "candidate_samples": 1601899,
+          "covered_samples": 226342,
+          "depth_rejects": 41346,
+          "color_writes": 184996,
+          "completed": 1003868,
+          "texture_samples": 0
+        },
+        {
+          "edge_qmuls": 687044,
+          "shade_qmuls": 606993,
+          "candidate_samples": 1686156,
+          "covered_samples": 254112,
+          "depth_rejects": 51781,
+          "color_writes": 202331,
+          "completed": 1294037,
+          "texture_samples": 0
+        }
+      ],
+      "mode": "four_tile_isa"
+    },
+    "rgba_sha256": "4cfc197023cda8053f5355e8a23660dcbedeff175c8437731b90f7600ed127f3"
+  }
+}

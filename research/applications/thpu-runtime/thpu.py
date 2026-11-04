@@ -1,5 +1,6 @@
 """AnharmonicLabs ThPU graphics and language runtime launcher. Python 3.9+."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import os
 from pathlib import Path
@@ -7,9 +8,30 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parent
 MESA = "e833d30337077e5890bf6a7147b7f2d27526b6f4647b32d8c8151fc57860c7f2"
+
+
+@contextmanager
+def session_directory(prefix="ThPU-session-"):
+    """Retry transient Windows executable locks when retiring our own staging."""
+    temporary = tempfile.TemporaryDirectory(prefix=prefix)
+    target = Path(temporary.name).resolve()
+    if target.parent != Path(tempfile.gettempdir()).resolve() or not target.name.startswith(prefix):
+        raise RuntimeError('Unexpected staging directory; refusing cleanup')
+    try:
+        yield str(target)
+    finally:
+        for attempt in range(21):
+            try:
+                temporary.cleanup()
+                break
+            except PermissionError:
+                if os.name != 'nt' or attempt == 20:
+                    raise
+                time.sleep(.5)
 
 
 def sha(path):
@@ -71,7 +93,7 @@ def graphics(action, args):
             p.error("--out must be a fresh .png path; select another filename")
         output.parent.mkdir(parents=True,exist_ok=True)
         env["THPU_STILL_OUT"]=str(output)
-    with tempfile.TemporaryDirectory(prefix="ThPU-session-") as temp:
+    with session_directory() as temp:
         work=Path(temp)
         config=work/"profile/config"
         config.mkdir(parents=True)

@@ -36,6 +36,7 @@ def arguments(argv):
 
 
 def launch(args):
+    launch_start = perf_counter_ns()
     sys.path.insert(0, str(args.runtime))
     import thpu
     exe = thpu.find_blender(args.blender or os.getenv('BLENDER_BIN'))
@@ -56,7 +57,16 @@ def launch(args):
                '--out', str(args.out), '--repeats', str(args.repeats)]
         if args.frames:
             cmd.extend(['--frames', *map(str, args.frames)])
+        child_start = perf_counter_ns()
         subprocess.run(cmd, check=True, env=env)
+        child_finished = perf_counter_ns()
+        report = json.loads(args.out.read_text(encoding='utf-8'))
+        report['launcher_ms'] = {
+            'staging_and_setup': (child_start-launch_start)/1e6,
+            'child_startup_renders_and_shutdown': (child_finished-child_start)/1e6,
+            'total_before_cleanup': (child_finished-launch_start)/1e6,
+        }
+        args.out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
 def profile(args):

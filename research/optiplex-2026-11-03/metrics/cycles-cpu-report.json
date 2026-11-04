@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-03T20:44:57.212830+00:00",
+  "blender": "5.2.3 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 2,
+  "resolution": [
+    256,
+    256
+  ],
+  "samples": 16,
+  "render_operator_seconds": 0.6611118000000715,
+  "tile_qmuls": [
+    12,
+    12,
+    12,
+    12
+  ],
+  "vertices": 8,
+  "coordinate_error": 0.0,
+  "output": ".\\metrics\\cycles-cpu-256.png",
+  "scope": "One factory-scene cube transformed by ThPU; Cycles performs CPU path tracing. One cold render; no claim of ThPU rendering acceleration or interactive FPS."
+}

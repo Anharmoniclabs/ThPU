@@ -1,0 +1,3 @@
+EXPORTS
+ thpu_draw_rgba8
+ thpu_raster_error

@@ -1,0 +1,34 @@
+# Blender 5.2.3, Commit date: 2026-10-21 09:21, Hash e13b728c6880
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FF6727ABDDE
+Exception Module      : blender.exe
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000000 (read)
+	Parameters[1] (address) : 0x0000000000000008
+
+
+Stack trace:
+blender.exe         :0x00007FF6727ABDD0  blender::GPU_texture_extend_mode
+blender.exe         :0x00007FF67367C2F0  blender::draw::VolumeModule::VolumeModule
+blender.exe         :0x00007FF67367C160  blender::draw::DRW_volume_init
+blender.exe         :0x00007FF672550970  blender::DRWContext::acquire_data
+blender.exe         :0x00007FF6725549D0  blender::DRW_draw_select_loop
+blender.exe         :0x00007FF67275AE30  blender::view3d_gpu_select_ex
+blender.exe         :0x00007FF6749CFA60  blender::mixed_bones_object_selectbuffer
+blender.exe         :0x00007FF6749C71E0  blender::view3d_select_exec
+blender.exe         :0x00007FF6749C71A0  blender::view3d_select_invoke
+blender.exe         :0x00007FF671E61A00  blender::wm_operator_invoke
+blender.exe         :0x00007FF671E62AB0  blender::wm_handler_operator_call
+blender.exe         :0x00007FF671E63470  blender::wm_handlers_do_intern
+blender.exe         :0x00007FF671E5C4D0  blender::wm_handlers_do
+blender.exe         :0x00007FF671E5ADF0  blender::wm_event_do_handlers
+blender.exe         :0x00007FF671E52F50  blender::WM_main
+blender.exe         :0x00007FF671A11030  main
+blender.exe         :0x00007FF6766197F4  __scrt_common_main_seh
+KERNEL32.DLL        :0x00007FFE59B27360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFE5BADCC70  RtlUserThreadStart

@@ -1,5 +1,7 @@
 # OptiPlex research record
 
+The [2026-11-04 native Windows deployment report](../optiplex-always-on-2026-11-04/README.md) supersedes the owner-transcript-only scope for the new always-on runtime. It contains actual completed dispatcher jobs, a same-process two-project viewport review, seven warm camera measurements per implementation, exact pixel controls, and an unresolved selection crash. The [earlier complete local package](../optiplex-2026-11-03/README.md) is also present; its 67 recorded original file hashes were rechecked without changing that workspace. Next-normal-sign-in verification is armed and remains pending.
+
 These observations come from the owner's Windows reports and console transcripts. The repositories and checksums below identify related reproducible code. The original machine-specific logs and scenes remain with the owner. Linux replay evidence and Windows results are labeled separately.
 
 | Windows experiment | Observation supplied by the owner | What the result establishes |

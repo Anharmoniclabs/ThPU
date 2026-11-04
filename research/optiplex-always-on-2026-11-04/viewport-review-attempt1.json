@@ -1,0 +1,94 @@
+{
+  "pid": 7400,
+  "frames": [
+    {
+      "pid": 7400,
+      "file": "thpu-lab-demo.blend",
+      "file_generation": 2,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 94
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 1,
+        "width": 640,
+        "height": 366,
+        "vertices": 11044,
+        "triangles": 20304,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 11044,
+          "tile_qmuls": [
+            358489,
+            358836,
+            366665,
+            366396
+          ],
+          "nontrivial_products": 97707
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 20304,
+          "raster_triangles": 20297,
+          "clipped_out": 8,
+          "degenerate": 3,
+          "tiles": [
+            {
+              "edge_qmuls": 384088,
+              "shade_qmuls": 417189,
+              "candidate_samples": 718124,
+              "covered_samples": 152275,
+              "depth_rejects": 13212,
+              "color_writes": 139063,
+              "completed": 801277,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 277526,
+              "shade_qmuls": 398178,
+              "candidate_samples": 709644,
+              "covered_samples": 142662,
+              "depth_rejects": 9936,
+              "color_writes": 132726,
+              "completed": 675704,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 299538,
+              "shade_qmuls": 449559,
+              "candidate_samples": 904673,
+              "covered_samples": 169780,
+              "depth_rejects": 19927,
+              "color_writes": 149853,
+              "completed": 749097,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 443902,
+              "shade_qmuls": 474597,
+              "candidate_samples": 949029,
+              "covered_samples": 183158,
+              "depth_rejects": 24959,
+              "color_writes": 158199,
+              "completed": 918499,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "d6d2906552a5d176cc577bd496e0699f99d6ed263b4018a9b18101fe099bf634"
+      }
+    }
+  ],
+  "started": 1793751068.6836412,
+  "result": "ERROR",
+  "error": "Traceback (most recent call last):\n  File \"<checkout>\\research\\applications\\always-on-thpu\\blender\\qa\\review_viewport.py\", line 73, in tick\n    assert frame['rgba_sha256'] != report['frames'][-1]['last_native_frame']['rgba_sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

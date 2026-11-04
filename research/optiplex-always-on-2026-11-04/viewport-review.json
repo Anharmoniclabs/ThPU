@@ -1,0 +1,351 @@
+{
+  "pid": 1020,
+  "frames": [
+    {
+      "pid": 1020,
+      "file": "thpu-lab-demo.blend",
+      "file_generation": 2,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 94
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 1,
+        "width": 640,
+        "height": 366,
+        "vertices": 11044,
+        "triangles": 20304,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 11044,
+          "tile_qmuls": [
+            358489,
+            358836,
+            366665,
+            366396
+          ],
+          "nontrivial_products": 97707
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 20304,
+          "raster_triangles": 20297,
+          "clipped_out": 8,
+          "degenerate": 3,
+          "tiles": [
+            {
+              "edge_qmuls": 384088,
+              "shade_qmuls": 417189,
+              "candidate_samples": 718124,
+              "covered_samples": 152275,
+              "depth_rejects": 13212,
+              "color_writes": 139063,
+              "completed": 801277,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 277526,
+              "shade_qmuls": 398178,
+              "candidate_samples": 709644,
+              "covered_samples": 142662,
+              "depth_rejects": 9936,
+              "color_writes": 132726,
+              "completed": 675704,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 299538,
+              "shade_qmuls": 449559,
+              "candidate_samples": 904673,
+              "covered_samples": 169780,
+              "depth_rejects": 19927,
+              "color_writes": 149853,
+              "completed": 749097,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 443902,
+              "shade_qmuls": 474597,
+              "candidate_samples": 949029,
+              "covered_samples": 183158,
+              "depth_rejects": 24959,
+              "color_writes": 158199,
+              "completed": 918499,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "d6d2906552a5d176cc577bd496e0699f99d6ed263b4018a9b18101fe099bf634"
+      }
+    },
+    {
+      "pid": 1020,
+      "file": "thpu-lab-demo.blend",
+      "file_generation": 2,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 94
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 2,
+        "width": 640,
+        "height": 366,
+        "vertices": 11044,
+        "triangles": 20304,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 11044,
+          "tile_qmuls": [
+            472060,
+            472226,
+            481973,
+            481855
+          ],
+          "nontrivial_products": 130276
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 20304,
+          "raster_triangles": 20298,
+          "clipped_out": 8,
+          "degenerate": 2,
+          "tiles": [
+            {
+              "edge_qmuls": 437528,
+              "shade_qmuls": 432816,
+              "candidate_samples": 828696,
+              "covered_samples": 160100,
+              "depth_rejects": 15828,
+              "color_writes": 144272,
+              "completed": 870344,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 341620,
+              "shade_qmuls": 409725,
+              "candidate_samples": 881797,
+              "covered_samples": 148686,
+              "depth_rejects": 12111,
+              "color_writes": 136575,
+              "completed": 751345,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 619385,
+              "shade_qmuls": 548475,
+              "candidate_samples": 1917178,
+              "covered_samples": 223182,
+              "depth_rejects": 40357,
+              "color_writes": 182825,
+              "completed": 1167860,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 1010999,
+              "shade_qmuls": 653715,
+              "candidate_samples": 2334834,
+              "covered_samples": 278990,
+              "depth_rejects": 61085,
+              "color_writes": 217905,
+              "completed": 1664714,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "a977c1b5358d40cedbf66769819483467489336f9c9dc922f4c7711558b4fef7"
+      }
+    },
+    {
+      "pid": 1020,
+      "file": "second-mesh.blend",
+      "file_generation": 3,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 3
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 1,
+        "width": 640,
+        "height": 366,
+        "vertices": 1130,
+        "triangles": 2252,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 1130,
+          "tile_qmuls": [
+            38981,
+            49168,
+            49012,
+            49488
+          ],
+          "nontrivial_products": 12504
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 2252,
+          "raster_triangles": 2252,
+          "clipped_out": 0,
+          "degenerate": 0,
+          "tiles": [
+            {
+              "edge_qmuls": 37315,
+              "shade_qmuls": 22923,
+              "candidate_samples": 33397,
+              "covered_samples": 8708,
+              "depth_rejects": 1067,
+              "color_writes": 7641,
+              "completed": 60238,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 116689,
+              "shade_qmuls": 20784,
+              "candidate_samples": 49297,
+              "covered_samples": 11422,
+              "depth_rejects": 4494,
+              "color_writes": 6928,
+              "completed": 137473,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 104589,
+              "shade_qmuls": 32304,
+              "candidate_samples": 50167,
+              "covered_samples": 11682,
+              "depth_rejects": 914,
+              "color_writes": 10768,
+              "completed": 136893,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 144756,
+              "shade_qmuls": 27372,
+              "candidate_samples": 52508,
+              "covered_samples": 12742,
+              "depth_rejects": 3618,
+              "color_writes": 9124,
+              "completed": 172128,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "9ffd15f7a4c1ec1927409998aa9233e776e3a290a1d380f48efec26fd9e885eb"
+      }
+    },
+    {
+      "pid": 1020,
+      "file": "second-mesh.blend",
+      "file_generation": 3,
+      "routing_enabled": true,
+      "selected_engine": "THPU_RASTER",
+      "scope": "opaque_mesh_preview_and_camera",
+      "scene_object_types_at_selection": {
+        "CAMERA": 1,
+        "MESH": 3
+      },
+      "last_native_frame": {
+        "kind": "viewport",
+        "sequence": 2,
+        "width": 640,
+        "height": 366,
+        "vertices": 1130,
+        "triangles": 2252,
+        "perturb_tile": -1,
+        "projection": {
+          "vertices": 1130,
+          "tile_qmuls": [
+            38653,
+            47829,
+            47640,
+            48117
+          ],
+          "nontrivial_products": 12504
+        },
+        "surfaces": {
+          "textured_triangles": 0,
+          "display_fallback_triangles": 0,
+          "images": 0
+        },
+        "native": {
+          "input_triangles": 2252,
+          "raster_triangles": 2252,
+          "clipped_out": 0,
+          "degenerate": 0,
+          "tiles": [
+            {
+              "edge_qmuls": 27364,
+              "shade_qmuls": 15237,
+              "candidate_samples": 15309,
+              "covered_samples": 5722,
+              "depth_rejects": 643,
+              "color_writes": 5079,
+              "completed": 42601,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 118124,
+              "shade_qmuls": 25761,
+              "candidate_samples": 49596,
+              "covered_samples": 13078,
+              "depth_rejects": 4491,
+              "color_writes": 8587,
+              "completed": 143885,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 121840,
+              "shade_qmuls": 30315,
+              "candidate_samples": 40624,
+              "covered_samples": 11190,
+              "depth_rejects": 1085,
+              "color_writes": 10105,
+              "completed": 152155,
+              "texture_samples": 0
+            },
+            {
+              "edge_qmuls": 120603,
+              "shade_qmuls": 25395,
+              "candidate_samples": 42087,
+              "covered_samples": 11884,
+              "depth_rejects": 3419,
+              "color_writes": 8465,
+              "completed": 145998,
+              "texture_samples": 0
+            }
+          ],
+          "mode": "four_tile_isa"
+        },
+        "rgba_sha256": "6d50b3323f7f504d6b975c6c1099914d9455874c91b28b8e05cd1bdbfb5dca9e"
+      }
+    }
+  ],
+  "started": 1793751540.9707565,
+  "result": "PASS"
+}

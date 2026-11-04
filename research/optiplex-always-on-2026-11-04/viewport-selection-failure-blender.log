@@ -1,0 +1,8 @@
+
+00:05.078  blend            | Read blend: "<runtime-releases>\4885fb3b6f1318ad\ThPU-Runtime\blender\demo\thpu-lab-demo.blend"
+Win32 Error# (0): The operation completed successfully.
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF6727ABDDE
+Module  : blender.exe
+Thread  : 00002c0c
+Writing: <user-home>\AppData\Local\Temp\thpu-lab-demo.crash.txt

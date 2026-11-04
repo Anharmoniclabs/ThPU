@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_revision": "f21135922a7c0e3bd935ef95088b727478083e31",
+  "repository_location_reproduction": "runs/20261103T232838.027443Z",
+  "functional_routes": 8840,
+  "raster_trials": 48,
+  "blender_rgb_delta": 0,
+  "saved_scene_reopen": "PASS",
+  "rebuilt_dll_matches_original": false,
+  "published_original_scene_relative_output_reopen": "PASS",
+  "notes": [
+    "PowerShell process-only ExecutionPolicy Bypass was needed; no persistent policy changed.",
+    "Background Blender reported an optional thumbnail-cache error in the sandbox; scene save and separate reopen passed.",
+    "No new SSD commands or firmware operations were performed for publication.",
+    "Relocated rebuild produced a different DLL hash; functional output passed. Byte-reproducible builds are not established. Original binary/build manifest retained."
+  ]
+}

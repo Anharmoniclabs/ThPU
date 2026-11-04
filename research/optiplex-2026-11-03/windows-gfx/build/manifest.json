@@ -1,0 +1,29 @@
+{
+  "backend": "CPU functional ThPU ISA; sequential addressed tiles",
+  "compiler": "clang version 23.1.4 (https://github.com/llvm/llvm-project 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files\\LLVM\\bin\nBuild config: +alloc:rpmalloc\n",
+  "command": [
+    "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+    "-std=c++17",
+    "-O2",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-shared",
+    "-fuse-ld=lld",
+    "-I<LOCAL_WORKSPACE>\\source-f211359\\research\\applications\\openarena\\include",
+    "-I<LOCAL_WORKSPACE>\\source-f211359\\research\\applications\\vulkan\\tiles",
+    "<LOCAL_WORKSPACE>\\source-f211359\\research\\applications\\openarena\\emulator\\isa.cpp",
+    "<LOCAL_WORKSPACE>\\source-f211359\\research\\applications\\vulkan\\tiles\\thpu_raster.cpp",
+    "-Wl,/def:<LOCAL_WORKSPACE>\\windows-gfx\\build\\thpu_gfx.def",
+    "-o",
+    "<LOCAL_WORKSPACE>\\windows-gfx\\build\\thpu_gfx.dll"
+  ],
+  "source_sha256": {
+    "research\\applications\\openarena\\emulator\\isa.cpp": "61021937e13f9d0db685ace225740ea7a006dc84daddbc2819b37c9b893cb0db",
+    "research\\applications\\vulkan\\tiles\\thpu_raster.cpp": "4b123687c235faa43700e57262e4a79e0a145730f85bed625b5d603d07ab417c",
+    "research\\applications\\openarena\\include\\fabric.h": "bd010b358f6ed945265f8446fd986554d1536f1ef055cc5786da4db1918e2709",
+    "research\\applications\\openarena\\include\\tgpu_host.h": "09f92731983c0e84103167e1f7f8c672dfca80cc1dac942fffc7f909640e2dd2",
+    "research\\applications\\vulkan\\tiles\\thpu_raster.h": "5a24f4db269420221f1d2af6acf66385f8a80bac22675d8031ffa0c332722c59"
+  },
+  "dll_sha256": "98151d107760de309b6e29a68b2a7ace8e2ad92504edbc95aaa8e31c19ab81c7"
+}

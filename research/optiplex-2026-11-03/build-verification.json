@@ -1,0 +1,151 @@
+{
+    "status":  "verified",
+    "package":  "<USERPROFILE>\\Downloads\\ThPU_OptiPlex_Blender_52(1).zip",
+    "package_sha256":  "045b98579571f3b32e54c1fce836caecc97b1d22311c386ed0e9d581c3a5776b",
+    "source_commit":  "f21135922a7c0e3bd935ef95088b727478083e31",
+    "packaged_source_files_matching_commit":  7,
+    "note":  "Offline Windows launcher, probe and Mesa driver are separate from PR #6. Existing packaged DLL verified; no DLL rebuild was performed.",
+    "native_matrix_test":  ".\\validation\\native-matrix.txt",
+    "files":  [
+                  {
+                      "path":  "Launch.ps1",
+                      "bytes":  7293,
+                      "sha256":  "07bfbe4bca60158d4948d1516fe243b6e177517a7cf6f19e019f42e6d4991018"
+                  },
+                  {
+                      "path":  "probe.py",
+                      "bytes":  6309,
+                      "sha256":  "4d80ddbbbd68a8be6abd361fa7518885d7c97f9c5ff62e78634fc93b4d662a8d"
+                  },
+                  {
+                      "path":  "READ_ME.txt",
+                      "bytes":  2108,
+                      "sha256":  "10133e72e9c0d7ae6890f0f067578ec80d9bb84f1e07a19868826ab1a047fcfb"
+                  },
+                  {
+                      "path":  "Start.cmd",
+                      "bytes":  264,
+                      "sha256":  "302cedd31a4cb4dd64e4852b0efd2fc74dfd29ffce0ee09dc8d6f45b8e252dad"
+                  },
+                  {
+                      "path":  "thpu_matrix.dll",
+                      "bytes":  178688,
+                      "sha256":  "b04eeff9ebda7191a1775b9f148d83e02ed94ef41b1a9dbe311a96dd6839dd03"
+                  },
+                  {
+                      "path":  "mesa\\LLVM-LICENSE.txt",
+                      "bytes":  15141,
+                      "sha256":  "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+                  },
+                  {
+                      "path":  "mesa\\opengl32.dll",
+                      "bytes":  58635264,
+                      "sha256":  "e833d30337077e5890bf6a7147b7f2d27526b6f4647b32d8c8151fc57860c7f2"
+                  },
+                  {
+                      "path":  "mesa\\PROVENANCE.txt",
+                      "bytes":  952,
+                      "sha256":  "f003cea986178ec126951c69abbb8897acf894d1236193a512c9d0b25a01879e"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\copyright-lines.txt",
+                      "bytes":  43365,
+                      "sha256":  "bc9bdd038170f515a4bbbddd6a7a4e678d3273f840762bb901b8d8232dfe8291"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\docs\\license.rst",
+                      "bytes":  1816,
+                      "sha256":  "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\Apache-2.0",
+                      "bytes":  10045,
+                      "sha256":  "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\BSL-1.0",
+                      "bytes":  1649,
+                      "sha256":  "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\GPL-1.0-or-later",
+                      "bytes":  13047,
+                      "sha256":  "8ff76f1528e6e4e9400c0f6b1f2d19d4979aaac3bcc44bb707a55389132825c4"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\GPL-2.0-only",
+                      "bytes":  18424,
+                      "sha256":  "6667ad4063569cd53b13500550d93fcd3dc11bcf82c5514296af013a0b720ba5"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\MIT",
+                      "bytes":  1372,
+                      "sha256":  "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\SGI-B-2.0",
+                      "bytes":  1822,
+                      "sha256":  "686bf035a1fd22076416fd3b90370ac67771e884bf57f55693d51f8ce7c710a7"
+                  },
+                  {
+                      "path":  "mesa\\mesa-notices\\licenses\\exceptions\\Linux-Syscall-Note",
+                      "bytes":  1257,
+                      "sha256":  "9b4084655174654608fd037e9ddb4feeadfada01cd042e9c17b05aa7105b2b9f"
+                  },
+                  {
+                      "path":  "reference-linux\\report.json",
+                      "bytes":  630,
+                      "sha256":  "cb1af0e591ecfdf19b1f7055e999bd5d27860e3220675bbbd1c2e8cb2a8af00e"
+                  },
+                  {
+                      "path":  "reference-linux\\viewport.png",
+                      "bytes":  272598,
+                      "sha256":  "33eb4386f230ef1456faba77e69050b2fbef76db4ec753749db8ac03b0c1abb7"
+                  },
+                  {
+                      "path":  "src\\BUILD.md",
+                      "bytes":  1874,
+                      "sha256":  "94505b1c5544bb8c292e98b609ed16499271c6eb0f89dee3cca93c684d5fbb51"
+                  },
+                  {
+                      "path":  "src\\thpu_matrix.def",
+                      "bytes":  143,
+                      "sha256":  "b85ae53375240c38b7489f774a94757e78b63c935963e0d5bfe2cc2009200627"
+                  },
+                  {
+                      "path":  "src\\emulator\\isa.cpp",
+                      "bytes":  2010,
+                      "sha256":  "61021937e13f9d0db685ace225740ea7a006dc84daddbc2819b37c9b893cb0db"
+                  },
+                  {
+                      "path":  "src\\include\\fabric.h",
+                      "bytes":  430,
+                      "sha256":  "bd010b358f6ed945265f8446fd986554d1536f1ef055cc5786da4db1918e2709"
+                  },
+                  {
+                      "path":  "src\\include\\tgpu_host.h",
+                      "bytes":  1277,
+                      "sha256":  "09f92731983c0e84103167e1f7f8c672dfca80cc1dac942fffc7f909640e2dd2"
+                  },
+                  {
+                      "path":  "src\\include\\TILE_ORIGIN.json",
+                      "bytes":  811,
+                      "sha256":  "cc08018735b03430d8cf49a65cd76c92ccf46ef75f80bab16b17f129bfa6a69b"
+                  },
+                  {
+                      "path":  "src\\math\\matrix.cpp",
+                      "bytes":  5141,
+                      "sha256":  "81fa858a6159c5c9db04243ec2050e46ce98c34199f074e77dce86e2cf9932c6"
+                  },
+                  {
+                      "path":  "src\\math\\matrix.h",
+                      "bytes":  690,
+                      "sha256":  "a0881aed179fe3c8612a520e8055ebbb417d23bd8bab0a64cc2fdbbe8ca1972f"
+                  },
+                  {
+                      "path":  "src\\math\\test_matrix.py",
+                      "bytes":  3309,
+                      "sha256":  "09b0c596356ee210ccabbfb50dab7cd32cd2f40a5a1a299a6e6ee0c60c35ff25"
+                  }
+              ]
+}

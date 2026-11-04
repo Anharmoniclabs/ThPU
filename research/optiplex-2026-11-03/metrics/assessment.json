@@ -1,0 +1,201 @@
+{
+    "inspected_at":  "2026-11-03T20:46:00.2883979+00:00",
+    "hardware":  {
+                     "model":  "Dell OptiPlex 7040",
+                     "cpu":  "Intel Core i5-6600 @ 3.30GHz",
+                     "logical_processors":  4,
+                     "usable_ram_gib":  63.93,
+                     "available_ram_gib_at_inspection":  38.03,
+                     "os":  "Windows 10 Pro 22H2 build 19045",
+                     "sources":  "Read-only hardware registry and GlobalMemoryStatusEx; WMI queries unavailable."
+                 },
+    "latest_viewport_report_path":  "<LOCALAPPDATA>\\AnharmonicLabs\\ThPU-Blender\\runs\\20261103-203908-41958ebd\\report.json",
+    "latest_viewport_report_sha256":  "a9afa583358c2805aed5665a1100eab7a00e120786238ead43f3f73bc8fe9810",
+    "latest_viewport_report":  {
+                                   "status":  "PASS",
+                                   "blender":  "5.2.3 LTS",
+                                   "os":  "win32",
+                                   "stage":  "visible 3D viewport drew with ThPU mesh",
+                                   "seconds_since_probe_entry":  5.704,
+                                   "vertices":  8,
+                                   "tile_qmuls":  [
+                                                      12,
+                                                      12,
+                                                      12,
+                                                      12
+                                                  ],
+                                   "nontrivial_products":  48,
+                                   "reference_max_error":  0.0,
+                                   "evaluated_mesh_matches":  true,
+                                   "tile_library_sha256":  "b04eeff9ebda7191a1775b9f148d83e02ed94ef41b1a9dbe311a96dd6839dd03",
+                                   "renderer":  "llvmpipe (LLVM 23.1.4, 256 bits)",
+                                   "gl_version":  "4.6 (Core Profile) Mesa 26.2.6",
+                                   "backend":  "OPENGL",
+                                   "viewport_draw_observed":  true,
+                                   "viewport_px":  [
+                                                       1572,
+                                                       899
+                                                   ]
+                               },
+    "matrix_benchmark":  {
+                             "status":  "PASS",
+                             "timestamp_utc":  "2026-11-03T20:44:44.901051+00:00",
+                             "dll_sha256":  "b04eeff9ebda7191a1775b9f148d83e02ed94ef41b1a9dbe311a96dd6839dd03",
+                             "numpy_version":  "2.3.4",
+                             "seed":  7040,
+                             "scope":  "General binary32 4x4 transforms; seven warm samples per size; preallocated output; one caller thread; separate NumPy multiply/add reference; no graphics rendering.",
+                             "conditions":  "Existing Blender sessions kept open; background system activity was not controlled. NumPy reference is not a tuned native C++ baseline.",
+                             "results":  [
+                                             {
+                                                 "vertices_per_call":  1024,
+                                                 "samples":  7,
+                                                 "thpu_ms":  [
+                                                                 1.5248,
+                                                                 1.6551,
+                                                                 1.6664,
+                                                                 1.5261,
+                                                                 1.5116,
+                                                                 2.061,
+                                                                 1.5468
+                                                             ],
+                                                 "thpu_median_ms":  1.5468,
+                                                 "thpu_vertices_per_second":  662011.8955262478,
+                                                 "numpy_reference_ms":  [
+                                                                            0.0821,
+                                                                            0.1208,
+                                                                            0.1032,
+                                                                            0.0757,
+                                                                            0.0799,
+                                                                            0.0744,
+                                                                            0.0928
+                                                                        ],
+                                                 "numpy_reference_median_ms":  0.0821,
+                                                 "thpu_over_numpy_time_ratio":  18.840438489646772,
+                                                 "tile_qmuls_per_call":  [
+                                                                             44655,
+                                                                             44355,
+                                                                             44490,
+                                                                             44550
+                                                                         ],
+                                                 "nontrivial_products_per_call":  12288,
+                                                 "bitwise_equal":  true,
+                                                 "max_absolute_error":  0.0
+                                             },
+                                             {
+                                                 "vertices_per_call":  16384,
+                                                 "samples":  7,
+                                                 "thpu_ms":  [
+                                                                 30.6367,
+                                                                 30.4042,
+                                                                 31.0401,
+                                                                 28.6827,
+                                                                 26.7824,
+                                                                 26.0758,
+                                                                 26.2818
+                                                             ],
+                                                 "thpu_median_ms":  28.6827,
+                                                 "thpu_vertices_per_second":  571215.4016183971,
+                                                 "numpy_reference_ms":  [
+                                                                            1.0939,
+                                                                            1.7088,
+                                                                            5.9291,
+                                                                            1.1631,
+                                                                            1.7843,
+                                                                            1.2114,
+                                                                            1.0559
+                                                                        ],
+                                                 "numpy_reference_median_ms":  1.2114,
+                                                 "thpu_over_numpy_time_ratio":  23.67731550272412,
+                                                 "tile_qmuls_per_call":  [
+                                                                             743230,
+                                                                             742333,
+                                                                             740976,
+                                                                             742632
+                                                                         ],
+                                                 "nontrivial_products_per_call":  196608,
+                                                 "bitwise_equal":  true,
+                                                 "max_absolute_error":  0.0
+                                             },
+                                             {
+                                                 "vertices_per_call":  65536,
+                                                 "samples":  7,
+                                                 "thpu_ms":  [
+                                                                 114.6369,
+                                                                 98.6521,
+                                                                 97.2962,
+                                                                 99.7004,
+                                                                 111.63,
+                                                                 111.3069,
+                                                                 99.4441
+                                                             ],
+                                                 "thpu_median_ms":  99.7004,
+                                                 "thpu_vertices_per_second":  657329.3587588415,
+                                                 "numpy_reference_ms":  [
+                                                                            8.9526,
+                                                                            5.1599,
+                                                                            4.4877,
+                                                                            3.8713,
+                                                                            6.3752,
+                                                                            5.043,
+                                                                            4.0744
+                                                                        ],
+                                                 "numpy_reference_median_ms":  5.043,
+                                                 "thpu_over_numpy_time_ratio":  19.770057505453103,
+                                                 "tile_qmuls_per_call":  [
+                                                                             2782010,
+                                                                             2782875,
+                                                                             2781689,
+                                                                             2781667
+                                                                         ],
+                                                 "nontrivial_products_per_call":  786432,
+                                                 "bitwise_equal":  true,
+                                                 "max_absolute_error":  0.0
+                                             }
+                                         ]
+                         },
+    "cycles_cpu_render":  {
+                              "status":  "PASS",
+                              "timestamp_utc":  "2026-11-03T20:44:57.212830+00:00",
+                              "blender":  "5.2.3 LTS",
+                              "engine":  "CYCLES",
+                              "device":  "CPU",
+                              "threads":  2,
+                              "resolution":  [
+                                                 256,
+                                                 256
+                                             ],
+                              "samples":  16,
+                              "render_operator_seconds":  0.6611118000000715,
+                              "tile_qmuls":  [
+                                                 12,
+                                                 12,
+                                                 12,
+                                                 12
+                                             ],
+                              "vertices":  8,
+                              "coordinate_error":  0.0,
+                              "output":  ".\\metrics\\cycles-cpu-256.png",
+                              "scope":  "One factory-scene cube transformed by ThPU; Cycles performs CPU path tracing. One cold render; no claim of ThPU rendering acceleration or interactive FPS."
+                          },
+    "interpretation":  [
+                           "Windows Blender viewport compatibility and exact ThPU geometry are verified for the tested cube.",
+                           "Small Cycles CPU rendering is verified separately; Cycles performs path tracing, not ThPU.",
+                           "The Windows matrix engine executes its four addressed software tiles sequentially in the caller thread.",
+                           "Current matrix benchmark demonstrates correctness but is slower than the staged NumPy reference on these inputs.",
+                           "No viewport FPS, large-scene capacity, Windows game FPS, CUDA, or complete Vulkan/DirectX compatibility was measured.",
+                           "Repository OpenArena, Red Eclipse, Freedoom and inference results come from separate Linux runs; do not transfer their rates to this OptiPlex."
+                       ],
+    "baseline_report_preserved":  ".\\baseline\\20261103-201626-2db48e36\\report.json",
+    "interactive_reliability":  {
+                                    "viewport_pass_observed":  "2026-11-03 20:39:31 local",
+                                    "subsequent_hang":  "2026-11-03 20:43:33 local",
+                                    "windows_event_id":  1002,
+                                    "exit_code_decimal":  -805306369,
+                                    "exit_code_hex":  "0xCFFFFFFF",
+                                    "exception_name":  "STATUS_APPLICATION_HANG",
+                                    "cause":  "Unknown; stderr empty. Windows confirmed Blender stopped responding and was closed.",
+                                    "conclusion":  "Startup and geometry correctness passed, but interactive stability is not established.",
+                                    "occurred_before_new_benchmarks":  true,
+                                    "evidence":  ".\\metrics\\application-hang-events.json"
+                                }
+}

@@ -71,6 +71,16 @@ if ($Action -eq 'Uninstall' -and $owned) {
     Remove-Item -LiteralPath $linkPath
     Write-Output 'ThPU sign-in startup removed.'
 }
+if ($Action -eq 'Uninstall') {
+    $verifierPath = Join-Path $startupDirectory 'AnharmonicLabs ThPU next sign-in verification.lnk'
+    if (Test-Path -LiteralPath $verifierPath) {
+        $verifier = (New-Object -ComObject WScript.Shell).CreateShortcut($verifierPath)
+        if ($verifier.Description -eq 'AnharmonicLabs ThPU next-sign-in verifier v1' -and
+            $verifier.Arguments -match '^"[^"]+\\verify_signin\.py" --check$') {
+            Remove-Item -LiteralPath $verifierPath
+        }
+    }
+}
 $pythonPath = Get-PythonExecutable $owned
 switch ($Action) {
     'Install' {
@@ -116,7 +126,7 @@ switch ($Action) {
 }
 # Install and Start both enter here. A second process yields to the worker lock.
 $pythonw = (Get-Item -LiteralPath (Join-Path ([IO.Path]::GetDirectoryName($pythonPath)) 'pythonw.exe')).FullName
-Start-Process -FilePath $pythonw -ArgumentList $serveArguments -WorkingDirectory $PSScriptRoot
+Start-Process -FilePath $pythonw -ArgumentList $serveArguments -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
 for ($attempt = 0; $attempt -lt 12; $attempt++) {
     Start-Sleep -Milliseconds 350
     $statusText = & $pythonPath $servicePath status

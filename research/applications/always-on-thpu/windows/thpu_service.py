@@ -143,6 +143,11 @@ def viewport_worker(runtime, blender, receipt, scene):
         cmd += ["--python-expr", "import bpy, os; from pathlib import Path; "
                 "assert Path(bpy.data.filepath).resolve() == Path(os.environ['THPU_INITIAL_SCENE']), "
                 "'Blender did not open the submitted project'"]
+        # Explicit developer opt-in, inherited only by a deliberately launched worker.
+        # Normal sign-in startup has no QA hook and opens the requested project alone.
+        if env.get("THPU_VIEWPORT_QA"):
+            qa = Path(env["THPU_VIEWPORT_QA"]).resolve(strict=True)
+            cmd += ["--python", str(qa)]
         return subprocess.call(cmd, env=env)
 
 

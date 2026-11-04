@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-03T20:44:44.901051+00:00",
+  "dll_sha256": "b04eeff9ebda7191a1775b9f148d83e02ed94ef41b1a9dbe311a96dd6839dd03",
+  "numpy_version": "2.3.4",
+  "seed": 7040,
+  "scope": "General binary32 4x4 transforms; seven warm samples per size; preallocated output; one caller thread; separate NumPy multiply/add reference; no graphics rendering.",
+  "conditions": "Existing Blender sessions kept open; background system activity was not controlled. NumPy reference is not a tuned native C++ baseline.",
+  "results": [
+    {
+      "vertices_per_call": 1024,
+      "samples": 7,
+      "thpu_ms": [
+        1.5248,
+        1.6551,
+        1.6664,
+        1.5261,
+        1.5116,
+        2.061,
+        1.5468
+      ],
+      "thpu_median_ms": 1.5468,
+      "thpu_vertices_per_second": 662011.8955262478,
+      "numpy_reference_ms": [
+        0.0821,
+        0.1208,
+        0.1032,
+        0.0757,
+        0.0799,
+        0.0744,
+        0.0928
+      ],
+      "numpy_reference_median_ms": 0.0821,
+      "thpu_over_numpy_time_ratio": 18.840438489646772,
+      "tile_qmuls_per_call": [
+        44655,
+        44355,
+        44490,
+        44550
+      ],
+      "nontrivial_products_per_call": 12288,
+      "bitwise_equal": true,
+      "max_absolute_error": 0.0
+    },
+    {
+      "vertices_per_call": 16384,
+      "samples": 7,
+      "thpu_ms": [
+        30.6367,
+        30.4042,
+        31.0401,
+        28.6827,
+        26.7824,
+        26.0758,
+        26.2818
+      ],
+      "thpu_median_ms": 28.6827,
+      "thpu_vertices_per_second": 571215.4016183971,
+      "numpy_reference_ms": [
+        1.0939,
+        1.7088,
+        5.9291,
+        1.1631,
+        1.7843,
+        1.2114,
+        1.0559
+      ],
+      "numpy_reference_median_ms": 1.2114,
+      "thpu_over_numpy_time_ratio": 23.67731550272412,
+      "tile_qmuls_per_call": [
+        743230,
+        742333,
+        740976,
+        742632
+      ],
+      "nontrivial_products_per_call": 196608,
+      "bitwise_equal": true,
+      "max_absolute_error": 0.0
+    },
+    {
+      "vertices_per_call": 65536,
+      "samples": 7,
+      "thpu_ms": [
+        114.6369,
+        98.6521,
+        97.2962,
+        99.7004,
+        111.63,
+        111.3069,
+        99.4441
+      ],
+      "thpu_median_ms": 99.7004,
+      "thpu_vertices_per_second": 657329.3587588415,
+      "numpy_reference_ms": [
+        8.9526,
+        5.1599,
+        4.4877,
+        3.8713,
+        6.3752,
+        5.043,
+        4.0744
+      ],
+      "numpy_reference_median_ms": 5.043,
+      "thpu_over_numpy_time_ratio": 19.770057505453103,
+      "tile_qmuls_per_call": [
+        2782010,
+        2782875,
+        2781689,
+        2781667
+      ],
+      "nontrivial_products_per_call": 786432,
+      "bitwise_equal": true,
+      "max_absolute_error": 0.0
+    }
+  ]
+}

@@ -214,7 +214,9 @@ class ThPURenderEngine(bpy.types.RenderEngine):
             result = self.begin_result(0, 0, w, h)
             try:
                 linear = rgba[::-1].astype(np.float32) / 255.0
-                result.layers[0].passes["Combined"].rect = linear.reshape(-1, 4)
+                # Use Blender's contiguous float buffer path. Assigning an Nx4
+                # NumPy sequence boxes every scalar at the RNA boundary.
+                result.layers[0].passes["Combined"].rect.foreach_set(linear.ravel())
             except Exception:
                 self.end_result(result, cancel=True)
                 raise

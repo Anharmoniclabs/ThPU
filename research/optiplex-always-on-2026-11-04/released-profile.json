@@ -1,0 +1,496 @@
+{
+  "blender": "5.2.3 LTS",
+  "platform": "win32",
+  "scene_file": "thpu-lab-demo.blend",
+  "engine": "THPU_RASTER",
+  "samples": [
+    {
+      "frame": 1,
+      "warmup": true,
+      "width": 960,
+      "height": 640,
+      "triangles": 20304,
+      "ms": {
+        "scene_gather": 79.1017,
+        "vertex_project": 36.6937,
+        "raster_api": 181.0854,
+        "engine_other": 1583.2658,
+        "blender_other": 18.5964,
+        "total": 1898.743
+      },
+      "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "projection": {
+        "vertices": 11044,
+        "tile_qmuls": [
+          349950,
+          350501,
+          358017,
+          357759
+        ],
+        "nontrivial_products": 97707
+      },
+      "raster": {
+        "input_triangles": 20304,
+        "raster_triangles": 20300,
+        "clipped_out": 8,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 1225443,
+            "shade_qmuls": 1514139,
+            "candidate_samples": 4753372,
+            "covered_samples": 623647,
+            "depth_rejects": 118934,
+            "color_writes": 504713,
+            "completed": 2739582,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 888150,
+            "shade_qmuls": 1342656,
+            "candidate_samples": 4708820,
+            "covered_samples": 537161,
+            "depth_rejects": 89609,
+            "color_writes": 447552,
+            "completed": 2230806,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 971174,
+            "shade_qmuls": 1805274,
+            "candidate_samples": 6446187,
+            "covered_samples": 781186,
+            "depth_rejects": 179428,
+            "color_writes": 601758,
+            "completed": 2776448,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 1497767,
+            "shade_qmuls": 2031120,
+            "candidate_samples": 6785021,
+            "covered_samples": 901676,
+            "depth_rejects": 224636,
+            "color_writes": 677040,
+            "completed": 3528887,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      }
+    },
+    {
+      "frame": 1,
+      "warmup": false,
+      "width": 960,
+      "height": 640,
+      "triangles": 20304,
+      "ms": {
+        "scene_gather": 93.1721,
+        "vertex_project": 20.4919,
+        "raster_api": 227.7812,
+        "engine_other": 1967.7179,
+        "blender_other": 14.079,
+        "total": 2323.2421
+      },
+      "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "projection": {
+        "vertices": 11044,
+        "tile_qmuls": [
+          349950,
+          350501,
+          358017,
+          357759
+        ],
+        "nontrivial_products": 97707
+      },
+      "raster": {
+        "input_triangles": 20304,
+        "raster_triangles": 20300,
+        "clipped_out": 8,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 1225443,
+            "shade_qmuls": 1514139,
+            "candidate_samples": 4753372,
+            "covered_samples": 623647,
+            "depth_rejects": 118934,
+            "color_writes": 504713,
+            "completed": 2739582,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 888150,
+            "shade_qmuls": 1342656,
+            "candidate_samples": 4708820,
+            "covered_samples": 537161,
+            "depth_rejects": 89609,
+            "color_writes": 447552,
+            "completed": 2230806,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 971174,
+            "shade_qmuls": 1805274,
+            "candidate_samples": 6446187,
+            "covered_samples": 781186,
+            "depth_rejects": 179428,
+            "color_writes": 601758,
+            "completed": 2776448,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 1497767,
+            "shade_qmuls": 2031120,
+            "candidate_samples": 6785021,
+            "covered_samples": 901676,
+            "depth_rejects": 224636,
+            "color_writes": 677040,
+            "completed": 3528887,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      }
+    },
+    {
+      "frame": 1,
+      "warmup": false,
+      "width": 960,
+      "height": 640,
+      "triangles": 20304,
+      "ms": {
+        "scene_gather": 82.4498,
+        "vertex_project": 18.2898,
+        "raster_api": 185.447,
+        "engine_other": 1573.3779,
+        "blender_other": 13.2597,
+        "total": 1872.8242
+      },
+      "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "projection": {
+        "vertices": 11044,
+        "tile_qmuls": [
+          349950,
+          350501,
+          358017,
+          357759
+        ],
+        "nontrivial_products": 97707
+      },
+      "raster": {
+        "input_triangles": 20304,
+        "raster_triangles": 20300,
+        "clipped_out": 8,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 1225443,
+            "shade_qmuls": 1514139,
+            "candidate_samples": 4753372,
+            "covered_samples": 623647,
+            "depth_rejects": 118934,
+            "color_writes": 504713,
+            "completed": 2739582,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 888150,
+            "shade_qmuls": 1342656,
+            "candidate_samples": 4708820,
+            "covered_samples": 537161,
+            "depth_rejects": 89609,
+            "color_writes": 447552,
+            "completed": 2230806,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 971174,
+            "shade_qmuls": 1805274,
+            "candidate_samples": 6446187,
+            "covered_samples": 781186,
+            "depth_rejects": 179428,
+            "color_writes": 601758,
+            "completed": 2776448,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 1497767,
+            "shade_qmuls": 2031120,
+            "candidate_samples": 6785021,
+            "covered_samples": 901676,
+            "depth_rejects": 224636,
+            "color_writes": 677040,
+            "completed": 3528887,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      }
+    },
+    {
+      "frame": 1,
+      "warmup": false,
+      "width": 960,
+      "height": 640,
+      "triangles": 20304,
+      "ms": {
+        "scene_gather": 71.4284,
+        "vertex_project": 17.2629,
+        "raster_api": 180.6863,
+        "engine_other": 1560.1644,
+        "blender_other": 15.1621,
+        "total": 1844.7041
+      },
+      "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "projection": {
+        "vertices": 11044,
+        "tile_qmuls": [
+          349950,
+          350501,
+          358017,
+          357759
+        ],
+        "nontrivial_products": 97707
+      },
+      "raster": {
+        "input_triangles": 20304,
+        "raster_triangles": 20300,
+        "clipped_out": 8,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 1225443,
+            "shade_qmuls": 1514139,
+            "candidate_samples": 4753372,
+            "covered_samples": 623647,
+            "depth_rejects": 118934,
+            "color_writes": 504713,
+            "completed": 2739582,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 888150,
+            "shade_qmuls": 1342656,
+            "candidate_samples": 4708820,
+            "covered_samples": 537161,
+            "depth_rejects": 89609,
+            "color_writes": 447552,
+            "completed": 2230806,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 971174,
+            "shade_qmuls": 1805274,
+            "candidate_samples": 6446187,
+            "covered_samples": 781186,
+            "depth_rejects": 179428,
+            "color_writes": 601758,
+            "completed": 2776448,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 1497767,
+            "shade_qmuls": 2031120,
+            "candidate_samples": 6785021,
+            "covered_samples": 901676,
+            "depth_rejects": 224636,
+            "color_writes": 677040,
+            "completed": 3528887,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      }
+    },
+    {
+      "frame": 1,
+      "warmup": false,
+      "width": 960,
+      "height": 640,
+      "triangles": 20304,
+      "ms": {
+        "scene_gather": 74.196,
+        "vertex_project": 17.8793,
+        "raster_api": 194.753,
+        "engine_other": 1548.3535,
+        "blender_other": 12.0764,
+        "total": 1847.2582
+      },
+      "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "projection": {
+        "vertices": 11044,
+        "tile_qmuls": [
+          349950,
+          350501,
+          358017,
+          357759
+        ],
+        "nontrivial_products": 97707
+      },
+      "raster": {
+        "input_triangles": 20304,
+        "raster_triangles": 20300,
+        "clipped_out": 8,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 1225443,
+            "shade_qmuls": 1514139,
+            "candidate_samples": 4753372,
+            "covered_samples": 623647,
+            "depth_rejects": 118934,
+            "color_writes": 504713,
+            "completed": 2739582,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 888150,
+            "shade_qmuls": 1342656,
+            "candidate_samples": 4708820,
+            "covered_samples": 537161,
+            "depth_rejects": 89609,
+            "color_writes": 447552,
+            "completed": 2230806,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 971174,
+            "shade_qmuls": 1805274,
+            "candidate_samples": 6446187,
+            "covered_samples": 781186,
+            "depth_rejects": 179428,
+            "color_writes": 601758,
+            "completed": 2776448,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 1497767,
+            "shade_qmuls": 2031120,
+            "candidate_samples": 6785021,
+            "covered_samples": 901676,
+            "depth_rejects": 224636,
+            "color_writes": 677040,
+            "completed": 3528887,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      }
+    },
+    {
+      "frame": 1,
+      "warmup": false,
+      "width": 960,
+      "height": 640,
+      "triangles": 20304,
+      "ms": {
+        "scene_gather": 71.5034,
+        "vertex_project": 17.2827,
+        "raster_api": 181.9668,
+        "engine_other": 1606.0989,
+        "blender_other": 15.3787,
+        "total": 1892.2305
+      },
+      "rgba_sha256": "b64fa4f301b8d1abd1b3521da7704db94e58b09c7a2098634684dada30dccc19",
+      "surfaces": {
+        "textured_triangles": 0,
+        "display_fallback_triangles": 0,
+        "images": 0
+      },
+      "projection": {
+        "vertices": 11044,
+        "tile_qmuls": [
+          349950,
+          350501,
+          358017,
+          357759
+        ],
+        "nontrivial_products": 97707
+      },
+      "raster": {
+        "input_triangles": 20304,
+        "raster_triangles": 20300,
+        "clipped_out": 8,
+        "degenerate": 0,
+        "tiles": [
+          {
+            "edge_qmuls": 1225443,
+            "shade_qmuls": 1514139,
+            "candidate_samples": 4753372,
+            "covered_samples": 623647,
+            "depth_rejects": 118934,
+            "color_writes": 504713,
+            "completed": 2739582,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 888150,
+            "shade_qmuls": 1342656,
+            "candidate_samples": 4708820,
+            "covered_samples": 537161,
+            "depth_rejects": 89609,
+            "color_writes": 447552,
+            "completed": 2230806,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 971174,
+            "shade_qmuls": 1805274,
+            "candidate_samples": 6446187,
+            "covered_samples": 781186,
+            "depth_rejects": 179428,
+            "color_writes": 601758,
+            "completed": 2776448,
+            "texture_samples": 0
+          },
+          {
+            "edge_qmuls": 1497767,
+            "shade_qmuls": 2031120,
+            "candidate_samples": 6785021,
+            "covered_samples": 901676,
+            "depth_rejects": 224636,
+            "color_writes": 677040,
+            "completed": 3528887,
+            "texture_samples": 0
+          }
+        ],
+        "mode": "four_tile_isa"
+      }
+    }
+  ],
+  "median_ms": {
+    "scene_gather": 74.196,
+    "vertex_project": 17.8793,
+    "raster_api": 185.447,
+    "engine_other": 1573.3779,
+    "blender_other": 14.079,
+    "total": 1872.8242
+  }
+}
