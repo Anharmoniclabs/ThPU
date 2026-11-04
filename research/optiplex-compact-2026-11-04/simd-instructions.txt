@@ -1,0 +1,8 @@
+    79c9:	c5 fa 7f 00          	vmovdqu %xmm0,(%rax)
+    7b4f:	c5 fa 7f 00          	vmovdqu %xmm0,(%rax)
+    7b80:	c4 e2 7d 20 04 06    	vpmovsxbw (%rsi,%rax,1),%ymm0
+    7b86:	c4 e2 7d 20 0c 01    	vpmovsxbw (%rcx,%rax,1),%ymm1
+    7b8c:	c5 fd d5 c1          	vpmullw %ymm1,%ymm0,%ymm0
+    7b90:	c4 c1 7e 7f 04 47    	vmovdqu %ymm0,(%r15,%rax,2)
+    7bae:	c5 f8 77             	vzeroupper
+    7cbb:	c5 f8 77             	vzeroupper

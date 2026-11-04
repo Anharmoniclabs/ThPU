@@ -1,0 +1,93 @@
+{
+  "parent_runtime": {
+    "parent_runtime": {
+      "upstream_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e",
+      "parent_runtime": {
+        "upstream_archive_sha256": "832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e",
+        "files": {
+          "generate": "1150bcb275627e03ea53bc89c4bbcf99c3b9a6659ffbe4e20c434ec8b1f49684",
+          "operator-test": "7b95459b11f05abb616a9378e60e50d2b27100cd8baf76c5b7fdc23658f0ebc6",
+          "lib/libggml-cpu.so.0": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+          "lib/libggml-base.so.0": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc",
+          "lib/libggml.so.0": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+          "lib/libllama.so.0": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a",
+          "lib/libtgpu_host.so": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+          "lib/libthpu_demand_mmap.so": "5ab283046c0e26ce6532479573a650adbb082bf58e6908344b8c060c9825679f",
+          "demand-test": "17bbc779b7200268de53cac48e374f3c6f557f7a0113a45bd69422628080ba31"
+        },
+        "demand_mapping_source_sha256": "5df910866f11ef66748ec6b84b9d3941cd9eb65925bf11f8f46a6ccb982f797b"
+      },
+      "source_sha256": {
+        "build.py": "15cea7239fae8f5e2aa723e0a7b5a53dd90daf2c3772471885880abf87c40d8c",
+        "operator_test.cpp": "0d84d3e8ea8fa76e4f08560bcffaa23d4fe67998e92ef21ab54a94d03ffb4915",
+        "package.py": "7dc4fd3323427fb993ea1dc86f3bd3f695502e04ba88f3cf78e0739c43791800",
+        "packed_backend.hpp": "c4a05ee3bd28edd2104aeffa23eacc2a686871d3ae4206dfa344bfb39abd779b",
+        "prepare_fixtures.py": "d2f296cf298dac98d8a5de98286c75b22e7dc508201eac8a28029493d0069a40",
+        "run.py": "d3746b3d2ab7f9b7b9420f5c3450a99b665db11f136ff19835cd81d460d63fd6",
+        "test.py": "f1289d7bb47036e86e14e195c9c13a50bf0b77293861c4572c155fccd37635f4"
+      },
+      "generated_runner_sha256": "4d4b4e9fd11008d362c65a736e1fc34608896a62534b8b450ec6083f790e8ae6",
+      "files": {
+        "demand-test": "17bbc779b7200268de53cac48e374f3c6f557f7a0113a45bd69422628080ba31",
+        "generate": "fbc73932834f5225a704d0a547c0be1eed4a656efa01f57a1f457dd294994756",
+        "operator-test": "7b95459b11f05abb616a9378e60e50d2b27100cd8baf76c5b7fdc23658f0ebc6",
+        "matrix-test": "4ee5fb8bce131e8d67d6811a35a48769114c683ab5749edee5dac3197d7f8a0d",
+        "lib/libggml-cpu.so.0": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+        "lib/libggml-base.so.0": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc",
+        "lib/libggml.so.0": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+        "lib/libllama.so.0": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a",
+        "lib/libtgpu_host.so": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+        "lib/libthpu_demand_mmap.so": "5ab283046c0e26ce6532479573a650adbb082bf58e6908344b8c060c9825679f"
+      }
+    },
+    "source_sha256": {
+      "app.js": "88dde014d76ad3c7845fa5a530544c4b1985a47bda56bf3ff543265a21d7d194",
+      "browser_test.py": "67cb2308c63647bf66b16e6c50182dd52b4853153ee16db9b3ee26f9298e60ea",
+      "build.py": "53ad287a89f4df8ac1f6cad8c8ba69b8abdc0cc36b8990de572f103c23c9650b",
+      "index.html": "897b0e9c7804e94bc1704f71ee53c55de0219540304a01e508b16b0907ec459c",
+      "Manage-Chat.ps1": "a83931bd673824710b58a5acdf17dd8e8cd5058b03cf86f763b220cf71c816d1",
+      "package.py": "c89611ba97482f17b3bc22c8f9697f449eee270e0b73bf153702313fe0b58e97",
+      "server.py": "f3ceb87d6946c1b228a0cdb2351e64a09c15548f7d8c1fe0f56b25f59919a406",
+      "style.css": "1dbe1a073cc4211da6baf753d167895049a93ab55eae700f4bd2ddee1c69e978",
+      "supervisor.py": "ad2963beba552daa7a51b94a8564ab8a897587e27e99fe76c481a61a508efa92",
+      "test_server.py": "c74040aa1456ad1a64da4e2c7e20124c4b42df1d86637ce844d6809f68e087fa",
+      "worker.cpp": "3e2e392995d2db043d60dff15b6a73499eaeb7ae0c8dd5e1098edb2e2616a839"
+    },
+    "generated_backend_sha256": "c4b399da2a6a04f75ca58e746b9214a19af3f136f24b69f3bedf8222eb850aae",
+    "files": {
+      "demand-test": "17bbc779b7200268de53cac48e374f3c6f557f7a0113a45bd69422628080ba31",
+      "generate": "fbc73932834f5225a704d0a547c0be1eed4a656efa01f57a1f457dd294994756",
+      "operator-test": "7b95459b11f05abb616a9378e60e50d2b27100cd8baf76c5b7fdc23658f0ebc6",
+      "resident-worker": "a0ec393d7bc476be445766700a97a233e80748516bc5fa054e9de77564d8cbb6",
+      "matrix-test": "4ee5fb8bce131e8d67d6811a35a48769114c683ab5749edee5dac3197d7f8a0d",
+      "lib/libggml-cpu.so.0": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+      "lib/libggml-base.so.0": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc",
+      "lib/libggml.so.0": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+      "lib/libllama.so.0": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a",
+      "lib/libtgpu_host.so": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+      "lib/libthpu_demand_mmap.so": "5ab283046c0e26ce6532479573a650adbb082bf58e6908344b8c060c9825679f"
+    }
+  },
+  "original_matrix_header_sha256": "c4a05ee3bd28edd2104aeffa23eacc2a686871d3ae4206dfa344bfb39abd779b",
+  "generated_matrix_header_sha256": "3e22557e034a2ed79ac87f3117d3e85501df49a3b2d0d7d5151186b722ff209d",
+  "source_sha256": {
+    "build.py": "6cd271f4047eec3f901854ab2b871616669b9c82614a8c7d5033646e302778ca",
+    "isa_fast.cpp": "7a2fcd143ae274ad9c254d04dfbabb5bccc9778ec72cc0a66d6614f42a1efb90",
+    "isa_test.cpp": "00234a196552d61afbdcb0da8bca75f07ec97f4d3deed73b4c3f949f4bd1bc0f",
+    "packed_qmul.h": "946841de50b790e69d610e0711083704349436a5411ee16f13a86d18949d47a0"
+  },
+  "files": {
+    "demand-test": "17bbc779b7200268de53cac48e374f3c6f557f7a0113a45bd69422628080ba31",
+    "generate": "fbc73932834f5225a704d0a547c0be1eed4a656efa01f57a1f457dd294994756",
+    "operator-test": "7b95459b11f05abb616a9378e60e50d2b27100cd8baf76c5b7fdc23658f0ebc6",
+    "resident-worker": "1c2897485e6b436b6039e13cd132e69dc00d7e77b740b99bd94ca85208ae9909",
+    "matrix-test": "9e7d02f15584831d7eb4e4333c8e1d2180aadda907fe0abf68d452dfd03a1d86",
+    "packed-isa-test": "bf24b0eef418716c9f2c6443d0ce503cd53955b4fda88ee8826ebbd04d0f1808",
+    "lib/libggml-cpu.so.0": "d270bed261ef6e5d93e63809be03d97e33959a2405e3b95ee2ed359f60a62c62",
+    "lib/libggml-base.so.0": "db6dce0db335e2d7bcbc068fe5752eaa72bb5eacecac3469a7fefc144633defc",
+    "lib/libggml.so.0": "3a6de6f762df8a09f2c2a305c08b8a737bf67bced1d6735bd67d46139fd0e28f",
+    "lib/libllama.so.0": "2061287d50e4ff082966acbf7403f135c363a1d51428bb4862bcf2d5b4b0f15a",
+    "lib/libtgpu_host.so": "054614bf8ef42823a5cac5b728547d6af5db44fe24a75938a4c5bfff2f4b451b",
+    "lib/libthpu_demand_mmap.so": "5ab283046c0e26ce6532479573a650adbb082bf58e6908344b8c060c9825679f"
+  }
+}

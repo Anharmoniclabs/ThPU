@@ -1,0 +1,444 @@
+{
+  "worker_pid": 3084,
+  "prompt_tokens": 20,
+  "elapsed_seconds": 30.01449465751648,
+  "cpu_seconds": 11.55,
+  "major_faults": 7862,
+  "blocked_main_thread_samples": 25,
+  "samples": [
+    {
+      "time": 1793766913.24422,
+      "state": "D",
+      "minor_faults": 4710109,
+      "major_faults": 429733,
+      "cpu_ticks": 98729,
+      "rss_bytes": 32470126592,
+      "vm": {
+        "workingset_refault_file": 21614951,
+        "pgmajfault": 1030766,
+        "pgsteal_kswapd": 37652853,
+        "pgscan_kswapd": 90221395
+      }
+    },
+    {
+      "time": 1793766914.2447424,
+      "state": "D",
+      "minor_faults": 4713317,
+      "major_faults": 430535,
+      "cpu_ticks": 98752,
+      "rss_bytes": 32484253696,
+      "vm": {
+        "workingset_refault_file": 21630402,
+        "pgmajfault": 1031570,
+        "pgsteal_kswapd": 37674758,
+        "pgscan_kswapd": 90243480
+      }
+    },
+    {
+      "time": 1793766915.2451804,
+      "state": "R",
+      "minor_faults": 4716523,
+      "major_faults": 430633,
+      "cpu_ticks": 98792,
+      "rss_bytes": 32464744448,
+      "vm": {
+        "workingset_refault_file": 21655893,
+        "pgmajfault": 1031666,
+        "pgsteal_kswapd": 37707635,
+        "pgscan_kswapd": 90276597
+      }
+    },
+    {
+      "time": 1793766916.2455673,
+      "state": "R",
+      "minor_faults": 4719646,
+      "major_faults": 430706,
+      "cpu_ticks": 98837,
+      "rss_bytes": 32490905600,
+      "vm": {
+        "workingset_refault_file": 21684095,
+        "pgmajfault": 1031741,
+        "pgsteal_kswapd": 37729533,
+        "pgscan_kswapd": 90298675
+      }
+    },
+    {
+      "time": 1793766917.246072,
+      "state": "D",
+      "minor_faults": 4722683,
+      "major_faults": 431318,
+      "cpu_ticks": 98879,
+      "rss_bytes": 32477765632,
+      "vm": {
+        "workingset_refault_file": 21713972,
+        "pgmajfault": 1032352,
+        "pgsteal_kswapd": 37762424,
+        "pgscan_kswapd": 90331806
+      }
+    },
+    {
+      "time": 1793766918.246531,
+      "state": "D",
+      "minor_faults": 4725672,
+      "major_faults": 431693,
+      "cpu_ticks": 98909,
+      "rss_bytes": 32468545536,
+      "vm": {
+        "workingset_refault_file": 21731810,
+        "pgmajfault": 1032728,
+        "pgsteal_kswapd": 37795294,
+        "pgscan_kswapd": 90364916
+      }
+    },
+    {
+      "time": 1793766919.2469373,
+      "state": "D",
+      "minor_faults": 4728936,
+      "major_faults": 432228,
+      "cpu_ticks": 98961,
+      "rss_bytes": 32463466496,
+      "vm": {
+        "workingset_refault_file": 21763352,
+        "pgmajfault": 1033261,
+        "pgsteal_kswapd": 37828101,
+        "pgscan_kswapd": 90398023
+      }
+    },
+    {
+      "time": 1793766920.2474358,
+      "state": "R",
+      "minor_faults": 4731784,
+      "major_faults": 432409,
+      "cpu_ticks": 99014,
+      "rss_bytes": 32475344896,
+      "vm": {
+        "workingset_refault_file": 21792928,
+        "pgmajfault": 1033442,
+        "pgsteal_kswapd": 37854665,
+        "pgscan_kswapd": 90424827
+      }
+    },
+    {
+      "time": 1793766921.24807,
+      "state": "D",
+      "minor_faults": 4734999,
+      "major_faults": 432409,
+      "cpu_ticks": 99039,
+      "rss_bytes": 32443736064,
+      "vm": {
+        "workingset_refault_file": 21805710,
+        "pgmajfault": 1033442,
+        "pgsteal_kswapd": 37886123,
+        "pgscan_kswapd": 90456527
+      }
+    },
+    {
+      "time": 1793766922.2484818,
+      "state": "D",
+      "minor_faults": 4738332,
+      "major_faults": 432877,
+      "cpu_ticks": 99075,
+      "rss_bytes": 32468586496,
+      "vm": {
+        "workingset_refault_file": 21820827,
+        "pgmajfault": 1033909,
+        "pgsteal_kswapd": 37909451,
+        "pgscan_kswapd": 90480014
+      }
+    },
+    {
+      "time": 1793766923.2488854,
+      "state": "D",
+      "minor_faults": 4741565,
+      "major_faults": 432877,
+      "cpu_ticks": 99112,
+      "rss_bytes": 32471863296,
+      "vm": {
+        "workingset_refault_file": 21843751,
+        "pgmajfault": 1033909,
+        "pgsteal_kswapd": 37936056,
+        "pgscan_kswapd": 90506818
+      }
+    },
+    {
+      "time": 1793766924.2493756,
+      "state": "D",
+      "minor_faults": 4744796,
+      "major_faults": 432882,
+      "cpu_ticks": 99148,
+      "rss_bytes": 32462606336,
+      "vm": {
+        "workingset_refault_file": 21862895,
+        "pgmajfault": 1033914,
+        "pgsteal_kswapd": 37965770,
+        "pgscan_kswapd": 90536772
+      }
+    },
+    {
+      "time": 1793766925.2498903,
+      "state": "D",
+      "minor_faults": 4748126,
+      "major_faults": 433086,
+      "cpu_ticks": 99170,
+      "rss_bytes": 32471650304,
+      "vm": {
+        "workingset_refault_file": 21869258,
+        "pgmajfault": 1034120,
+        "pgsteal_kswapd": 37987666,
+        "pgscan_kswapd": 90558848
+      }
+    },
+    {
+      "time": 1793766926.2503347,
+      "state": "D",
+      "minor_faults": 4751535,
+      "major_faults": 433365,
+      "cpu_ticks": 99218,
+      "rss_bytes": 32452923392,
+      "vm": {
+        "workingset_refault_file": 21894874,
+        "pgmajfault": 1034396,
+        "pgsteal_kswapd": 38025210,
+        "pgscan_kswapd": 90596692
+      }
+    },
+    {
+      "time": 1793766927.2507706,
+      "state": "D",
+      "minor_faults": 4754939,
+      "major_faults": 433369,
+      "cpu_ticks": 99247,
+      "rss_bytes": 32454455296,
+      "vm": {
+        "workingset_refault_file": 21907438,
+        "pgmajfault": 1034403,
+        "pgsteal_kswapd": 38050188,
+        "pgscan_kswapd": 90621910
+      }
+    },
+    {
+      "time": 1793766928.2512138,
+      "state": "D",
+      "minor_faults": 4758251,
+      "major_faults": 434019,
+      "cpu_ticks": 99289,
+      "rss_bytes": 32455782400,
+      "vm": {
+        "workingset_refault_file": 21919992,
+        "pgmajfault": 1035052,
+        "pgsteal_kswapd": 38081477,
+        "pgscan_kswapd": 90653439
+      }
+    },
+    {
+      "time": 1793766929.2517197,
+      "state": "D",
+      "minor_faults": 4761601,
+      "major_faults": 434481,
+      "cpu_ticks": 99328,
+      "rss_bytes": 32458997760,
+      "vm": {
+        "workingset_refault_file": 21934828,
+        "pgmajfault": 1035514,
+        "pgsteal_kswapd": 38114354,
+        "pgscan_kswapd": 90686556
+      }
+    },
+    {
+      "time": 1793766930.2522104,
+      "state": "D",
+      "minor_faults": 4764889,
+      "major_faults": 435118,
+      "cpu_ticks": 99371,
+      "rss_bytes": 32485097472,
+      "vm": {
+        "workingset_refault_file": 21958064,
+        "pgmajfault": 1036151,
+        "pgsteal_kswapd": 38139344,
+        "pgscan_kswapd": 90711786
+      }
+    },
+    {
+      "time": 1793766931.252681,
+      "state": "D",
+      "minor_faults": 4767806,
+      "major_faults": 435321,
+      "cpu_ticks": 99409,
+      "rss_bytes": 32436822016,
+      "vm": {
+        "workingset_refault_file": 21979293,
+        "pgmajfault": 1036352,
+        "pgsteal_kswapd": 38176831,
+        "pgscan_kswapd": 90749633
+      }
+    },
+    {
+      "time": 1793766932.2531977,
+      "state": "R",
+      "minor_faults": 4771170,
+      "major_faults": 435327,
+      "cpu_ticks": 99452,
+      "rss_bytes": 32456986624,
+      "vm": {
+        "workingset_refault_file": 22009243,
+        "pgmajfault": 1036358,
+        "pgsteal_kswapd": 38201850,
+        "pgscan_kswapd": 90774862
+      }
+    },
+    {
+      "time": 1793766933.2537441,
+      "state": "D",
+      "minor_faults": 4774479,
+      "major_faults": 435327,
+      "cpu_ticks": 99494,
+      "rss_bytes": 32458670080,
+      "vm": {
+        "workingset_refault_file": 22031988,
+        "pgmajfault": 1036358,
+        "pgsteal_kswapd": 38230014,
+        "pgscan_kswapd": 90803236
+      }
+    },
+    {
+      "time": 1793766934.254222,
+      "state": "D",
+      "minor_faults": 4777939,
+      "major_faults": 435327,
+      "cpu_ticks": 99523,
+      "rss_bytes": 32440881152,
+      "vm": {
+        "workingset_refault_file": 22050547,
+        "pgmajfault": 1036358,
+        "pgsteal_kswapd": 38259733,
+        "pgscan_kswapd": 90833195
+      }
+    },
+    {
+      "time": 1793766935.2546616,
+      "state": "R",
+      "minor_faults": 4781288,
+      "major_faults": 435332,
+      "cpu_ticks": 99559,
+      "rss_bytes": 32456585216,
+      "vm": {
+        "workingset_refault_file": 22077943,
+        "pgmajfault": 1036363,
+        "pgsteal_kswapd": 38283205,
+        "pgscan_kswapd": 90856847
+      }
+    },
+    {
+      "time": 1793766936.2550428,
+      "state": "D",
+      "minor_faults": 4784517,
+      "major_faults": 435338,
+      "cpu_ticks": 99602,
+      "rss_bytes": 32437997568,
+      "vm": {
+        "workingset_refault_file": 22107813,
+        "pgmajfault": 1036369,
+        "pgsteal_kswapd": 38317593,
+        "pgscan_kswapd": 90891535
+      }
+    },
+    {
+      "time": 1793766937.2554727,
+      "state": "D",
+      "minor_faults": 4787742,
+      "major_faults": 435338,
+      "cpu_ticks": 99637,
+      "rss_bytes": 32453222400,
+      "vm": {
+        "workingset_refault_file": 22120814,
+        "pgmajfault": 1036369,
+        "pgsteal_kswapd": 38339472,
+        "pgscan_kswapd": 90913615
+      }
+    },
+    {
+      "time": 1793766938.2560956,
+      "state": "D",
+      "minor_faults": 4791177,
+      "major_faults": 435341,
+      "cpu_ticks": 99668,
+      "rss_bytes": 32455630848,
+      "vm": {
+        "workingset_refault_file": 22146139,
+        "pgmajfault": 1036372,
+        "pgsteal_kswapd": 38364481,
+        "pgscan_kswapd": 90938843
+      }
+    },
+    {
+      "time": 1793766939.2567456,
+      "state": "D",
+      "minor_faults": 4794516,
+      "major_faults": 435991,
+      "cpu_ticks": 99714,
+      "rss_bytes": 32462802944,
+      "vm": {
+        "workingset_refault_file": 22177725,
+        "pgmajfault": 1037023,
+        "pgsteal_kswapd": 38394208,
+        "pgscan_kswapd": 90968810
+      }
+    },
+    {
+      "time": 1793766940.2572393,
+      "state": "D",
+      "minor_faults": 4797847,
+      "major_faults": 436643,
+      "cpu_ticks": 99764,
+      "rss_bytes": 32457277440,
+      "vm": {
+        "workingset_refault_file": 22209127,
+        "pgmajfault": 1037674,
+        "pgsteal_kswapd": 38427032,
+        "pgscan_kswapd": 91001934
+      }
+    },
+    {
+      "time": 1793766941.2577837,
+      "state": "D",
+      "minor_faults": 4800943,
+      "major_faults": 437309,
+      "cpu_ticks": 99800,
+      "rss_bytes": 32486449152,
+      "vm": {
+        "workingset_refault_file": 22225628,
+        "pgmajfault": 1038342,
+        "pgsteal_kswapd": 38448940,
+        "pgscan_kswapd": 91024022
+      }
+    },
+    {
+      "time": 1793766942.258235,
+      "state": "R",
+      "minor_faults": 4803876,
+      "major_faults": 437593,
+      "cpu_ticks": 99846,
+      "rss_bytes": 32464556032,
+      "vm": {
+        "workingset_refault_file": 22253041,
+        "pgmajfault": 1038624,
+        "pgsteal_kswapd": 38481821,
+        "pgscan_kswapd": 91057143
+      }
+    },
+    {
+      "time": 1793766943.2587147,
+      "state": "D",
+      "minor_faults": 4807240,
+      "major_faults": 437595,
+      "cpu_ticks": 99884,
+      "rss_bytes": 32447504384,
+      "vm": {
+        "workingset_refault_file": 22281885,
+        "pgmajfault": 1038626,
+        "pgsteal_kswapd": 38514696,
+        "pgscan_kswapd": 91090258
+      }
+    }
+  ]
+}
