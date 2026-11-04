@@ -12,6 +12,7 @@ import sys
 import tarfile
 import tempfile
 import thpu_cloud_graphics
+import thpu_cloud_ltx
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "research/distributions"
@@ -62,8 +63,7 @@ def restore(target):
     run(PY, target / "graphics/verify_files.py")
     archive.unlink()  # Only the verified temporary reassembly; Git retains the parts.
     run(PY, DIST / "grok314-compact-runtime/restore.py", "--out", target / "grok")
-    run(PY, SRC / "ltx/package.py", "restore", "--release",
-        DIST / "ltx-native-runtime/release.json", "--out", target / "ltx")
+    thpu_cloud_ltx.install(SRC / "ltx", DIST / "ltx-native-runtime/release.json", target / "ltx")
     archive = DIST / "rft-native-runtime/thpu-rft-v1.tar.gz"
     with archive.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != RFT_ARCHIVE_SHA:
@@ -102,8 +102,13 @@ def main():
     for manifest in ("runtime-offline/manifest.json", "grok314-compact-runtime/release.json",
                      "ltx-native-runtime/release.json"):
         key.update((DIST / manifest).read_bytes())
-    for source in (SRC / "blender/thpu_engine.py", SRC / "thpu.py", Path(__file__)):
+    for source in (SRC / "blender/thpu_engine.py", SRC / "thpu.py", SRC / "ltx/build.py",
+                   Path(thpu_cloud_ltx.__file__), Path(__file__)):
         key.update(source.read_bytes())
+    # GGML_NATIVE is compiled for the current virtual CPU when the archive is incompatible.
+    key.update(os.confstr("CS_GNU_LIBC_VERSION").encode())
+    flags = next(line for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("flags"))
+    key.update(flags.encode())
     version = key.hexdigest()[:12]
     data = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local/share")) / "thpu-cloud"
     runtime = data / version
