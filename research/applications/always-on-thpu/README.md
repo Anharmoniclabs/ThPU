@@ -1,6 +1,6 @@
 # Always-on ThPU on the Windows OptiPlex
 
-This dispatcher starts at sign-in and accepts Blender camera renders and interactive viewport jobs from the current Windows user. Each job launches Blender and runs the four-tile CPU emulator inside that Blender process. The dispatcher itself records job state and owns the queue. Windows applications outside this path continue to select their own graphics backend.
+This dispatcher starts at sign-in and accepts Blender camera renders, interactive viewport jobs, and CPU Toeplitz FFT audio jobs from the current Windows user. Graphics jobs launch Blender and run the four-tile CPU emulator inside that Blender process. Audio jobs use a separate Python worker and execute no tile instructions. The dispatcher records job state and owns the queue. Windows applications outside this path continue to select their own backend.
 
 ## Install from the research branch
 
@@ -35,6 +35,13 @@ $manager = Join-Path $thpu 'windows\Manage-ThPU.ps1'
 The example project path is a placeholder. A managed Blender window selects `THPU_RASTER` and Rendered shading for mesh scenes. Open another mesh `.blend` in that same window to continue using it. Inspect that job's `view.json` for the file generation, the latest native viewport frame and per-tile counts. Orbiting can change the pixel hash without changing the number of vertices. The sign-in worker is idle between jobs. Existing Blender windows keep their existing backend. Closing a managed window allows another queued viewport to launch.
 
 ## What goes through the tiles
+
+For audio processing, see [CPU Toeplitz FFT](../thpu-runtime/toeplitz/README.md).
+`& $manager ToeplitzFilter -InputPath '.\clip.mp4' -BlockSamples 4096 -Threads 1`
+queues the archived causal echo filter and preserves the original clip. Poll
+`Status -JobId` for completion. The job directory contains `filtered.wav`,
+`filtered.mp4` when the input has video, and numerical/benchmark receipts.
+The optional `-FilterPath` accepts JSON with actual FIR coefficients.
 
 | Work | Current owner |
 | --- | --- |

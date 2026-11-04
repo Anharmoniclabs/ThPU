@@ -1,0 +1,8 @@
+{
+  "startup_targets_checkout": true,
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i5-6600 CPU @ 3.30GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 4
+  }
+}

@@ -1,11 +1,13 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Manage the current Windows user's ThPU graphics dispatcher.
+Manage the current Windows user's ThPU graphics and audio dispatcher.
 .EXAMPLE
 .\Manage-ThPU.ps1 Install -Runtime 'C:\ThPU\release'
 .EXAMPLE
 .\Manage-ThPU.ps1 Render -Scene 'D:\Scenes\lab.blend'
+.EXAMPLE
+.\Manage-ThPU.ps1 ToeplitzFilter -InputPath 'D:\Clips\robot.mp4' -Threads 1
 .NOTES
 Keep this checkout and the extracted runtime in stable locations. Install
 registers a sign-in shortcut. Uninstall requests a graceful stop and keeps
@@ -14,19 +16,24 @@ evidence and queued work. Call Status to see the current worker and jobs.
 [CmdletBinding()]
 param(
     [Parameter(Position=0)]
-    [ValidateSet('Install','Start','Status','Stop','Uninstall','Render','Viewport','Selftest')]
+    [ValidateSet('Install','Start','Status','Stop','Uninstall','Render','Viewport','Selftest','ToeplitzFilter')]
     [string] $Action = 'Status',
     [string] $Runtime,
     [string] $Blender,
     [string] $Python,
     [string] $Scene,
-    [string] $JobId
+    [string] $JobId,
+    [string] $InputPath,
+    [string] $FilterPath,
+    [ValidateRange(64,65536)][int] $BlockSamples = 4096,
+    [ValidateRange(1,4)][int] $Threads = 1
 )
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Run this manager on Windows.' }
 if ($Scene -and $Action -notin 'Render','Viewport') { throw '-Scene applies to Render or Viewport.' }
 if ($JobId -and $Action -ne 'Status') { throw '-JobId applies to Status.' }
 if (($Runtime -or $Blender) -and $Action -ne 'Install') { throw '-Runtime and -Blender apply to Install.' }
+if (($InputPath -or $FilterPath -or $PSBoundParameters.ContainsKey('BlockSamples') -or $PSBoundParameters.ContainsKey('Threads')) -and $Action -ne 'ToeplitzFilter') { throw 'Audio parameters apply to ToeplitzFilter.' }
 
 $servicePath = (Get-Item -LiteralPath (Join-Path $PSScriptRoot 'thpu_service.py') -ErrorAction Stop).FullName
 $startupDirectory = [Environment]::GetFolderPath([Environment+SpecialFolder]::Startup)
@@ -114,6 +121,13 @@ switch ($Action) {
     'Status' {
         $arguments = @('status')
         if ($JobId) { $arguments += @('--job',$JobId) }
+        Invoke-Dispatcher -Arguments $arguments
+        return
+    }
+    'ToeplitzFilter' {
+        if (-not $InputPath) { throw 'Pass -InputPath with an audio file or video containing audio.' }
+        $arguments = @('toeplitz-filter','--input',(Get-Item -LiteralPath $InputPath -ErrorAction Stop).FullName,'--block-samples',[string]$BlockSamples,'--threads',[string]$Threads)
+        if ($FilterPath) { $arguments += @('--filter',(Get-Item -LiteralPath $FilterPath -ErrorAction Stop).FullName) }
         Invoke-Dispatcher -Arguments $arguments
         return
     }

@@ -1,0 +1,185 @@
+{
+  "dispatcher_job_id": "6a622fa58df34adba01be224bf9ec86c",
+  "backend": "cpu_toeplitz_fft",
+  "label": "CPU Toeplitz FFT",
+  "operation": "causal_fir_echo",
+  "location": "generated_audio_after_inference",
+  "tile_instructions_executed": false,
+  "filter": {
+    "delay_ms": [
+      0,
+      10,
+      23,
+      40
+    ],
+    "delay_samples": [
+      0,
+      480,
+      1104,
+      1920
+    ],
+    "gains": [
+      1.0,
+      0.45,
+      -0.23,
+      0.11
+    ]
+  },
+  "filter_length": 1921,
+  "history_samples": 1920,
+  "block_count": 9,
+  "last_block_samples": 1024,
+  "fft_length": 12032,
+  "spectrum_preparations": 1,
+  "fft_batches": 9,
+  "threads": 1,
+  "audio": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "samples": 33792,
+    "duration_seconds": 0.704,
+    "codec": "aac"
+  },
+  "decoded_samples_before_codec_padding_trim": 33792,
+  "input_sha256": "d8b314a6e33165c665680efe0b98f683fea70ecd457b9efe93a0ebeb01fe7f8b",
+  "floating_input_sha256": "88227049aa2de0054e146fc87d83ba4f7374206cfe980795cfd2ad83b7767ada",
+  "floating_output_sha256": "24b1bdea67b932f2941f6befef47498b74d2b22dea147374dd56a2e5ae47b6b3",
+  "spectrum_sha256": "f8af055042b321545fd81b80696bd4a88c7247de031adf3baf8e03ff995f1a5e",
+  "accuracy": {
+    "relative_l2": 3.587361096203557e-16,
+    "max_abs": 5.204170427930421e-18,
+    "passed": true
+  },
+  "boundary_impulse": {
+    "relative_l2": 3.932372338874833e-16,
+    "max_abs": 2.220446049250313e-16,
+    "passed": true,
+    "impulse_index": 4095,
+    "block_samples": 4096,
+    "tested_samples": 10120
+  },
+  "effect": {
+    "changed": true,
+    "relative_l2_change": 0.39623522195410055,
+    "max_abs_change": 0.008175693717785181,
+    "peak_output": 0.019380223762709647
+  },
+  "timings_ms": {
+    "prepare": 0.7033000001683831,
+    "filter": 11.243000044487417,
+    "decode": 74.87699994817376,
+    "direct_reference": 19.569600000977516,
+    "export": 453.0577000696212,
+    "worker_before_validation": 987.730500055477
+  },
+  "benchmark": {
+    "threads_each": 1,
+    "rounds": 31,
+    "order": "seeded_random_pairs",
+    "preparation_excluded": true,
+    "medians": {
+      "toeplitz_fft_ms": 11.522599961608648,
+      "direct_sparse_taps_ms": 0.7298999698832631
+    },
+    "trials": {
+      "toeplitz_fft_ms": [
+        12.760400073602796,
+        12.272299965843558,
+        11.769199976697564,
+        13.204999966546893,
+        6.642000051215291,
+        12.16239994391799,
+        12.375100050121546,
+        11.565999942831695,
+        10.321700014173985,
+        11.295899981632829,
+        11.241300031542778,
+        6.443900056183338,
+        10.836099972948432,
+        11.145199998281896,
+        13.036200078204274,
+        11.486700037494302,
+        10.832799947820604,
+        11.291600065305829,
+        11.522599961608648,
+        7.28639995213598,
+        11.438800022006035,
+        12.128800037316978,
+        10.21259999834001,
+        18.5289999935776,
+        13.264500070363283,
+        13.015200034715235,
+        12.184499995782971,
+        10.56840003002435,
+        7.194399950094521,
+        11.68679993133992,
+        11.706899967975914
+      ],
+      "direct_sparse_taps_ms": [
+        0.8440000237897038,
+        0.5923999706283212,
+        0.6061999592930079,
+        0.7551999296993017,
+        1.2293000472709537,
+        0.7116999477148056,
+        0.9039000142365694,
+        0.6782000418752432,
+        0.9075000416487455,
+        0.8812000742182136,
+        0.7013999857008457,
+        1.3522000517696142,
+        0.9857000550255179,
+        0.5677000153809786,
+        0.6218999624252319,
+        0.7248000474646688,
+        0.8440000237897038,
+        0.6104999920353293,
+        0.7298999698832631,
+        2.0614999812096357,
+        0.6051999516785145,
+        0.7145999697968364,
+        1.2782999547198415,
+        0.6654999451711774,
+        1.4940999681130052,
+        0.9633000008761883,
+        0.7007999811321497,
+        0.8759000338613987,
+        0.9139999747276306,
+        0.5936999805271626,
+        0.7001999765634537
+      ]
+    },
+    "winner": "direct_sparse_taps_ms",
+    "same_input_sha256": "88227049aa2de0054e146fc87d83ba4f7374206cfe980795cfd2ad83b7767ada"
+  },
+  "video": {
+    "source_decoded_frames": 17,
+    "export_decoded_frames": 17,
+    "export_audio": {
+      "sample_rate": 48000,
+      "channels": 2,
+      "samples": 33792,
+      "duration_seconds": 0.704,
+      "codec": "aac"
+    },
+    "video_stream_copied": true
+  },
+  "files": {
+    "input.f64": "88227049aa2de0054e146fc87d83ba4f7374206cfe980795cfd2ad83b7767ada",
+    "filtered.f64": "24b1bdea67b932f2941f6befef47498b74d2b22dea147374dd56a2e5ae47b6b3",
+    "reference.f64": "6710b38de9746d8acb9733ef1e22b57bbab485d6762c0be4a60c2b93028a7c23",
+    "coefficients.f64": "5472b70720b9d77271352aa1de89b5e0af86c5bd517227913fea64b557bfa7d9",
+    "filtered.wav": "17b9dfe691c7ef6260b88955d8107c3f20eb2ad1dbfabb2fa37c19af6208444e",
+    "filtered.mp4": "b1447409198152cd8227ef15fc6e51f9f894319f6874932700bf9c907d4e8ba6"
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "source_sha256": {
+    "backend.py": "76d3faaaef9efc8d6aace1c033823d4a5536db0ce30c95a116b044ccbfbee029",
+    "job.py": "cd5b32b95d7e1414fa82d03ffa959b58673cf071bdcb8e7c941a8d1f5ef364ed",
+    "media.py": "ba5a8d3dc67391ecb20c1eaf7aa5e458b8800cfc471d4aa737f417d7bf8f4ac2"
+  }
+}

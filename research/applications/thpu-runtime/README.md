@@ -1,5 +1,9 @@
 # AnharmonicLabs ThPU application runtime
 
+The source checkout also exposes the [CPU Toeplitz FFT backend](toeplitz/README.md)
+for causal audio filtering through the installed per-user dispatcher. It uses
+the archived WARP embedding and executes no tile ISA instructions.
+
 Run a Blender scene rasterizer and autoregressive language inference on a CPU-hosted, four-address ThPU. Live executions and numerical comparisons are included under each component's evidence folder. The offline kit includes Windows and Linux x64 native libraries, the small story model, a Windows software display provider and a Linux x64 Command-R runner. Large Command-R weights and Blender are separate.
 
 ## Open it on the OptiPlex

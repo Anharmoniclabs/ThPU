@@ -1,0 +1,14 @@
+{
+  "research/applications/always-on-thpu/windows/thpu_service.py": "c006018a63a7be07d952740797f767c08f8ca9e79782a95d674c02dfb988ce31",
+  "research/applications/always-on-thpu/windows/Manage-ThPU.ps1": "7408b5d72bbc16cc077713b4b07fe898c9f867203c1f88a81c4315bca9e609e1",
+  "research/applications/always-on-thpu/windows/test_audio.py": "2e3555a63bc68799bb543115900fd9b9b6bb4b16734e747ab4e720c573abec59",
+  "research/applications/thpu-runtime/toeplitz/backend.py": "76d3faaaef9efc8d6aace1c033823d4a5536db0ce30c95a116b044ccbfbee029",
+  "research/applications/thpu-runtime/toeplitz/job.py": "cd5b32b95d7e1414fa82d03ffa959b58673cf071bdcb8e7c941a8d1f5ef364ed",
+  "research/applications/thpu-runtime/toeplitz/media.py": "ba5a8d3dc67391ecb20c1eaf7aa5e458b8800cfc471d4aa737f417d7bf8f4ac2",
+  "research/applications/thpu-runtime/toeplitz/test_backend.py": "a5a1e153b4604a5e9b6cea5aa34aa048db926bae0d17b229fa5c5273d1512ff3",
+  "research/applications/thpu-runtime/toeplitz/__init__.py": "44e638acde936a4d67307bac99dc566b14f5cadd9c4b0db93555a4a530c8ca88",
+  "docs/findings.md": "52f2327ffb6e17ab25cc0612b4c68fd5fda5ce13159103459d9fbba070132a37",
+  "research/heritage/toeplitz-service/service.py": "cc021c00ca5c04f46cb86c6770efb4c436771faccfb5369e785ad5b156e17c21",
+  "experiments/audio_echo.py": "24870c12d78d933a7c709561a6a8760b62ed70552d123df53343e00b076628ee",
+  "research/optiplex-ltx-2026-11-04/video.mp4": "d8b314a6e33165c665680efe0b98f683fea70ecd457b9efe93a0ebeb01fe7f8b"
+}

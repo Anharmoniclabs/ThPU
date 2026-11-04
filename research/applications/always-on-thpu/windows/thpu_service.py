@@ -1,5 +1,6 @@
-"""Per-user, CPU-backed ThPU graphics queue. Python 3.9+, standard library."""
+"""Per-user ThPU graphics/audio queue; optional audio workers use NumPy/SciPy."""
 import argparse
+import importlib.util
 from contextlib import contextmanager
 import json
 import os
@@ -17,6 +18,14 @@ import uuid
 HERE = Path(__file__).resolve()
 SESSION = HERE.parents[1] / "blender" / "session.py"
 DEMO = Path("blender/demo/thpu-lab-demo.blend")
+TOEPLITZ = HERE.parents[2] / "thpu-runtime" / "toeplitz"
+
+
+def audio_media():
+    spec = importlib.util.spec_from_file_location("thpu_audio_media", TOEPLITZ / "media.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def default_state():
@@ -35,6 +44,10 @@ def connect(home):
             submitted REAL NOT NULL, started REAL, finished REAL, detail TEXT
         );
     """)
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if "parameters" not in {row[1] for row in db.execute("PRAGMA table_info(jobs)")}:
+            db.execute("ALTER TABLE jobs ADD COLUMN parameters TEXT")
     return db
 
 
@@ -92,6 +105,9 @@ def configure(db, args):
 
 
 def enqueue(db, home, args):
+    parameters = None
+    if args.command == "toeplitz-filter":
+        parameters = audio_media().prepare(args.input, args.block_samples, args.threads, args.filter)
     db.execute("BEGIN IMMEDIATE")
     cfg = configuration(db)
     scene = getattr(args, "scene", None)
@@ -103,8 +119,8 @@ def enqueue(db, home, args):
             raise ValueError(f"Expected an existing .blend file: {scene}")
     job = uuid.uuid4().hex
     with db:
-        db.execute("INSERT INTO jobs(id, kind, scene, state, submitted) VALUES(?,?,?,'queued',?)",
-                   (job, args.command, str(scene) if scene else None, time.time()))
+        db.execute("INSERT INTO jobs(id, kind, scene, state, submitted, parameters) VALUES(?,?,?,'queued',?,?)",
+                   (job, args.command, str(scene) if scene else None, time.time(), json.dumps(parameters) if parameters else None))
     return {"job": job, "state": "queued", "directory": str(home / "jobs" / job)}
 
 
@@ -155,7 +171,12 @@ def viewport_worker(runtime, blender, receipt, scene):
 
 def start_job(cfg, folder, job):
     folder.mkdir(parents=True, exist_ok=False)
-    if job["kind"] == "viewport":
+    if job["kind"] == "toeplitz-filter":
+        parameters = json.loads(job["parameters"])
+        parameters["dispatcher_job_id"] = job["id"]
+        (folder / "parameters.json").write_text(json.dumps(parameters, indent=2), encoding="utf-8")
+        cmd = [console_python(), "-B", str(TOEPLITZ / "job.py"), "--parameters", str(folder / "parameters.json"), "--out", str(folder)]
+    elif job["kind"] == "viewport":
         cmd = [console_python(), str(HERE), "_viewport", "--runtime", cfg["runtime"],
                "--blender", cfg["blender"], "--receipt", str(folder / "view.json")]
     else:
@@ -164,7 +185,7 @@ def start_job(cfg, folder, job):
     if job["scene"]:
         cmd.extend(["--scene", job["scene"]])
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-    with (folder / "blender.log").open("xb") as log:
+    with (folder / ("audio.log" if job["kind"] == "toeplitz-filter" else "blender.log")).open("xb") as log:
         return subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log,
                                 stderr=subprocess.STDOUT, creationflags=flags)
 
@@ -184,6 +205,12 @@ def validate_frame(frame, kind, require_work=False):
 
 
 def finish_job(cfg, folder, job, code):
+    if job["kind"] == "toeplitz-filter":
+        if code: raise RuntimeError(f"Audio worker exited {code}; inspect audio.log")
+        parameters = json.loads(job["parameters"])
+        parameters["dispatcher_job_id"] = job["id"]
+        report = audio_media().validate(folder, parameters)
+        return f"CPU Toeplitz FFT: {report['block_count']} audio blocks; validated filtered.wav" + (" and filtered.mp4" if report['video'] else "")
     if code:
         raise RuntimeError(f"Blender launcher exited {code}; inspect blender.log")
     if job["kind"] == "viewport":
@@ -241,7 +268,7 @@ def run_worker(db, home):
                                            "pid": os.getpid(), "heartbeat": time.time()})
                     last_beat = time.monotonic()
                     last_mode = stopping
-                for slot in ("render", "viewport"):
+                for slot in ("render", "viewport", "audio"):
                     if slot in active:
                         proc, cfg, folder, job = active[slot]
                         code = proc.poll()
@@ -259,7 +286,8 @@ def run_worker(db, home):
                         db.execute("BEGIN IMMEDIATE")
                         if get(db, "stop", False):
                             continue
-                        kinds = ("viewport", "viewport") if slot == "viewport" else ("render", "selftest")
+                        kinds = {"viewport": ("viewport", "viewport"), "render": ("render", "selftest"),
+                                 "audio": ("toeplitz-filter", "toeplitz-filter")}[slot]
                         job = db.execute("SELECT * FROM jobs WHERE state='queued' AND kind IN (?,?) "
                                          "ORDER BY submitted, id LIMIT 1", kinds).fetchone()
                         if job is None:
@@ -306,6 +334,11 @@ def main():
         subs.add_parser(c).add_argument("--scene", type=Path)
     for c in ("serve", "stop", "selftest"):
         subs.add_parser(c)
+    p = subs.add_parser("toeplitz-filter")
+    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--filter", type=Path)
+    p.add_argument("--block-samples", type=int, default=4096)
+    p.add_argument("--threads", type=int, default=1)
     subs.add_parser("status").add_argument("--job")
     subs.add_parser("cancel").add_argument("job")
     p = subs.add_parser("_viewport", help=argparse.SUPPRESS)
@@ -320,7 +353,7 @@ def main():
     try:
         if args.command == "configure":
             result = configure(db, args)
-        elif args.command in ("selftest", "render", "viewport"):
+        elif args.command in ("selftest", "render", "viewport", "toeplitz-filter"):
             result = enqueue(db, home, args)
         elif args.command == "serve":
             result = run_worker(db, home)

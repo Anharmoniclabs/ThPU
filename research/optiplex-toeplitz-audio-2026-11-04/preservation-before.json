@@ -1,0 +1,18 @@
+{
+  "grok": {
+    "state": "ready",
+    "server_pid": 14484,
+    "worker_pid": 14490
+  },
+  "ltx": {
+    "server_pid": 17821,
+    "state": "generating",
+    "worker_pid": 17823
+  },
+  "source_hashes": {
+    "docs\\findings.md": "52f2327ffb6e17ab25cc0612b4c68fd5fda5ce13159103459d9fbba070132a37",
+    "research\\heritage\\toeplitz-service\\service.py": "cc021c00ca5c04f46cb86c6770efb4c436771faccfb5369e785ad5b156e17c21",
+    "experiments\\audio_echo.py": "24870c12d78d933a7c709561a6a8760b62ed70552d123df53343e00b076628ee",
+    "research\\optiplex-ltx-2026-11-04\\video.mp4": "d8b314a6e33165c665680efe0b98f683fea70ecd457b9efe93a0ebeb01fe7f8b"
+  }
+}

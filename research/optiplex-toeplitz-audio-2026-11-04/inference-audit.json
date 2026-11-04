@@ -1,0 +1,133 @@
+{
+  "operation": "vocoder.bwe_generator.act_post.downsample.lowpass.filter",
+  "operator": "Activation1D downsample depthwise_conv1d / ggml_conv_1d_dw",
+  "enabled_inside_inference": false,
+  "reason": "Short native filter remains faster; probe is numerical equivalence, not a full-model quality validation.",
+  "tensor": {
+    "dtype": "BF16",
+    "shape": [
+      1,
+      1,
+      12
+    ],
+    "data_offsets": [
+      106496868,
+      106496892
+    ]
+  },
+  "checkpoint_tensor_sha256": "ef43f2868557989175021696d79591ad0591e7085012f0a73a4ca999fb1c34ea",
+  "coefficients": [
+    0.0020294189453125,
+    0.0093994140625,
+    -0.0255126953125,
+    -0.0576171875,
+    0.12890625,
+    0.443359375,
+    0.443359375,
+    0.12890625,
+    -0.0576171875,
+    -0.0255126953125,
+    0.0093994140625,
+    0.0020294189453125
+  ],
+  "padding": {
+    "mode": "replicate",
+    "left": 5,
+    "right": 6
+  },
+  "stride": 2,
+  "dilation": 1,
+  "input_shape": [
+    513,
+    6
+  ],
+  "output_shape": [
+    257,
+    6
+  ],
+  "test_channels": [
+    "seeded_random",
+    "left_edge_impulse",
+    "block_boundary_impulse",
+    "right_edge_impulse",
+    "constant",
+    "alternating"
+  ],
+  "input_conversion": "GGML im2col F32 -> F16; FFT consumes the same rounded values",
+  "accuracy": {
+    "relative_l2": 1.2476898324240508e-09,
+    "max_abs": 1.4901161193847656e-08,
+    "bit_exact": false
+  },
+  "incorrect_route_without_input_rounding": {
+    "relative_l2": 2.601421614172373e-05,
+    "max_abs": 6.248056888580322e-05,
+    "bit_exact": false
+  },
+  "threads_each": 1,
+  "timings_ms": {
+    "native_median": 0.0717,
+    "toeplitz_prepare_and_filter_median": 0.7613999769091606,
+    "toeplitz_trials": [
+      1.6629000892862678,
+      1.3846999499946833,
+      0.8325999369844794,
+      0.8039000676944852,
+      0.8720000041648746,
+      0.7292000809684396,
+      0.7613999769091606,
+      0.7393000414595008,
+      0.732600106857717,
+      0.7310000946745276,
+      0.7242999272421002,
+      0.722500029951334,
+      0.7414999417960644,
+      0.7384000346064568,
+      0.7314999820664525,
+      0.7298999698832631,
+      0.7220000261440873,
+      0.7152999751269817,
+      0.721000018529594,
+      0.7174999918788671,
+      0.8004000410437584,
+      0.8898999076336622,
+      1.1861000675708055,
+      1.0931999422609806,
+      1.1227000504732132,
+      0.9944000048562884,
+      0.7674000225961208,
+      0.8486000588163733,
+      0.7887000683695078,
+      1.0014999425038695,
+      0.7606000872328877
+    ]
+  },
+  "ltx_commit": "984eb0686cbf5b7fc4f0063d9e0b1fb38d5c4f82",
+  "ggml_commit": "ccb88f810be05bccc9621e706354611ccc2462c7",
+  "source_sha256": {
+    "ltx_audio_vae.hpp": "4b41fe29fe29abf132805f29e0e6fd909653c802a2200b23d248218b71e17cb0",
+    "ggml.c": "423c8011cd285397465e10088630770d16e9a0be9cd90713ece6e5c2a6519d7b",
+    "grok.cpp": "cf19aa90739a99f852c20680e84de93df927d0bb73423c61520c9e62e7b28964"
+  },
+  "deployed_ggml_library_sha256": {
+    "libggml-cpu.so.0.27.0": "a340dac5922eaf07632d5a4ab66f8702a4d8153b1827fde3b00b1ff73127f83f",
+    "libggml-base.so.0.27.0": "13a313b0f0ec0e26f48030062d499b267f9ab68edc8076632afece339d595769"
+  },
+  "build_command": [
+    "g++",
+    "-std=c++17",
+    "-O2",
+    "<CHECKOUT>/research/optiplex-toeplitz-audio-2026-11-04/verify_ltx_lowpass.cpp",
+    "-I<LTX_INSTALL>/source/ggml/include",
+    "-L<LTX_INSTALL>/build/bin",
+    "-Wl,-rpath,<LTX_INSTALL>/build/bin",
+    "-lggml-cpu",
+    "-lggml-base",
+    "-o",
+    "/tmp/thpu-toeplitz-lowpass-audit"
+  ],
+  "grok": {
+    "exact_nontrivial_toeplitz_route_verified": false,
+    "inspection": "grok.cpp projections, content-dependent attention, RMSNorm, RoPE and MoE do not establish a constant-diagonal FIR operator. No weights rewritten."
+  }
+}
