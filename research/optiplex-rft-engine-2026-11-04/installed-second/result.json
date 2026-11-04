@@ -1,0 +1,35 @@
+{
+  "backend": "thpu_cpu_toeplitz_fftw",
+  "operation": "canonical_rft_forward",
+  "consumer": "rftmwd RFT.FORWARD",
+  "pid": 27367,
+  "samples": 1024,
+  "input_sha256": "451e3a307d687cc88566bc73d1bc2d6795d29a0e491000cf3369bb1dccec8a09",
+  "coefficients_sha256": "ba5bcf2781ed164c0ed6d55c46d3f0f029cbbcd44fcc13eda6af0c4d8e91d795",
+  "setup_us": 0.5,
+  "engine_us": 7590.8,
+  "caller_ms": 10.612899999614456,
+  "stats_before": {
+    "ok": true,
+    "backend": "thpu_cpu_toeplitz_fftw",
+    "n": 1024,
+    "preparations": 1,
+    "gram_calls": 116,
+    "fft_executions": 233,
+    "real_spectrum": 0,
+    "fallbacks": 0
+  },
+  "stats_after": {
+    "ok": true,
+    "backend": "thpu_cpu_toeplitz_fftw",
+    "n": 1024,
+    "preparations": 1,
+    "gram_calls": 232,
+    "fft_executions": 465,
+    "real_spectrum": 0,
+    "fallbacks": 0
+  },
+  "gram_calls_this_request": 116,
+  "tile_instructions_executed": false,
+  "trained_weights_modified": false
+}

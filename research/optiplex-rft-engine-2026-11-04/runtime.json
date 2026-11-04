@@ -1,0 +1,25 @@
+{
+  "backend": "thpu_cpu_toeplitz_fftw",
+  "platform": "Linux x86-64 AVX2/FMA, FFTW3 double runtime required",
+  "files": {
+    "libthpu_compute.so": "236a62b2c4789bfa8cdf8f97895a375e60348ec5b866345aa326dc7c47388676",
+    "test_compute": "3962d2d2952c2c3c115e98671e2da735f79ad03b8d43dfe341ecc9674daaf77b",
+    "build.json": "1a7f2c1c796eaeb1a3e565ed2d92c53bc0d4ce668b6128296e8faf4f9f11ab3b",
+    "original/rftmwd": "c36e253eecf54edbb60992a9b9ac36bfbaf62fb8bacd5c96def829bb1293716e",
+    "original/test_fast_canonical": "753f126103d12730474146581c14d966ba1f041260571225b33ab9d0c1c71ae7",
+    "original/rftmw_fast_canonical.hpp": "e0b946d64c70f4d839a9135e6afc07331e7177aabe48ac35955476bba1a5e3b5",
+    "original/rftmw_core.hpp": "c15628dae9fd378f98c808c31172c96302e14fb597071970d35509ba98167ab5",
+    "original/rftmwd.cpp": "f1e0859040b3fc5e73d63ea465e7e759744e3268b7e140a24e94e5234f198050",
+    "thpu-gram/rftmwd": "5ca007046cef7c138477265badb4dab671a10d919c55781fdb5460459e1c8d0c",
+    "thpu-gram/test_fast_canonical": "2d75ad0e1fc4e098d411164243f6744470787da9e1ad0483a8afe4762cafba4f",
+    "thpu-gram/rftmw_fast_canonical.hpp": "3cc91d7e7b1746906002aa2bee072a858183c0ab941a9b6a2d179d8658d40dfe",
+    "thpu-gram/rftmw_core.hpp": "c15628dae9fd378f98c808c31172c96302e14fb597071970d35509ba98167ab5",
+    "thpu-gram/rftmwd.cpp": "10400317e184012fef512e0dae8a600f3f38892461a6968c0c74c010097ed2b4",
+    "thpu/rftmwd": "fd57ee3cf0de5f0fe8c80f4b50179bf61ae13a1cb710beaec2d8d13f6289a8ba",
+    "thpu/test_fast_canonical": "285cb99ba171ca80744a9ed0235b2240967b5efbb297046e1233931bc641101d",
+    "thpu/rftmw_fast_canonical.hpp": "a3b8293c710399cf58229359e639e753faf64186107b21cfa5953273140188f9",
+    "thpu/rftmw_core.hpp": "c15628dae9fd378f98c808c31172c96302e14fb597071970d35509ba98167ab5",
+    "thpu/rftmwd.cpp": "10400317e184012fef512e0dae8a600f3f38892461a6968c0c74c010097ed2b4",
+    "LICENSE-SPX-PROPRIETARY.md": "dd326f7a0cf2ee723332116c71dffa7d4e198de99f86795441572650c0e872fb"
+  }
+}

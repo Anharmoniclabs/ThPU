@@ -1,5 +1,10 @@
 # AnharmonicLabs ThPU application runtime
 
+The [native structured compute backend](compute/README.md) now serves the
+canonical RFT engine's Toeplitz Gram operation through its resident native
+consumer. Its [matched engine measurements](../../optiplex-rft-engine-2026-11-04/README.md)
+separate setup, repeated transforms, caller time and the Grok/LTX structure audit.
+
 The source checkout also exposes the [CPU Toeplitz FFT backend](toeplitz/README.md)
 for causal audio filtering through the installed per-user dispatcher. It uses
 the archived WARP embedding and executes no tile ISA instructions.

@@ -1,0 +1,4 @@
+* -text
+*.so binary
+*.tar.gz binary
+*.log whitespace=cr-at-eol

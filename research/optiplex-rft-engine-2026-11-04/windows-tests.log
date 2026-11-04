@@ -1,0 +1,6 @@
+test_real_result_and_reject_bad_input_or_existing_output (test_windows_client.InstalledClientTests.test_real_result_and_reject_bad_input_or_existing_output) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.001s
+
+OK
