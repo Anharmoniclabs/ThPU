@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "tensors_in_shard": 240,
+  "metadata": {
+    "general.architecture": "grok",
+    "general.name": "grok-1",
+    "grok.block_count": 64,
+    "grok.context_length": 8192,
+    "grok.embedding_length": 6144,
+    "grok.feed_forward_length": 32768,
+    "grok.attention.head_count": 48,
+    "grok.attention.head_count_kv": 8,
+    "grok.rope.freq_base": 10000.0,
+    "grok.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+    "grok.expert_count": 8,
+    "grok.expert_used_count": 2,
+    "general.file_type": 19,
+    "split.no": 0,
+    "split.count": 9,
+    "split.tensors.count": 2114,
+    "tokenizer.ggml.model": "llama",
+    "tokenizer.ggml.tokens": {
+      "element_type": 8,
+      "count": 131072
+    },
+    "tokenizer.ggml.scores": {
+      "element_type": 6,
+      "count": 131072
+    },
+    "tokenizer.ggml.token_type": {
+      "element_type": 5,
+      "count": 131072
+    },
+    "general.quantization_version": 2
+  },
+  "header_bytes": 3145978
+}

@@ -148,6 +148,8 @@ def viewport_worker(runtime, blender, receipt, scene):
         if env.get("THPU_VIEWPORT_QA"):
             qa = Path(env["THPU_VIEWPORT_QA"]).resolve(strict=True)
             cmd += ["--python", str(qa)]
+            if env.get("THPU_QA_EVENT_SIMULATE") == "1":
+                cmd += ["--enable-event-simulate"]
         return subprocess.call(cmd, env=env)
 
 

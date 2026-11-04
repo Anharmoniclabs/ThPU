@@ -1,0 +1,11 @@
+# OptiPlex Grok-1 314B investigation
+
+The Grok-specific ThPU rotation bridge is implemented, built, and validated against the actual pinned GGML CPU operator. The real 83.94 GB IQ2_XXS model is downloading. **Full-model inference is not yet a recorded pass.** The owner requested omitting a separate full-model CPU baseline; only the small operator comparison and fault control have been run. The queued model test uses a short prompt and two generated tokens with the ThPU bridge enabled.
+
+[operator-validation.json](operator-validation.json) records 35,840 bit-identical binary32 values and four nonzero tile counters. In a separate causal control, zeroing tile 0 changed 8,960 consumed values. The [checkpoint header](checkpoint-header.json) comes from the downloaded first shard, not a hand-written substitute model. It confirms the Grok architecture, 64 layers, 6144 embedding dimensions, 48 Q heads, eight K heads, eight experts, and two experts selected per token.
+
+The [source and launcher](../applications/thpu-runtime/llm300/README.md) adapt the 35B bridge to Grok's NeoX half-head pairing and per-layer head counts. The 35B calibration is unchanged. The [offline bridge distribution](../distributions/grok314-runtime/README.md) was restored to a fresh directory, all hashes verified, and its operator test passed. Its archive SHA-256 is `d8f18fc549064f086a3dca41ae4530ba8a46360d94c6d2779518f7e70f0247d2`.
+
+The four tile addresses run in a CPU functional ISA emulator. QMUL results supply Q/K rotation significand products; host code supplies angles, packing, recombination, and rounding. All other model stages remain in CPU llama.cpp, including MoE expert networks. This is not evidence of SSD-controller execution or physical ThPU acceleration. There is no whole-model speedup claim.
+
+The [machine record](machine.json) omits serial numbers and account identifiers. Weights are kept on the existing E: data volume as ordinary files; no partition, firmware, Windows sign-in session, or WSL memory configuration is changed. The always-on graphics dispatcher remains separate. See the [Blender follow-up](../optiplex-selection-2026-11-04/README.md) for selection results and the still-pending next-normal-sign-in check.

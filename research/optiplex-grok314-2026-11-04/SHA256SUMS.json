@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "checkpoint-header.json",
+      "bytes": 973,
+      "sha256": "90c34a9cb2152ed86d019c97580341105d264c2519e8a7c84bf8fbaade6d7075"
+    },
+    {
+      "path": "machine.json",
+      "bytes": 376,
+      "sha256": "8c00e2a7d69780c70c1c8249491a74554663234ba0e442e8a1425250450e9e34"
+    },
+    {
+      "path": "operator-validation.json",
+      "bytes": 603,
+      "sha256": "1db7833adc74c9b925bf8a9ce5f54a3758fd9309c56e800c217f98eb326cd68b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2230,
+      "sha256": "43d193a1eeab3924c4f5b0a75200d1bad38fb7ba1a1eed9b8ebe2f4d5bfc528e"
+    }
+  ]
+}

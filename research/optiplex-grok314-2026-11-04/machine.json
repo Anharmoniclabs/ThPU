@@ -1,0 +1,13 @@
+{
+  "cpu": "Intel Core i5-6600 @ 3.30GHz",
+  "cores": 4,
+  "logical_processors": 4,
+  "physical_ram_gib": 64,
+  "wsl_default_memory_gib": 32,
+  "os": "Windows 10 Pro 22H2, build 19045",
+  "execution": "WSL Ubuntu, Linux x86-64",
+  "model_threads": 3,
+  "model_quantization": "IQ2_XXS",
+  "graphics_dispatcher": "retained; separate process",
+  "disk_firmware_changes": false
+}

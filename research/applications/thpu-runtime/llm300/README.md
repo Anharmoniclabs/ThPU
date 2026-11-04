@@ -1,0 +1,53 @@
+# Grok-1 314B through the ThPU rotation backend
+
+This separate adapter ports the released four-tile functional ISA bridge to the real Grok-1 314B model. The existing Command-R 35B calibration stays pinned and unchanged. Grok's IQ2_XXS checkpoint occupies 83,943,910,400 bytes across nine GGUF shards. Weights remain outside Git.
+
+**Execution boundary:** the ThPU functional ISA is emulated on the CPU. Its returned QMUL values supply the binary32 significand products for Q/K rotary position embeddings. This is neither an SSD-controller program nor physical GPU execution. CPU llama.cpp still performs embedding lookup, expert selection, expert/dense matrix operations, attention, normalization, activation functions, and token selection. The host also computes trigonometric coefficients and reconstructs/rounds the tile limb products.
+
+Grok uses 64 layers, 48 query heads, eight key heads, 128 values per head, NeoX half-head pairing, and a frequency base of 10,000. Eight experts exist per layer; two are selected per token. The bridge rejects other rotation layouts, scaled angles, frequency-factor tensors, and unsupported types. Each decode step must account for 3,072 Q pairs and 512 K pairs per layer per input token. Head `h` uses tile `h % 4`; the host executes these four tile addresses serially.
+
+```mermaid
+flowchart LR
+    P[Prompt] --> CPU[CPU: embeddings and Q/K projections]
+    CPU --> R[64 layers: Q and K NeoX rotations]
+    R --> H[Host: trig and limb packing]
+    H --> T[ThPU ISA: four tile addresses, QMUL]
+    T --> F[Host: exact reconstruction and rounding]
+    F --> M[CPU: attention and MoE expert networks]
+    M --> L[CPU: logits and token selection]
+```
+
+The target is a heavily quantized **base completion model**, without an instruction/chat template. There is no promise of useful response quality, interactive latency, or speedup on a four-core OptiPlex. Its mapped weights exceed both physical RAM available to this process and WSL's default 32 GiB limit, so storage paging is expected.
+
+## Sources and checkpoint
+
+- Original model and Apache-2.0 license: [xai-org/grok-1](https://github.com/xai-org/grok-1).
+- Third-party quantization: [Arki05/Grok-1-GGUF](https://huggingface.co/Arki05/Grok-1-GGUF/tree/d4359f592cfb45165813558f2cb33ca042ae9403/IQ2_XXS), immutable revision `d4359f592cfb45165813558f2cb33ca042ae9403`.
+- [checkpoint.json](checkpoint.json) records all nine byte counts and SHA-256 values from repository LFS metadata.
+- The llama.cpp headers and shipped scheduler libraries match the released `llama_cpp_python-0.3.36.tar.gz` source archive, SHA-256 `832db0699007f1be95a7e41ef12e88926b02ba836461e36a36372db2760c1a2e`. In that archive, `vendor/llama.cpp/src/models/grok.cpp` builds the Q/K graph; `src/llama-model.cpp` selects NeoX pairing; `ggml/src/ggml-cpu/ops.cpp` supplies the CPU reference operator. The existing release routes accepted RoPE tensors to the backend named `ThPU` in `src/llama-context.cpp`.
+
+## Run on this OptiPlex
+
+Download/resume into a dedicated ordinary data directory. This does not modify drive firmware, partitions, or other files:
+
+```powershell
+python download.py --directory E:\AI-Models\GGUF\LLM\ThPU-Grok-1-314B-IQ2_XXS --workers 4
+.\Run-Grok314.ps1 -Prompt 'The meaning of life is' -NewTokens 2
+```
+
+`Run-Grok314.ps1` calls WSL Ubuntu with argument arrays. Its defaults point to the versioned local build and E: checkpoint. It does not restart WSL, alter its memory settings, or stop the graphics dispatcher. Each run uses a fresh result directory and records the prompt locally. Default compute uses three CPU threads. Increase `-NewTokens` for a longer completion after reviewing the first run's latency. `-Compare` runs a normal tile completion, a CPU control, and a separate one-token tile-0 perturbation control.
+
+`run.py` verifies every checkpoint SHA-256 before execution, verifies its runtime hashes, and enforces one model session at a time. Outputs are `status.json`, `metadata.json`, per-run `generation.txt`, `runner.log`, `summary.json`, `steps.tsv`, `coverage.tsv`, and complete `scores.f32` logit vectors. Its comparison uses the first shared prompt vector; it does not compare later free-generation positions after a token divergence. A completed fault control must change the logits.
+
+## Build and operator validation
+
+In Linux/WSL, using the restored immutable offline runtime and the pinned source archive:
+
+```sh
+python3 build.py --archive /path/to/llama_cpp_python-0.3.36.tar.gz \
+  --release /path/to/ThPU-Runtime --out /path/to/new-versioned-build
+/path/to/new-versioned-build/runtime/operator-test
+THPU_TEST_ZERO_TILE=0 /path/to/new-versioned-build/runtime/operator-test
+```
+
+The build verifies the archive and released library checksums. It does not change the release. The operator test executes the actual GGML CPU operator and this bridge on both head counts at positions 0, 1, 7, 4095, and 8191; it also rejects wrong layout and scaling. On this OptiPlex, 35,840 binary32 values matched exactly, with tile instruction counts `[220237, 220210, 220148, 220371]`. Zeroing tile 0 changed 8,960 values. This operator result is distinct from a completed full-checkpoint generation; consult the dated run evidence for the latter.

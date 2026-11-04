@@ -1,0 +1,29 @@
+{
+  "normal": {
+    "compared_f32": 35840,
+    "different_bits": 0,
+    "max_abs_error": 0,
+    "tile_instructions": [
+      220237,
+      220210,
+      220148,
+      220371
+    ]
+  },
+  "zero_tile_0": {
+    "compared_f32": 35840,
+    "different_bits": 8960,
+    "max_abs_error": 702.537963867,
+    "tile_instructions": [
+      220237,
+      220210,
+      220148,
+      220371
+    ]
+  },
+  "normal_exit_code": 0,
+  "fault_exit_code": 0,
+  "restored_archive_operator_test_exit_code": 0,
+  "full_model_cpu_comparison": "omitted at user request",
+  "full_model_generation": "pending checkpoint download"
+}
