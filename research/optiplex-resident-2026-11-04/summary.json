@@ -1,0 +1,52 @@
+{
+  "ui_requests": [
+    {
+      "id": "b6b5f400075649cdaed727aa0b10c9c7",
+      "prompt": "Hello",
+      "text": " World!",
+      "seconds": 474.228621495,
+      "logits": 262144,
+      "exact_reference": true,
+      "matrix_qmul": 3642753024,
+      "cache_hits": 4,
+      "per_tile": [
+        455344128,
+        455344128,
+        455344128,
+        455344128,
+        455344128,
+        455344128,
+        455344128,
+        455344128
+      ]
+    },
+    {
+      "id": "7dbbc1421f4e4194b7f6fdbc787b1fa9",
+      "prompt": "Hello",
+      "text": " World",
+      "seconds": 240.475058233,
+      "logits": 131072,
+      "exact_reference": true,
+      "matrix_qmul": 2428502016,
+      "cache_hits": 5,
+      "per_tile": [
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752
+      ]
+    }
+  ],
+  "source_commit_base": "9e07b9287b3c8be8d583e380bfd780691c0cb949",
+  "new_full_model_cpu_baseline": false,
+  "final_worker_logits": 131072,
+  "final_worker_logits_exact": true,
+  "loaded_model_ready": true,
+  "normal_windows_signin": "registered; not yet observed",
+  "execution": "CPU-emulated ThPU; one expert layer, first value projection and 64-layer Q/K rotation",
+  "checkpoint_residency": "Mapped and demand-paged; full checkpoint exceeds available RAM"
+}

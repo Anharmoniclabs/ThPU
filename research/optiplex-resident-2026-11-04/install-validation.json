@@ -1,0 +1,11 @@
+{
+    "normal_signin_observed":  false,
+    "desktop_shortcut_exists":  true,
+    "model_free_tests_passed":  5,
+    "owned_shortcut":  true,
+    "desktop_opens_manager":  true,
+    "sign_in_shortcut_exists":  true,
+    "target_exe":  "pythonw.exe",
+    "existing_graphics_dispatcher_preserved":  true,
+    "runs_supervisor":  true
+}

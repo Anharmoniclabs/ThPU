@@ -1,5 +1,7 @@
 # Grok-1 314B through the ThPU rotation backend
 
+For the local browser interface and a model that stays loaded between requests, see [ThPU Local Studio](matrix/resident/README.md). It uses the expanded matrix runtime and registers per-user sign-in startup.
+
 This separate adapter ports the released four-tile functional ISA bridge to the real Grok-1 314B model. The existing Command-R 35B calibration stays pinned and unchanged. Grok's IQ2_XXS checkpoint occupies 83,943,910,400 bytes across nine GGUF shards. Weights remain outside Git.
 
 The [completed OptiPlex test](../../../optiplex-grok314-2026-11-04/README.md) generated ` World!` from `Hello` in 429.5 seconds, with complete Q/K coverage on all 64 layers and all four tiles. No full-model CPU baseline was run. The evidence includes full logit vectors and a verifier that does not load the model.

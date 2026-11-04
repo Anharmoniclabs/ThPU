@@ -1,0 +1,57 @@
+{
+  "id": "7dbbc1421f4e4194b7f6fdbc787b1fa9",
+  "state": "completed",
+  "prompt": "Hello",
+  "text": " World",
+  "created": 1793764508.2082794,
+  "events": [
+    {
+      "type": "started",
+      "id": "7dbbc1421f4e4194b7f6fdbc787b1fa9",
+      "prompt_tokens": 2
+    },
+    {
+      "type": "token",
+      "id": "7dbbc1421f4e4194b7f6fdbc787b1fa9",
+      "index": 0,
+      "token": 2528,
+      "eog": false,
+      "hex": "20576f726c64",
+      "eval_ns": 240471016433,
+      "matrix_tiles": [
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752,
+        303562752
+      ],
+      "rope_tiles": [
+        3605010,
+        3609327,
+        3610423,
+        3607035
+      ],
+      "cache_bytes": 523763712,
+      "cache_hits": 5,
+      "cache_misses": 8
+    },
+    {
+      "type": "done",
+      "id": "7dbbc1421f4e4194b7f6fdbc787b1fa9",
+      "tokens": 1,
+      "elapsed_ns": 240475058233,
+      "reason": "limit"
+    }
+  ],
+  "max_tokens": 1,
+  "worker_pid": 437,
+  "worker_session": "fc65d932a7b14329acb77350930ff2c3",
+  "prompt_tokens": 2,
+  "finished": 1793764748.733904,
+  "reason": "limit",
+  "elapsed_ns": 240475058233,
+  "tokens": 1
+}

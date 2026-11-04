@@ -1,5 +1,7 @@
 # Packed ThPU matrix backend
 
+For interactive use with the model kept loaded, use [ThPU Local Studio](resident/README.md). It provides a browser frontend, per-user sign-in startup and automatic worker recovery. The one-shot launcher below remains available after stopping the resident service.
+
 This opt-in backend extends Grok beyond rotary multiplication. It implements the layer-zero Q4_K value projection and selected experts' IQ2_XXS/Q2_K matrix products using the existing functional QMUL ISA. The initial live configuration selects **one complete expert layer**: gate, up and down matrices. CPU llama.cpp owns the other operators. The original RoPE-only runtime and Windows graphics dispatcher remain available separately.
 
 The supplied [tile-growth experiments](growth-experiments/README.md) are preserved unchanged. Their archived timings came from an EPYC host. The OptiPlex reruns and live graph evidence are separate. The Q4_K packing/reconstruction here follows that supplied experiment; IQ2_XXS and Q2_K follow the pinned GGML layouts. No full floating-point model copy or weight requantization is used.
