@@ -1,0 +1,72 @@
+[
+  {
+    "layout": "4",
+    "shader": "triangle",
+    "device": "AnharmonicLabs ThPU four-tile CPU fabric (experimental offscreen subset)",
+    "width": 64,
+    "height": 64,
+    "triangles": 7,
+    "draw_calls": 1,
+    "rgba_sha256": "27f4493b0f03c6a4c8ccc692fc4e1544139786ba27dc6919eef53367a4744812",
+    "active_owners": 4,
+    "qmuls": 25206
+  },
+  {
+    "layout": "4",
+    "shader": "triangle_alt",
+    "device": "AnharmonicLabs ThPU four-tile CPU fabric (experimental offscreen subset)",
+    "width": 64,
+    "height": 64,
+    "triangles": 7,
+    "draw_calls": 1,
+    "rgba_sha256": "0b53530ea97a9a02f166efbeaf32d9e4637ac26f3c8e67787d5f94c6af833de5",
+    "active_owners": 4,
+    "qmuls": 25206
+  },
+  {
+    "layout": "4",
+    "shader": "unsupported",
+    "rejected": true,
+    "stage": "pipeline",
+    "result": -8
+  },
+  {
+    "layout": "180",
+    "shader": "triangle",
+    "device": "AnharmonicLabs ThPU 180 CPU fabric (experimental offscreen subset)",
+    "width": 64,
+    "height": 64,
+    "triangles": 7,
+    "draw_calls": 1,
+    "rgba_sha256": "27f4493b0f03c6a4c8ccc692fc4e1544139786ba27dc6919eef53367a4744812",
+    "active_owners": 103,
+    "qmuls": 25206,
+    "bin_entries": 169,
+    "published_groups": 18,
+    "framebuffer_copy_bytes": 32768,
+    "unpacked_vertex_bytes": 420
+  },
+  {
+    "layout": "180",
+    "shader": "triangle_alt",
+    "device": "AnharmonicLabs ThPU 180 CPU fabric (experimental offscreen subset)",
+    "width": 64,
+    "height": 64,
+    "triangles": 7,
+    "draw_calls": 1,
+    "rgba_sha256": "0b53530ea97a9a02f166efbeaf32d9e4637ac26f3c8e67787d5f94c6af833de5",
+    "active_owners": 103,
+    "qmuls": 25206,
+    "bin_entries": 169,
+    "published_groups": 18,
+    "framebuffer_copy_bytes": 32768,
+    "unpacked_vertex_bytes": 420
+  },
+  {
+    "layout": "180",
+    "shader": "unsupported",
+    "rejected": true,
+    "stage": "pipeline",
+    "result": -8
+  }
+]

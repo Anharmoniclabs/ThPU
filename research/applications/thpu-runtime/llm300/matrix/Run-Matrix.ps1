@@ -1,7 +1,7 @@
 param(
     [string]$Prompt='Hello',
     [ValidateRange(1,256)][int]$NewTokens=2,
-    [ValidateSet(4,8)][int]$Tiles=8,
+    [ValidateSet(4,8,144)][int]$Tiles=8,
     [ValidateRange(1,4)][int]$Workers=3,
     [ValidateRange(0,64)][int]$ExpertLayers=1,
     [ValidateRange(64,2048)][int]$CacheMiB=512,

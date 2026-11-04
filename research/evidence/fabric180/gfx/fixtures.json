@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "size": [
+        1,
+        1
+      ],
+      "owners": 4,
+      "regions_with_color": 1
+    },
+    {
+      "size": [
+        1,
+        1
+      ],
+      "owners": 8,
+      "regions_with_color": 1
+    },
+    {
+      "size": [
+        1,
+        1
+      ],
+      "owners": 144,
+      "regions_with_color": 1
+    },
+    {
+      "size": [
+        3,
+        7
+      ],
+      "owners": 4,
+      "regions_with_color": 4
+    },
+    {
+      "size": [
+        3,
+        7
+      ],
+      "owners": 8,
+      "regions_with_color": 6
+    },
+    {
+      "size": [
+        3,
+        7
+      ],
+      "owners": 144,
+      "regions_with_color": 21
+    },
+    {
+      "size": [
+        17,
+        13
+      ],
+      "owners": 4,
+      "regions_with_color": 4
+    },
+    {
+      "size": [
+        17,
+        13
+      ],
+      "owners": 8,
+      "regions_with_color": 8
+    },
+    {
+      "size": [
+        17,
+        13
+      ],
+      "owners": 144,
+      "regions_with_color": 144
+    },
+    {
+      "size": [
+        97,
+        73
+      ],
+      "owners": 4,
+      "regions_with_color": 4
+    },
+    {
+      "size": [
+        97,
+        73
+      ],
+      "owners": 8,
+      "regions_with_color": 8
+    },
+    {
+      "size": [
+        97,
+        73
+      ],
+      "owners": 144,
+      "regions_with_color": 144
+    }
+  ],
+  "fault_owner": 143,
+  "changed_pixels": 48,
+  "outside_changes": 0,
+  "legacy_rgba_depth_match": true,
+  "empty_and_equal_depth_texture_orders_match": true
+}

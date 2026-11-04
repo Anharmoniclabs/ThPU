@@ -5,13 +5,19 @@
 
 int main(int argc,char **argv) {
   try {
-    require(argc==2,"Usage: matrix-test fixture-directory");
+    require(argc==2,"Usage: matrix-test fixture-directory | --fabric180-probe");
+    const bool probe=std::strcmp(argv[1],"--fabric180-probe")==0;
     auto cpu=ggml_backend_cpu_init();ggml_backend_cpu_set_n_threads(cpu,3);
     struct Case {const char *file,*name;ggml_type type;int columns,rows,experts,heads;};
     Case cases[]={
         {"value.q4k","blk.0.attn_v.weight",GGML_TYPE_Q4_K,6144,1024,1,1},
         {"gate.iq2","blk.0.ffn_gate_exps.weight",GGML_TYPE_IQ2_XXS,6144,128,8,1},
         {"down.q2k","blk.0.ffn_down_exps.weight",GGML_TYPE_Q2_K,32768,128,8,2}};
+    if(probe) {
+        // Uneven ownership across all 144 compute endpoints, including expert row tails.
+        for(auto &c:cases) if(c.experts>1) {c.rows=257; c.columns=512;}
+    }
+    const std::vector<unsigned> layouts=probe ? std::vector<unsigned>{8,144} : std::vector<unsigned>{4,8};
     std::puts("{\"reference\":\"pinned GGML CPU graph, three threads; operator only\",\"cases\":[");
     bool first=true;
     for(auto &c:cases) {
@@ -25,8 +31,17 @@ int main(int argc,char **argv) {
         auto graph=ggml_new_graph(ctx);ggml_build_forward_expand(graph,output);
         auto buffer=ggml_backend_alloc_ctx_tensors(ctx,cpu);require(buffer,"Cannot allocate test graph");
         std::vector<uint8_t> data(ggml_nbytes(w));
-        std::ifstream input(std::string(argv[1])+"/"+c.file,std::ios::binary);
-        require(bool(input.read(reinterpret_cast<char*>(data.data()),data.size())) && input.peek()==EOF,"Fixture size mismatch");
+        if(probe) {
+            std::vector<float> dense(ggml_nelements(w)),importance(c.columns,1.0f);
+            uint32_t state=919;
+            for(auto &v:dense) {state=1664525u*state+1013904223u; v=(int(state>>8)-8388608)/8388608.f;}
+            const auto bytes=ggml_quantize_chunk(c.type,dense.data(),data.data(),0,
+                                                 int64_t(c.rows)*c.experts,c.columns,importance.data());
+            require(bytes==data.size(),"Synthetic tensor quantization failed");
+        } else {
+            std::ifstream input(std::string(argv[1])+"/"+c.file,std::ios::binary);
+            require(bool(input.read(reinterpret_cast<char*>(data.data()),data.size())) && input.peek()==EOF,"Fixture size mismatch");
+        }
         ggml_backend_tensor_set(w,data.data(),0,data.size());
         std::vector<float> x(ggml_nelements(a));uint32_t seed=314;
         for(auto &v:x) {seed=1664525u*seed+1013904223u;v=(int(seed>>8)-8388608)/8388608.f;}
@@ -38,7 +53,7 @@ int main(int argc,char **argv) {
         // The live scheduler prefixes copied weights and may reuse copy-buffer addresses.
         ggml_set_name(w,(std::string("ThPU#")+c.name+"#0").c_str());
         std::vector<float> partition_reference;
-        for(unsigned tiles:{4u,8u}) for(unsigned workers:{1u,3u}) {
+        for(unsigned tiles:layouts) for(unsigned workers:{1u,3u}) {
             thpu_matrix::Backend backend(tiles,workers,1,true,64*1024*1024,"operator-matrix.tsv");
             require(backend.accepts(output),"Test graph not accepted");
             auto start=Clock::now();backend.compute(output,0);double cold_ms=elapsed_ns(start)/1e6;
@@ -49,6 +64,8 @@ int main(int argc,char **argv) {
             require(!std::memcmp(actual.data(),reference.data(),actual.size()*sizeof(float)),"Pinned native reduction is not bit-exact");
             if(partition_reference.empty()) partition_reference=actual;
             require(actual==partition_reference,"Worker/tile partition changed results");
+            if(probe) for(unsigned tile=0;tile<tiles;++tile)
+                require(backend.count(tile)>0,"An addressed tile did no QMUL work");
             auto hits=backend.hits,bytes=backend.copied;
             start=Clock::now();backend.compute(output,1);double warm_ms=elapsed_ns(start)/1e6;
             require(backend.hits>hits && backend.copied==bytes,"Cache failed to reuse packed weights");
@@ -59,6 +76,10 @@ int main(int argc,char **argv) {
                 require(i%c.rows>=size_t(c.rows)*(tiles-1)/tiles,"Matrix fault affected another tile's rows");++changed;
             }
             require(changed>0,"Tile perturbation had no effect");
+            if(probe) {
+                size_t owned_rows=c.rows-size_t(c.rows)*(tiles-1)/tiles;
+                require(changed==owned_rows*(actual.size()/c.rows),"Fault missed a last-tile output");
+            }
             std::printf("%s{\"tensor\":\"%s\",\"tiles\":%u,\"workers\":%u,\"values\":%zu,\"native_ms\":%.6f,\"cold_ms\":%.6f,\"warm_ms\":%.6f,\"relative_l2\":%.12g,\"max_abs\":%.12g,\"different_values\":%llu,\"fault_changed\":%zu,\"cache_bytes\":%zu,\"qmuls_per_pass\":%llu}",
                 first?"":",\n",c.name,tiles,workers,actual.size(),native_ms,cold_ms,warm_ms,std::sqrt(square/norm),maxerr,(unsigned long long)different,changed,backend.cache_bytes(),(unsigned long long)(actual.size()*c.columns));first=false;
         }

@@ -45,7 +45,7 @@ int main(int argc,char **argv){
     if(!context){emit({{"type","fatal"},{"error","LTX context creation failed; see worker log"}});return 1;}
     std::atomic<bool> closing{false};
     std::thread monitor([&]{while(!closing){if(cancel_requested){sd_cancel_generation(context,SD_CANCEL_ALL);cancel_requested=0;}std::this_thread::sleep_for(std::chrono::milliseconds(100));}});
-    emit({{"type","ready"},{"pid",getpid()},{"load_seconds",std::chrono::duration<double>(Clock::now()-started).count()}});
+    emit({{"type","ready"},{"pid",getpid()},{"tiles",thpu_ltx_compute_tiles()},{"workers",thpu_ltx_cpu_workers()},{"load_seconds",std::chrono::duration<double>(Clock::now()-started).count()}});
     std::string line;
     while(std::getline(std::cin,line)){
         try{
@@ -75,7 +75,7 @@ int main(int argc,char **argv){
             for(int i=0;i<result->frame_count;++i){const auto &frame=result->frames[i];if(frame.width!=unsigned(width) || frame.height!=unsigned(height) || frame.channel!=3)throw std::runtime_error("Unexpected frame shape");rgb.write(reinterpret_cast<const char*>(frame.data),size_t(width)*height*3);}
             rgb.close();if(!rgb)throw std::runtime_error("Video frame write failed");
             metadata["width"]=width;metadata["height"]=height;metadata["tiles"]=Json::array();
-            for(unsigned i=0;i<8;++i)metadata["tiles"].push_back(thpu_ltx_qmuls(i));
+            for(unsigned i=0;i<thpu_ltx_compute_tiles();++i)metadata["tiles"].push_back(thpu_ltx_qmuls(i));
             if(result->audio && result->audio->data && result->audio->sample_count){
                 auto a=result->audio;std::ofstream sound(folder/"audio.f32",std::ios::binary);
                 sound.write(reinterpret_cast<const char*>(a->data),a->sample_count*a->channels*sizeof(float));sound.close();

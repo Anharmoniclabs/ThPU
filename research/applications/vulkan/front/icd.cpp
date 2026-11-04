@@ -15,6 +15,7 @@
 #include <limits>
 #include <memory>
 #include <new>
+#include <sstream>
 #include <vector>
 
 struct Dispatch {
@@ -24,7 +25,14 @@ struct Dispatch {
 struct VkPhysicalDevice_T : Dispatch {};
 struct VkInstance_T : Dispatch { VkPhysicalDevice_T physical; };
 struct VkQueue_T : Dispatch {};
-struct VkDevice_T : Dispatch { VkQueue_T queue; std::array<uint8_t,4> map{0,1,2,3}; };
+struct VkDevice_T : Dispatch {
+    VkQueue_T queue;
+    std::array<uint8_t,4> map{0,1,2,3};
+#ifdef THPU_VK180
+    void *fabric180=nullptr;
+    ~VkDevice_T() { thpu_vk180_destroy(fabric180); }
+#endif
+};
 struct VkDeviceMemory_T { std::vector<uint8_t> bytes; bool mapped=false; };
 struct Storage { VkDeviceMemory memory=nullptr; VkDeviceSize offset=0, size=0; };
 struct VkBuffer_T : Storage { VkBufferUsageFlags usage=0; };
@@ -54,6 +62,9 @@ constexpr VkResult unsupported=VK_ERROR_FEATURE_NOT_PRESENT;
 constexpr uint32_t max_side=1024;
 constexpr uint64_t memory_cap=128ull<<20;
 static bool usingUio() { return std::getenv("THPU_FABRIC_UIO") != nullptr; }
+static bool requested180() {
+    const char *s=std::getenv("THPU_VK_LAYOUT");return s && std::strcmp(s,"180")==0;
+}
 
 template<typename P> VkResult alloc(P *out) {
     *out=new(std::nothrow) std::remove_pointer_t<P>();
@@ -79,6 +90,10 @@ static void properties(VkPhysicalDevice,VkPhysicalDeviceProperties*p) {
     p->deviceType=usingUio() ? VK_PHYSICAL_DEVICE_TYPE_OTHER : VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU;
     std::strcpy(p->deviceName, usingUio() ? "AnharmonicLabs ThPU UIO target (experimental offscreen subset)" :
                "AnharmonicLabs ThPU four-tile emulator (experimental offscreen subset)");
+#ifdef THPU_VK180
+    std::strcpy(p->deviceName,requested180() ? "AnharmonicLabs ThPU 180 CPU fabric (experimental offscreen subset)"
+                                            : "AnharmonicLabs ThPU four-tile CPU fabric (experimental offscreen subset)");
+#endif
     auto& l=p->limits;l.maxImageDimension2D=max_side;l.maxFramebufferWidth=l.maxFramebufferHeight=max_side;
     l.maxColorAttachments=l.maxFramebufferLayers=l.maxViewports=1;
     l.maxVertexInputAttributes=2;l.maxVertexInputBindings=1;l.maxVertexInputBindingStride=2048;
@@ -110,6 +125,13 @@ static VkResult imageProps(VkPhysicalDevice,VkFormat f,VkImageType t,VkImageTili
 }
 static void sparseProps(VkPhysicalDevice,VkFormat,VkImageType,VkSampleCountFlagBits,VkImageUsageFlags,VkImageTiling,uint32_t*n,VkSparseImageFormatProperties*){*n=0;}
 static VkResult createDevice(VkPhysicalDevice,const VkDeviceCreateInfo*i,const VkAllocationCallbacks*a,VkDevice*out){
+    const char *layout=std::getenv("THPU_VK_LAYOUT");
+    if(layout && std::strcmp(layout,"4") && !requested180())return unsupported;
+#ifndef THPU_VK180
+    if(requested180())return unsupported;
+#else
+    if(usingUio() || (requested180() && std::getenv("THPU_TILE_MAP")))return unsupported;
+#endif
     if(a||i->flags||i->enabledExtensionCount||i->queueCreateInfoCount!=1||
        i->pQueueCreateInfos[0].queueFamilyIndex || i->pQueueCreateInfos[0].queueCount!=1 || i->pQueueCreateInfos[0].flags) return unsupported;
     const VkPhysicalDeviceFeatures none{};
@@ -128,7 +150,16 @@ static VkResult createDevice(VkPhysicalDevice,const VkDeviceCreateInfo*i,const V
         }
         if(mask!=15)return VK_ERROR_INITIALIZATION_FAILED;
     }
-    auto r=alloc(out);if(r==VK_SUCCESS)(*out)->map=map;return r;
+    auto r=alloc(out);
+    if(r==VK_SUCCESS) {
+        (*out)->map=map;
+#ifdef THPU_VK180
+        if(requested180() && !((*out)->fabric180=thpu_vk180_create())) {
+            delete *out;*out=nullptr;return VK_ERROR_INITIALIZATION_FAILED;
+        }
+#endif
+    }
+    return r;
 }
 static void destroyDevice(VkDevice d,const VkAllocationCallbacks*){delete d;}
 static void getQueue(VkDevice d,uint32_t f,uint32_t n,VkQueue*q){*q=(!f&&!n)?&d->queue:nullptr;}
@@ -315,7 +346,12 @@ static void bindVerts(VkCommandBuffer c,uint32_t first,uint32_t count,const VkBu
     c->vertices=b[0];c->start=off[0];
 }
 static void trace(const ThpuRasterStats &s,const std::array<uint8_t,4>&map,uint32_t count){
-    std::fprintf(stderr,"THPU_TRACE {\"transport\":\"%s\",\"vertices\":%u,\"map\":[%u,%u,%u,%u],\"tiles\":[",usingUio() ? "linux-uio" : "rtl-emulator",count,map[0],map[1],map[2],map[3]);
+#ifdef THPU_VK180
+    const char *transport="functional-isa-4";
+#else
+    const char *transport=usingUio() ? "linux-uio" : "rtl-emulator";
+#endif
+    std::fprintf(stderr,"THPU_TRACE {\"transport\":\"%s\",\"vertices\":%u,\"map\":[%u,%u,%u,%u],\"tiles\":[",transport,count,map[0],map[1],map[2],map[3]);
     for(unsigned k=0;k<4;++k){const auto&t=s.tile[k];
         std::fprintf(stderr,"%s{\"id\":%u,\"candidate_samples\":%llu,\"covered_samples\":%llu,\"edge_qmuls\":%llu,\"shade_qmuls\":%llu,\"mmio_completed\":%llu}",
                      k?",":"",k,(unsigned long long)t.candidate_samples,(unsigned long long)t.covered_samples,(unsigned long long)t.edge_qmuls,
@@ -323,6 +359,28 @@ static void trace(const ThpuRasterStats &s,const std::array<uint8_t,4>&map,uint3
     }
     std::fputs("]}\n",stderr);
 }
+#ifdef THPU_VK180
+static void trace180(const ThpuRaster180Stats &s,uint32_t count) {
+    std::ostringstream line;
+    line<<"THPU_TRACE {\"transport\":\"functional-isa-180\",\"workers\":3,\"command\":"<<s.command
+        <<",\"schedule_ns\":"<<s.elapsed_ns<<",\"bin_entries\":"<<s.bin_entries
+        <<",\"framebuffer_copy_bytes\":"<<s.framebuffer_copy_bytes
+        <<",\"unpacked_vertex_bytes\":"<<std::uint64_t(count)*sizeof(ThpuVertex)
+        <<",\"vertices\":"<<count<<",\"groups\":[";
+    for(unsigned g=0;g<18;++g)
+        line<<(g?",":"")<<"{\"dispatch_id\":"<<144+2*g<<",\"completion_id\":"<<145+2*g
+            <<",\"dispatched\":"<<s.dispatched[g]<<",\"completed\":"<<s.completed[g]
+            <<",\"published\":"<<s.published[g]<<'}';
+    line<<"],\"tiles\":[";
+    for(unsigned k=0;k<144;++k) {
+        const auto &t=s.tile[k];
+        line<<(k?",":"")<<"{\"id\":"<<k<<",\"candidate_samples\":"<<t.candidate_samples
+            <<",\"covered_samples\":"<<t.covered_samples<<",\"edge_qmuls\":"<<t.edge_qmuls
+            <<",\"shade_qmuls\":"<<t.shade_qmuls<<",\"completed\":"<<t.mmio_completed<<'}';
+    }
+    line<<"]}\n";std::fputs(line.str().c_str(),stderr);
+}
+#endif
 static void draw(VkCommandBuffer c,uint32_t count,uint32_t instances,uint32_t first,uint32_t baseInstance){
     VkPipeline p=c->pipeline;VkImage img=c->target;VkBuffer v=c->vertices;
     if(!c->recording||!c->inside||!p||!v||instances!=1||baseInstance||count%3||!img||p->w!=img->w||p->h!=img->h){
@@ -333,6 +391,9 @@ static void draw(VkCommandBuffer c,uint32_t count,uint32_t instances,uint32_t fi
     auto offset=c->start+uint64_t(first)*p->stride;
     if(!range(offset,uint64_t(count-1)*p->stride+std::max(p->pos+8,p->color+12),v->size)){c->error=unsupported;return;}
     auto map=c->device->map;
+#ifdef THPU_VK180
+    auto fabric180=c->device->fabric180;
+#endif
     record(c,[=](){
         if(!img->memory||!v->memory||img->layout!=VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)return unsupported;
         std::vector<ThpuVertex> vs(count);
@@ -341,6 +402,16 @@ static void draw(VkCommandBuffer c,uint32_t count,uint32_t instances,uint32_t fi
             float xy[2],rgb[3];std::memcpy(xy,src+p->pos,8);std::memcpy(rgb,src+p->color,12);
             vs[k]={xy[0],xy[1],rgb[0],rgb[1],rgb[2]};
         }
+#ifdef THPU_VK180
+        if(fabric180) {
+            ThpuRaster180Stats stats{};
+            if(thpu_draw_rgba8_180(fabric180,img->memory->bytes.data()+img->offset,img->w,img->h,
+                                   vs.data(),count,p->gain.data(),&stats)) {
+                std::fprintf(stderr,"THPU_DRAW_REJECT %s\n",thpu_raster_error());return unsupported;
+            }
+            trace180(stats,count);return VK_SUCCESS;
+        }
+#endif
         ThpuRasterStats stats{};
         if(thpu_draw_rgba8(img->memory->bytes.data()+img->offset,img->w,img->h,vs.data(),count,p->gain.data(),map.data(),&stats)){
             std::fprintf(stderr,"THPU_DRAW_REJECT %s\n",thpu_raster_error());return unsupported;

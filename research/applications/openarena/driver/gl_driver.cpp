@@ -69,7 +69,8 @@ long integer_env(const char *k,long d){const char *s=std::getenv(k);if(!s||!*s)r
     char *end=nullptr;long n=std::strtol(s,&end,10);if(*end||n<0)fatal(k);return n;}
 struct State {
     enum Mode { Native, Tile, HostTransfer } mode;
-    bool perturb, check;
+    bool perturb, check, grouped;
+    unsigned workers;
     long first,stop;
     Counters c;
     void *engine=nullptr;
@@ -79,6 +80,10 @@ struct State {
         if(mode==HostTransfer && std::strcmp(m,"host-transfer"))fatal("unknown THPU_GL_MODE");
         perturb=integer_env("THPU_VERTEX_PERTURB",0)!=0;
         check=integer_env("THPU_GL_CHECK",0)!=0;
+        grouped=mode==Tile && std::getenv("THPU_FABRIC") && !std::strcmp(std::getenv("THPU_FABRIC"),"180");
+        const auto configured=grouped ? integer_env("THPU_WORKERS",3) : 1;
+        if(configured<1 || configured>4) fatal("THPU_WORKERS must be 1..4");
+        workers=static_cast<unsigned>(configured);
         if(perturb && mode!=Tile)fatal("perturbation requires tile mode");
         first=integer_env("THPU_GL_FIRST_FRAME",0);stop=integer_env("THPU_GL_END_FRAME",std::numeric_limits<long>::max());
         if(first>=stop)fatal("bad GL frame window");
@@ -95,9 +100,11 @@ struct State {
         field("original_draws",c.native);field("skipped_shape",c.skip_shape);field("skipped_state",c.skip_state);
         field("skipped_orthographic",c.skip_ortho);field("skipped_frame_window",c.skip_window);field("perturbed_draws",c.perturb_draws);
         field("nontrivial_products",otc_matrix_products(engine));field("native_checked_components",c.checked_components);
+        field("group_publications",otc_matrix_publications(engine));
         std::fprintf(f," \"submitted_vertex_hash\":\"%016llx\",\n \"qmuls_by_tile\":[",(unsigned long long)c.draw_hash);
-        for(unsigned i=0;i<4;++i) std::fprintf(f,"%s%llu",i?",":"",(unsigned long long)otc_matrix_qmuls(engine,i));
-        std::fprintf(f,"]\n}\n");if(!std::fclose(f))std::rename(tmp.c_str(),path);
+        for(unsigned i=0;i<(grouped?144u:4u);++i) std::fprintf(f,"%s%llu",i?",":"",(unsigned long long)otc_matrix_qmuls(engine,i));
+        std::fprintf(f,"],\n \"grouped_fabric\":%s, \"workers\":%u\n}\n",grouped?"true":"false",workers);
+        if(!std::fclose(f))std::rename(tmp.c_str(),path);
     }
 };
 State &state(){static State s;return s;}
@@ -176,7 +183,7 @@ template<class Draw> void dispatch(Enum kind,Size n,Enum type,const void* indice
         // always come from compact, which the emulated tile overwrites below.
         std::vector<float> reference;
         if(s.check) {reference=compact; native_transform(reference);}
-        if(!s.engine) s.engine=otc_matrix_create();
+        if(!s.engine) s.engine=s.grouped?otc_matrix_create_grouped(s.workers):otc_matrix_create();
         if(!s.engine||otc_matrix_transform(s.engine,mv,compact.data(),used.size(),compact.data()))
             fatal("ThPU matrix execution failed");
         if(s.check) {

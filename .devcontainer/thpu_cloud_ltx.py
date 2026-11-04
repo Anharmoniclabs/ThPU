@@ -1,5 +1,6 @@
 """Restore a compatible, weight-free LTX operator runtime for this host."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -50,17 +51,18 @@ def checkout(source, revision):
     git("submodule", "update", "--init", "--depth=1", "--", "ggml")
 
 
-def install(src, release, target):
+def install(src, release, target, *, fabric="classic"):
     package = [sys.executable, src / "package.py"]
     with tempfile.TemporaryDirectory(dir=target.parent, prefix="ltx-abi-") as scratch:
         work = Path(scratch)
         original = work / "prebuilt"
         subprocess.run([*package, "restore", "--release", release, "--out", original], check=True)
         problem = loader_problem(original)
-        if not problem:
+        if not problem and fabric == "classic":
             original.rename(target)
             return
-        print(f"LTX prebuilt ABI mismatch: {problem}\n"
+        reason = f"prebuilt ABI mismatch: {problem}" if problem else "Fabric180 requires the grouped source backend"
+        print(f"LTX local build: {reason}\n"
               "Building the pinned CPU worker and operator test against the host libraries. "
               "Only source code is fetched.", flush=True)
         toolchain()
@@ -77,6 +79,10 @@ def install(src, release, target):
             if rebuilt[key] != pinned[key]:
                 raise ValueError(f"Local build changed the pinned {key}")
         subprocess.run([*package, "restore", "--release", manifest, "--out", target], check=True)
+        if fabric == "180":
+            expected = hashlib.sha256((src.parent / "fabric180/fabric180.hpp").read_bytes()).hexdigest()
+            if json.loads((target / "build.json").read_text()).get("fabric180_sha256") != expected:
+                raise RuntimeError("LTX build manifest does not match the shared Fabric180 header")
         # Retain the new binary hashes separately from the published WSL release.
         shutil.copyfile(manifest, target / "host-build-release.json")
     problem = loader_problem(target)  # Check after removing the build tree.

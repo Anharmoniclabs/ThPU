@@ -36,8 +36,8 @@ def main():
     replace("    if (mode=='L') limb=std::make_unique<LimbEngine>();",
         "    if (mode=='L') {\n        limb=std::make_unique<LimbEngine>();\n"
         '        matrix=std::make_unique<thpu_matrix::Backend>(\n'
-        '            thpu_matrix::option("THPU_MATRIX_TILES",4,4,8),\n'
-        '            thpu_matrix::option("THPU_MATRIX_WORKERS",3,1,4),\n'
+        '            thpu_matrix::configured_tiles(4),\n'
+        '            thpu_matrix::configured_workers(3),\n'
         '            thpu_matrix::option("THPU_EXPERT_LAYERS",1,0,64),\n'
         '            thpu_matrix::option("THPU_VALUE_PROJECTION",1,0,1),\n'
         '            size_t(thpu_matrix::option("THPU_MATRIX_CACHE_MIB",512,64,2048))*1024*1024,"matrix.tsv");\n    }')
@@ -60,6 +60,7 @@ def main():
     for name,path in [('generate',out/'generate_matrix.cpp'),('matrix-test',ROOT/'operator_test.cpp')]:
         subprocess.run([*common,str(path),*link,'-o',str(runtime/name)],check=True)
     report={'upstream_archive_sha256':manifest['upstream_archive_sha256'],
+            'fabric180_sha256':digest(ROOT.parents[1]/'fabric180/fabric180.hpp'),
             'parent_runtime':manifest,'source_sha256':{p.name:digest(p) for p in ROOT.iterdir() if p.suffix in {'.py','.cpp','.hpp'}},
             'generated_runner_sha256':digest(out/'generate_matrix.cpp'),
             'files':{p.relative_to(runtime).as_posix():digest(p) for p in runtime.rglob('*') if p.is_file() and p.name!='build.json'}}

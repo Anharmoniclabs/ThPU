@@ -1,5 +1,6 @@
-"""Blender 5.2 engine for the four-tile AnharmonicLabs opaque mesh rasterizer."""
+"""Blender 5.2 engine for the classic and grouped ThPU opaque mesh rasterizers."""
 
+from functools import lru_cache
 import hashlib
 import importlib.util
 import os
@@ -177,17 +178,42 @@ def scene_arrays(depsgraph, view_projection, local_space=None):
             np.empty((0, 3), dtype=np.float32), np.empty(0, dtype=np.float32), projection, tex_args, surfaces)
 
 
+@lru_cache(maxsize=1)
+def light_backend():
+    path = Path(__file__).with_name("structured_light.py")
+    spec = importlib.util.spec_from_file_location("_thpu_structured_light", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.apply
+
+
+def raster_layout(scene):
+    choice = scene.thpu_fabric_layout
+    return os.getenv("THPU_FABRIC", "classic") if choice == "INHERIT" else choice
+
+
 def draw_scene(depsgraph, projection, w, h, kind, local_space=None):
     scene = depsgraph.scene_eval.original
     clip, tris, rgb, light, transform, tex_args, surfaces = scene_arrays(
         depsgraph, np.asarray(projection, dtype=np.float32), local_space)
+    fabric = raster_layout(scene)
+    if fabric == "180":
+        tex_args.update(owners=144, workers=int(os.getenv("THPU_WORKERS", "3")))
+    elif fabric not in ("", "classic"):
+        raise ValueError(f"Unknown THPU_FABRIC: {fabric}")
     rgba, _, native = backend().render(clip, tris, rgb, w, h, light=light,
                                        perturb_tile=scene.thpu_perturb_tile, **tex_args)
     record = {"kind": kind, "sequence": LAST_FRAME.get("sequence", 0) + 1,
               "width": w, "height": h, "vertices": len(clip), "triangles": len(tris),
               "perturb_tile": scene.thpu_perturb_tile, "projection": transform, "surfaces": surfaces, "native": native}
+    light_mode = scene.thpu_structured_light
+    if light_mode == "inherit":
+        light_mode = os.getenv("THPU_GRAPHICS_LIGHT", "off")
+    if light_mode != "off":
+        rgba, record["structured_light"] = light_backend()(rgba, light_mode)
     if os.getenv("THPU_FRAME_HASH") == "1":
         record["rgba_sha256"] = hashlib.sha256(rgba.tobytes()).hexdigest()
+    LAST_FRAME.clear()
     LAST_FRAME.update(record)
     return rgba
 
@@ -238,7 +264,8 @@ class ThPURenderEngine(bpy.types.RenderEngine):
         scale = min(1.0, (cap or 4096) / max(w, h))
         rw, rh = max(1, round(w * scale)), max(1, round(h * scale))
         matrix = context.region_data.perspective_matrix
-        key = (rw, rh, np.asarray(matrix, dtype=np.float32).tobytes(), context.scene.thpu_perturb_tile)
+        key = (rw, rh, np.asarray(matrix, dtype=np.float32).tobytes(),
+               context.scene.thpu_perturb_tile, context.scene.thpu_structured_light, raster_layout(context.scene))
         if getattr(self, "_scene_changed", True) or getattr(self, "_view_key", None) != key:
             pixels = draw_scene(depsgraph, matrix, rw, rh, "viewport", context.space_data)
             # Blender textures have their origin at lower left. Only this copy
@@ -275,7 +302,14 @@ class THPU_PT_settings(bpy.types.Panel):
 
     def draw(self, context):
         self.layout.prop(context.scene, "thpu_view_limit")
+        self.layout.prop(context.scene, "thpu_fabric_layout")
+        self.layout.prop(context.scene, "thpu_structured_light")
         self.layout.label(text="Opaque meshes / nearest UV textures / studio light")
+        receipt = LAST_FRAME.get("native", {})
+        if raster_layout(context.scene) == "180" and receipt.get("mode") == "grouped_tile_isa":
+            active = sum(tile["completed"] > 0 for tile in receipt["tiles"])
+            published = sum(g["published"] for g in receipt["groups"])
+            self.layout.label(text=f"Last frame: {active}/144 owners active, {published}/18 groups published")
 
 
 def settings_changed(scene, context):
@@ -287,11 +321,24 @@ def settings_changed(scene, context):
 
 
 def register():
+    bpy.types.Scene.thpu_structured_light = bpy.props.EnumProperty(
+        name="Highlight diffusion", default="inherit", update=settings_changed,
+        items=[("inherit", "Session default", "Use THPU_GRAPHICS_LIGHT"),
+               ("off", "Disabled", "Return original framebuffer"),
+               ("green", "Toeplitz + Green–Gram", "Native CPU FFTW with edge correction"),
+               ("green2d", "Structured 2D scatter", "Toeplitz streak followed by the research GreenGrid solver"),
+               ("native2d", "CPU 2D control", "Tridiagonal streak followed by a stencil solve"),
+               ("native", "CPU tridiagonal", "Solve the same lighting equations directly")])
+    bpy.types.Scene.thpu_fabric_layout = bpy.props.EnumProperty(
+        name="Raster layout", default="INHERIT", update=settings_changed,
+        items=[("INHERIT", "Session default", "Use the layout selected at startup"),
+               ("classic", "Classic (4 compute tiles)", "Original quadrant renderer"),
+               ("180", "Grouped (144 compute + 36 control)", "Rasterize into 12 by 12 owned regions")])
     bpy.types.Scene.thpu_view_limit = bpy.props.IntProperty(
         name="Viewport longest edge (0 = native)", default=640, min=0, max=4096,
         description="Cap the raster resolution to keep CPU emulation responsive", update=settings_changed)
     bpy.types.Scene.thpu_perturb_tile = bpy.props.IntProperty(
-        name="QA tile perturbation", default=-1, min=-1, max=3,
+        name="QA tile perturbation", default=-1, min=-1, max=143,
         description="Perturb one tile's color for causal validation; -1 is normal", update=settings_changed)
     bpy.utils.register_class(ThPURenderEngine)
     bpy.utils.register_class(THPU_PT_settings)
@@ -302,3 +349,5 @@ def unregister():
     bpy.utils.unregister_class(ThPURenderEngine)
     del bpy.types.Scene.thpu_view_limit
     del bpy.types.Scene.thpu_perturb_tile
+    del bpy.types.Scene.thpu_structured_light
+    del bpy.types.Scene.thpu_fabric_layout

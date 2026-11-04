@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 #include "matrix_core.hpp"
+#include "../fabric180/fabric180.hpp"
 
 namespace thpu_ltx {
 using Clock=std::chrono::steady_clock;
@@ -46,19 +47,33 @@ struct VideoLane:thpu_matrix::Lane {
     }
 };
 struct Engine {
-    thpu_matrix::Pool pool{3,8};
-    std::array<VideoLane,8> lanes;
-    std::array<void*,2> fabric{thpu_fabric_create(),thpu_fabric_create()};
-    std::array<uint64_t,8> start{};
+    const unsigned profile = thpu_matrix::option("THPU_FABRIC",8,8,180);
+    const unsigned owners = profile == 180 ? thpu180::compute_tiles : 8;
+    const unsigned workers = thpu_matrix::option("THPU_WORKERS",3,1,4);
+    std::unique_ptr<thpu_matrix::Pool> legacy;
+    std::unique_ptr<thpu180::Fabric> controller;
+    std::vector<VideoLane> lanes = std::vector<VideoLane>(owners);
+    using Bank = std::unique_ptr<void, decltype(&thpu_fabric_destroy)>;
+    std::vector<Bank> fabric;
+    std::vector<uint64_t> start = std::vector<uint64_t>(owners);
     std::vector<block_q8_K> activations;
     std::ofstream log;
     uint64_t calls=0;
     bool audited=false;
-    ~Engine(){for(auto f:fabric)thpu_fabric_destroy(f);}
-    uint64_t count(unsigned tile)const{return thpu_fabric_completed(fabric[tile/4],tile%4);}
+    Engine() {
+        thpu_matrix::check(profile == 8 || profile == 180,"THPU_FABRIC must be 8 or 180");
+        for (unsigned i=0; i<owners/4; ++i) {
+            Bank bank(thpu_fabric_create(), thpu_fabric_destroy);
+            if (!bank) throw std::bad_alloc();
+            fabric.push_back(std::move(bank));
+        }
+        if (profile == 180) controller = std::make_unique<thpu180::Fabric>(workers);
+        else legacy = std::make_unique<thpu_matrix::Pool>(workers,owners);
+    }
+    uint64_t count(unsigned tile)const{return thpu_fabric_completed(fabric[tile/4].get(),tile%4);}
     void begin(const char *path){
         log.close();log.open(path);if(!log)throw std::runtime_error("Cannot open ThPU video work log");
-        calls=0;audited=false;for(unsigned i=0;i<8;++i)start[i]=count(i);
+        calls=0;audited=false;for(unsigned i=0;i<owners;++i)start[i]=count(i);
     }
     void audit(ggml_tensor *t){
         auto ctx=ggml_init({2*1024*1024,nullptr,true});
@@ -85,21 +100,37 @@ struct Engine {
         activations.resize(size_t(tokens)*columns/256);
         auto quantize=ggml_get_type_traits_cpu(GGML_TYPE_Q8_K)->from_float;
         for(int j=0;j<tokens;++j)quantize(static_cast<const float*>(x->data)+size_t(j)*columns,activations.data()+size_t(j)*columns/256,columns);
-        std::array<uint64_t,8> before{};for(unsigned i=0;i<8;++i)before[i]=count(i);
+        std::vector<uint64_t> before(owners);for(unsigned i=0;i<owners;++i)before[i]=count(i);
         const char *fault_option=std::getenv("THPU_LTX_FAULT_TILE");int fault=fault_option?std::atoi(fault_option):-1;
-        pool.run([&](unsigned tile){
-            const int first=uint64_t(rows)*tile/8,last=uint64_t(rows)*(tile+1)/8;
+        auto compute_rows = [&](unsigned tile){
+            const int first=uint64_t(rows)*tile/owners,last=uint64_t(rows)*(tile+1)/owners;
             for(int token=0;token<tokens;++token)for(int row=first;row<last;++row){
                 float value=lanes[tile].dot(w->type,static_cast<const uint8_t*>(w->data)+row*w->nb[1],activations.data()+size_t(token)*columns/256,
-                    columns,fabric[tile/4],tile%4,int(tile)==fault);
+                    columns,fabric[tile/4].get(),tile%4,int(tile)==fault);
                 if(!std::isfinite(value))throw std::runtime_error("Nonfinite tile return");
                 static_cast<float*>(t->data)[size_t(token)*rows+row]=value;
             }
-        });
+        };
+        if (controller) controller->run(compute_rows);
+        else legacy->run(compute_rows);
+        const auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-begin).count();
         uint64_t sum=0;++calls;
         log<<"{\"type\":\"matrix\",\"call\":"<<calls<<",\"weight\":\""<<w->name<<"\",\"quant\":\""<<ggml_type_name(w->type)<<"\",\"rows\":"<<rows<<",\"columns\":"<<columns<<",\"tokens\":"<<tokens
-           <<",\"elapsed_ns\":"<<std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-begin).count()<<",\"tiles\":[";
-        for(unsigned i=0;i<8;++i){auto n=count(i)-before[i];sum+=n;log<<(i?",":"")<<n;}
+           <<",\"elapsed_ns\":"<<elapsed<<",\"profile\":"<<profile<<",\"workers\":"<<workers
+           <<",\"packed_weight_buffer_bytes\":"<<ggml_nbytes(w)<<",\"packed_weight_bytes_copied\":0,\"quantized_activation_bytes_written\":"<<activations.size()*sizeof(block_q8_K)
+           <<",\"output_bytes_written\":"<<uint64_t(tokens)*rows*sizeof(float);
+        if (controller) {
+            const auto &receipt=controller->last();
+            log<<",\"command_id\":"<<receipt.command_id<<",\"groups\":[";
+            for(size_t i=0;i<receipt.groups.size();++i) {
+                const auto &g=receipt.groups[i];
+                log<<(i?",":"")<<"{\"dispatch_id\":"<<g.dispatch_id<<",\"completion_id\":"<<g.completion_id
+                   <<",\"dispatched\":"<<g.dispatched<<",\"completed\":"<<g.completed<<",\"published\":"<<g.published<<"}";
+            }
+            log<<"]";
+        }
+        log<<",\"tiles\":[";
+        for(unsigned i=0;i<owners;++i){auto n=count(i)-before[i];sum+=n;log<<(i?",":"")<<n;}
         log<<"]}\n";log.flush();
         if(sum!=uint64_t(tokens)*rows*columns)throw std::runtime_error("Incomplete ThPU matrix work");
         if(!audited && fault<0)audit(t);
@@ -131,4 +162,6 @@ ggml_tensor *thpu_ltx_mul_mat(ggml_context *ctx,ggml_tensor *w,ggml_tensor *x){
 }
 extern "C" void thpu_ltx_begin(const char *path){thpu_ltx::engine().begin(path);}
 extern "C" uint64_t thpu_ltx_calls(){return thpu_ltx::engine().calls;}
-extern "C" uint64_t thpu_ltx_qmuls(unsigned tile){return tile<8?thpu_ltx::engine().count(tile)-thpu_ltx::engine().start[tile]:0;}
+extern "C" unsigned thpu_ltx_compute_tiles(){return thpu_ltx::engine().owners;}
+extern "C" unsigned thpu_ltx_cpu_workers(){return thpu_ltx::engine().workers;}
+extern "C" uint64_t thpu_ltx_qmuls(unsigned tile){return tile<thpu_ltx_compute_tiles()?thpu_ltx::engine().count(tile)-thpu_ltx::engine().start[tile]:0;}

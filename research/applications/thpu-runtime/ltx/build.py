@@ -47,7 +47,8 @@ target_include_directories(thpu-ltx-matrix-test PRIVATE "${THPU_ROOT}")
     run('cmake','-S',str(tree),'-B',str(build),'-G','Ninja','-DTHPU_ROOT='+str(ROOT),'-DSD_BUILD_EXAMPLES=OFF','-DSD_BUILD_SHARED_LIBS=ON','-DSD_BUILD_SHARED_GGML_LIB=ON','-DSD_WEBP=OFF','-DSD_WEBM=OFF','-DGGML_NATIVE=ON','-DCMAKE_BUILD_RPATH_USE_ORIGIN=ON','-DCMAKE_BUILD_TYPE=Release')
     run('cmake','--build',str(build),'--parallel',str(a.jobs),'--target','thpu-ltx-worker','thpu-ltx-matrix-test')
     files={p.name:sha(p) for p in (build/'bin').iterdir() if p.is_file() and not p.is_symlink()}
-    report={'upstream_commit':UPSTREAM,'ggml_commit':GGML,'source_sha256':{p.name:sha(p) for p in ROOT.iterdir() if p.is_file()},'matrix_core_sha256':sha(build/'matrix_core.hpp'),'files':files}
+    report={'upstream_commit':UPSTREAM,'ggml_commit':GGML,'source_sha256':{p.name:sha(p) for p in ROOT.iterdir() if p.is_file()},'matrix_core_sha256':sha(build/'matrix_core.hpp'),
+            'fabric180_sha256':sha(ROOT.parent/'fabric180/fabric180.hpp'),'files':files}
     (build/'build.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print('BUILT',build/'bin/thpu-ltx-worker',flush=True)
 if __name__=='__main__':main()

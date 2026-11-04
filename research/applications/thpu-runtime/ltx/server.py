@@ -69,7 +69,10 @@ class Video:
         kind=event.get('type')
         with self.lock:
             if kind=='loading':self.state['state']='loading';return
-            if kind=='ready':self.state.update(state='ready',worker_pid=event['pid'],load_count=self.state['load_count']+1,load_seconds=event['load_seconds']);return
+            if kind=='ready':
+                self.state.update(state='ready', worker_pid=event['pid'], load_count=self.state['load_count']+1,
+                                  load_seconds=event['load_seconds'], tiles=event.get('tiles',8), workers=event.get('workers',3))
+                return
             if kind=='fatal':raise RuntimeError(event['error'])
             ident=event.get('id')
             if not ident or ident!=self.active:raise ValueError('Video event does not match the active request.')

@@ -38,6 +38,19 @@ class DispatcherTests(unittest.TestCase):
                 with host.exclusive(lock):
                     self.fail("second worker entered")
 
+    def test_grouped_frame_requires_controllers_and_permits_idle_screen_regions(self):
+        tiles = [{"completed":0, "color_writes":0} for _ in range(144)]
+        tiles[109] = {"completed":600, "color_writes":200}
+        groups = [{"dispatched":8, "completed":8, "published":1} for _ in range(18)]
+        frame = {"kind":"final","rgba_sha256":"0"*64,
+                 "native":{"mode":"grouped_tile_isa","tiles":tiles,"groups":groups}}
+        host.validate_frame(frame, "final", True, "180")
+        with self.assertRaises(ValueError):
+            host.validate_frame(frame, "final", True, "classic")
+        groups[-1]["published"] = 0
+        with self.assertRaises(ValueError):
+            host.validate_frame(frame, "final", True, "180")
+
     def test_viewport_pass_requires_native_visible_work_after_project_load(self):
         job = {"kind": "viewport"}
         frame = {"kind": "viewport", "rgba_sha256": "0" * 64, "native": {

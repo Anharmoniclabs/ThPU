@@ -31,7 +31,8 @@ def main():
         *['-I'+str(p) for p in includes],str(ROOT.parent.parent/'isa.cpp'),str(ROOT/'worker.cpp'),
         '-L'+str(runtime/'lib'),'-Wl,-rpath,$ORIGIN/lib','-l:libllama.so.0','-l:libggml.so.0',
         '-l:libggml-base.so.0','-l:libggml-cpu.so.0','-o',str(runtime/'resident-worker')],check=True)
-    report={'parent_runtime':old,'source_sha256':{p.name:digest(p) for p in ROOT.iterdir() if p.suffix in {'.py','.cpp','.html','.js','.css','.ps1'}},
+    report={'parent_runtime':old,'fabric180_sha256':digest(ROOT.parents[2]/'fabric180/fabric180.hpp'),
+            'source_sha256':{p.name:digest(p) for p in ROOT.iterdir() if p.suffix in {'.py','.cpp','.html','.js','.css','.ps1'}},
             'generated_backend_sha256':digest(a.out/'resident_backend.inc'),
             'files':{p.relative_to(runtime).as_posix():digest(p) for p in runtime.rglob('*') if p.is_file() and p.name!='build.json'}}
     (runtime/'build.json').write_text(json.dumps(report,indent=2)+'\n')
