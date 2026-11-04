@@ -25,6 +25,19 @@ int thpu_draw_rgba8(uint8_t *rgba, uint32_t width, uint32_t height,
                    const float rgb_gain[3], const uint8_t quadrant_tiles[4],
                    ThpuRasterStats *stats);
 const char *thpu_raster_error(void);
+#ifdef THPU_VK180
+/* Functional CPU ICD only. One scheduler and 36 banks live with each VkDevice. */
+typedef struct {
+    ThpuTileStats tile[144];
+    uint64_t dispatched[18], completed[18], published[18];
+    uint64_t command, elapsed_ns, bin_entries, framebuffer_copy_bytes;
+} ThpuRaster180Stats;
+void *thpu_vk180_create(void);
+void thpu_vk180_destroy(void *context);
+int thpu_draw_rgba8_180(void *context, uint8_t *rgba, uint32_t width, uint32_t height,
+                       const ThpuVertex *vertices, uint32_t vertex_count,
+                       const float gain[3], ThpuRaster180Stats *stats);
+#endif
 #ifdef __cplusplus
 }
 #endif

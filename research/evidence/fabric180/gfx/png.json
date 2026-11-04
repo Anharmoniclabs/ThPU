@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "reference_name": "thpu-lab-demo.png",
+  "decoded_rgb_pixels": 614400,
+  "different_pixels": 0,
+  "decoded_rgb_sha256": "5e29c1ec8cdbcb693424d31eb172c7e280317672394bde40d609951f170cabcb"
+}

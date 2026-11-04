@@ -11,6 +11,8 @@ def main():
     a=p.parse_args()
     if a.action=='create':
         build=json.loads((a.build/'build.json').read_text(encoding='utf-8'));runtime=a.build/'bin'
+        if 'fabric180_sha256' in build and sha(ROOT.parent/'fabric180/fabric180.hpp')!=build['fabric180_sha256']:
+            raise ValueError('Shared fabric source changed after compilation')
         for name,digest in build['files'].items():
             if sha(runtime/name)!=digest:raise ValueError('Runtime changed: '+name)
         for name in ('worker.cpp','matrix.cpp','matrix_test.cpp','thpu_ltx.h'):

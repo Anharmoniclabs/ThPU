@@ -78,7 +78,7 @@ class Resident:
             if kind=='loading':self.state.update(state='loading',progress=event['percent'])
             elif kind=='ready':
                 self.state.update(state='ready',worker_pid=event['pid'],loaded_at=time.time(),load_ns=event['load_ns'],
-                                  parameters=event['parameters'],load_count=self.state['load_count']+1)
+                                  parameters=event['parameters'],tiles=event.get('matrix_tiles',8),workers=event.get('workers',3),load_count=self.state['load_count']+1)
             else:
                 ident=event.get('id');job=self.jobs.get(ident)
                 if not job or ident!=self.active:raise ValueError('Worker response does not match active request')
@@ -102,6 +102,8 @@ class Resident:
             model_lock=acquire(model_dir/'model-run.lock')
             self.state['state']='verifying';self.save()
             build=json.loads((runtime/'build.json').read_text())
+            if os.environ.get('THPU_FABRIC')=='180' and not build.get('fabric180_sha256'):
+                raise ValueError('Fabric180 requires a source-built resident worker with fabric180_sha256 in build.json')
             for name,sha in build['files'].items():
                 if digest(runtime/name)!=sha:raise ValueError('Runtime checksum mismatch: '+name)
             model,_=verify(model_dir,True,True)

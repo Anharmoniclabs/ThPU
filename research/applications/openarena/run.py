@@ -64,7 +64,10 @@ def build(src, out):
     cxx=['g++','-std=c++17','-O2','-shared','-fPIC','-ffp-contract=off']
     compile_=lambda args: subprocess.run([str(p) for p in args],check=True)
     headers=['-I'+str(p) for p in includes]
-    print('Building the four-tile CPU-hosted instruction emulator and OpenGL interposers…',flush=True)
+    grouped = src.parent/'thpu-runtime/fabric180'
+    if (grouped/'fabric180.hpp').is_file():
+        headers += ['-DTHPU_GAME_FABRIC180','-I'+str(grouped),'-pthread']
+    print('Building the CPU-hosted tile emulator and OpenGL interposers…',flush=True)
     lib=out/'libthpu_fabric.so'
     compile_([*cxx,*headers,files[0],'-o',lib])
     driver=out/'libthpu_gl.so'
@@ -196,7 +199,7 @@ def metadata(p,driver,capture,out):
             'demo_archive':str(p['demo_archive']),'demo_archive_sha256':digest(p['demo_archive']),
             'emulator_sha256':digest(driver.parent/'libthpu_fabric.so'),
             'driver':str(driver),'capture':str(capture),'sysroot':str(p['root']),
-            'mode':'CPU-hosted four-tile functional instruction emulation'}
+            'mode':'CPU-hosted tile vertex transforms', 'requested_profile':os.getenv('THPU_FABRIC','legacy')}
     (out/'build.json').write_text(json.dumps(result,indent=2)+'\n')
 
 

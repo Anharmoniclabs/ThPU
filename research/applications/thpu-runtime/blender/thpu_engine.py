@@ -1,4 +1,4 @@
-"""Blender 5.2 engine for the four-tile AnharmonicLabs opaque mesh rasterizer."""
+"""Blender 5.2 engine for the classic and grouped ThPU opaque mesh rasterizers."""
 
 import hashlib
 import importlib.util
@@ -177,10 +177,20 @@ def scene_arrays(depsgraph, view_projection, local_space=None):
             np.empty((0, 3), dtype=np.float32), np.empty(0, dtype=np.float32), projection, tex_args, surfaces)
 
 
+def raster_layout(scene):
+    choice = scene.thpu_fabric_layout
+    return os.getenv("THPU_FABRIC", "classic") if choice == "INHERIT" else choice
+
+
 def draw_scene(depsgraph, projection, w, h, kind, local_space=None):
     scene = depsgraph.scene_eval.original
     clip, tris, rgb, light, transform, tex_args, surfaces = scene_arrays(
         depsgraph, np.asarray(projection, dtype=np.float32), local_space)
+    fabric = raster_layout(scene)
+    if fabric == "180":
+        tex_args.update(owners=144, workers=int(os.getenv("THPU_WORKERS", "3")))
+    elif fabric not in ("", "classic"):
+        raise ValueError(f"Unknown THPU_FABRIC: {fabric}")
     rgba, _, native = backend().render(clip, tris, rgb, w, h, light=light,
                                        perturb_tile=scene.thpu_perturb_tile, **tex_args)
     record = {"kind": kind, "sequence": LAST_FRAME.get("sequence", 0) + 1,
@@ -238,7 +248,8 @@ class ThPURenderEngine(bpy.types.RenderEngine):
         scale = min(1.0, (cap or 4096) / max(w, h))
         rw, rh = max(1, round(w * scale)), max(1, round(h * scale))
         matrix = context.region_data.perspective_matrix
-        key = (rw, rh, np.asarray(matrix, dtype=np.float32).tobytes(), context.scene.thpu_perturb_tile)
+        key = (rw, rh, np.asarray(matrix, dtype=np.float32).tobytes(),
+               context.scene.thpu_perturb_tile, raster_layout(context.scene))
         if getattr(self, "_scene_changed", True) or getattr(self, "_view_key", None) != key:
             pixels = draw_scene(depsgraph, matrix, rw, rh, "viewport", context.space_data)
             # Blender textures have their origin at lower left. Only this copy
@@ -275,7 +286,13 @@ class THPU_PT_settings(bpy.types.Panel):
 
     def draw(self, context):
         self.layout.prop(context.scene, "thpu_view_limit")
+        self.layout.prop(context.scene, "thpu_fabric_layout")
         self.layout.label(text="Opaque meshes / nearest UV textures / studio light")
+        receipt = LAST_FRAME.get("native", {})
+        if raster_layout(context.scene) == "180" and receipt.get("mode") == "grouped_tile_isa":
+            active = sum(tile["completed"] > 0 for tile in receipt["tiles"])
+            published = sum(g["published"] for g in receipt["groups"])
+            self.layout.label(text=f"Last frame: {active}/144 owners active, {published}/18 groups published")
 
 
 def settings_changed(scene, context):
@@ -287,11 +304,16 @@ def settings_changed(scene, context):
 
 
 def register():
+    bpy.types.Scene.thpu_fabric_layout = bpy.props.EnumProperty(
+        name="Raster layout", default="INHERIT", update=settings_changed,
+        items=[("INHERIT", "Session default", "Use the layout selected at startup"),
+               ("classic", "Classic (4 compute tiles)", "Original quadrant renderer"),
+               ("180", "Grouped (144 compute + 36 control)", "Rasterize into 12 by 12 owned regions")])
     bpy.types.Scene.thpu_view_limit = bpy.props.IntProperty(
         name="Viewport longest edge (0 = native)", default=640, min=0, max=4096,
         description="Cap the raster resolution to keep CPU emulation responsive", update=settings_changed)
     bpy.types.Scene.thpu_perturb_tile = bpy.props.IntProperty(
-        name="QA tile perturbation", default=-1, min=-1, max=3,
+        name="QA tile perturbation", default=-1, min=-1, max=143,
         description="Perturb one tile's color for causal validation; -1 is normal", update=settings_changed)
     bpy.utils.register_class(ThPURenderEngine)
     bpy.utils.register_class(THPU_PT_settings)
@@ -302,3 +324,4 @@ def unregister():
     bpy.utils.unregister_class(ThPURenderEngine)
     del bpy.types.Scene.thpu_view_limit
     del bpy.types.Scene.thpu_perturb_tile
+    del bpy.types.Scene.thpu_fabric_layout

@@ -7,6 +7,7 @@
 #define GGML_COMMON_IMPL_CPP
 #include "ggml-common.h"
 #include "fabric.h"
+#include "../../fabric180/fabric180.hpp"
 #include <condition_variable>
 #include <functional>
 #include <list>
@@ -29,6 +30,16 @@ inline unsigned option(const char *name,unsigned fallback,unsigned lo,unsigned h
     char *end=nullptr; unsigned long value=std::strtoul(s,&end,10);
     check(end!=s && !*end && value>=lo && value<=hi,"Invalid ThPU matrix option");
     return unsigned(value);
+}
+inline bool use_fabric180() {
+    const char *profile=std::getenv("THPU_FABRIC");
+    return profile && std::string(profile)=="180";
+}
+inline unsigned configured_tiles(unsigned legacy_default) {
+    return use_fabric180() ? thpu180::compute_tiles : option("THPU_MATRIX_TILES",legacy_default,4,8);
+}
+inline unsigned configured_workers(unsigned fallback) {
+    return option(use_fabric180()?"THPU_WORKERS":"THPU_MATRIX_WORKERS",fallback,1,4);
 }
 class Pool {
     std::vector<std::thread> threads;
@@ -157,7 +168,8 @@ class Backend {
     size_t budget,used=0;
     std::vector<Lane> lanes;
     std::vector<void*> banks;
-    Pool pool;
+    std::unique_ptr<Pool> pool;
+    std::unique_ptr<thpu180::Fabric> fabric;
     std::ofstream log;
     std::shared_ptr<std::vector<uint8_t>> weights(const std::string &key,const void *source,size_t bytes) {
         for(auto it=cache.begin();it!=cache.end();++it) if(it->key==key && it->bytes==bytes) {
@@ -174,12 +186,16 @@ public:
     const bool value_projection;
     uint64_t hits=0,misses=0,evictions=0,copied=0,operations=0;
     Backend(unsigned ntiles,unsigned nworkers,unsigned nlayers,bool v,size_t cache_bytes,const char *report):
-        budget(cache_bytes),lanes(ntiles),pool(nworkers,ntiles),log(report),
+        budget(cache_bytes),lanes(ntiles),log(report),
         tiles(ntiles),workers(nworkers),layers(nlayers),value_projection(v) {
-        check((tiles==4 || tiles==8) && workers>=1 && workers<=4 && layers<=64 && log.good(),"Invalid matrix backend configuration");
+        check((tiles==4 || tiles==8 || tiles==thpu180::compute_tiles) && workers>=1 && workers<=4 && layers<=64 && log.good(),"Invalid matrix backend configuration");
+        if(tiles==thpu180::compute_tiles) fabric=std::make_unique<thpu180::Fabric>(workers);
+        else pool=std::make_unique<Pool>(workers,tiles);
         for(unsigned i=0;i<tiles/4;++i) {auto f=thpu_fabric_create();check(f,"Matrix fabric unavailable");banks.push_back(f);}
         log<<"step\tweight\ttype\tinput_tokens\toutput_values\telapsed_ns\tcache_hits\tcache_misses\tcache_evictions\tcopy_bytes\tresident_cache_bytes";
         for(unsigned i=0;i<tiles;++i) log<<"\ttile"<<i;
+        if(fabric) for(unsigned g=0;g<thpu180::group_count;++g)
+            log<<"\tgroup"<<g<<"_commands_published";
         log<<'\n';
     }
     ~Backend() {for(auto f:banks) thpu_fabric_destroy(f);}
@@ -254,9 +270,10 @@ public:
         }
         uint64_t old_hits=hits,old_misses=misses,old_evictions=evictions,old_copied=copied;
         std::vector<uint64_t> before(tiles); for(unsigned tile=0;tile<tiles;++tile) before[tile]=count(tile);
+        std::array<uint64_t,thpu180::group_count> published{};
         for(unsigned id=0;id<selected.size();++id) if(!selected[id].empty()) {
             auto packed=weights(weight_name(w)+"/"+std::to_string(id),static_cast<const char*>(w->data)+id*w->nb[2],size_t(rows)*w->nb[1]);
-            pool.run([&](unsigned tile) {
+            auto work_rows=[&](unsigned tile) {
                 const int first=int(uint64_t(rows)*tile/tiles),last=int(uint64_t(rows)*(tile+1)/tiles);
                 for(const auto &work:selected[id]) {
                     auto input=activations.data()+(size_t(work.token)*heads+work.slot%heads)*columns/256;
@@ -266,7 +283,12 @@ public:
                         check(std::isfinite(value),"Nonfinite matrix result"); std::memcpy(output+row*4,&value,4);
                     }
                 }
-            });
+            };
+            if(fabric) {
+                fabric->run(work_rows);
+                const auto &receipt=fabric->last();
+                for(unsigned g=0;g<published.size();++g) published[g]+=receipt.groups[g].published;
+            } else pool->run(work_rows);
         }
         ++operations;
         auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count();
@@ -274,6 +296,7 @@ public:
            <<'\t'<<hits-old_hits<<'\t'<<misses-old_misses<<'\t'<<evictions-old_evictions<<'\t'<<copied-old_copied<<'\t'<<used;
         uint64_t total=0;
         for(unsigned tile=0;tile<tiles;++tile) {auto n=count(tile)-before[tile];log<<'\t'<<n;total+=n;}
+        if(fabric) for(auto count:published) log<<'\t'<<count;
         log<<'\n';log.flush();
         check(total==uint64_t(tokens)*slots*rows*columns,"Incomplete routed matrix work");
         std::fprintf(stderr,"MATRIX step=%d weight=%s tokens=%d qmul=%llu ms=%.3f cache=%zu\n",step,w->name,tokens,(unsigned long long)total,ns/1e6,used);

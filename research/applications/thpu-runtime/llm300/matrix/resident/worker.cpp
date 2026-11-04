@@ -25,7 +25,8 @@ static int serve(int argc,char **argv) {
     std::signal(SIGUSR1,[](int){cancelled=1;}); mode='L';step=0;
     llama_log_set(warnings,nullptr);llama_backend_init();
     limb=std::make_unique<LimbEngine>();
-    matrix=std::make_unique<thpu_matrix::Backend>(8,3,1,true,512ULL*1024*1024,"matrix.tsv");
+    matrix=std::make_unique<thpu_matrix::Backend>(thpu_matrix::configured_tiles(8),
+        thpu_matrix::configured_workers(3),1,true,512ULL*1024*1024,"matrix.tsv");
     setup();ggml_backend_dev_t devices[]={&dev,nullptr};
     auto mp=llama_model_default_params();mp.devices=devices;mp.n_gpu_layers=0;
     mp.load_mode=LLAMA_LOAD_MODE_MMAP;mp.use_extra_bufts=false;
@@ -38,7 +39,8 @@ static int serve(int argc,char **argv) {
     cp.n_threads=cp.n_threads_batch=3;cp.flash_attn_type=LLAMA_FLASH_ATTN_TYPE_DISABLED;cp.op_offload=true;
     cp.abort_callback=[](void*) {return cancelled!=0;};
     auto ctx=llama_init_from_model(model,cp);require(ctx,"Context initialization failed");
-    std::cout<<"{\"type\":\"ready\",\"pid\":"<<getpid()<<",\"parameters\":"<<llama_model_n_params(model)<<",\"load_ns\":"<<elapsed_ns(begin)<<"}"<<std::endl;
+    std::cout<<"{\"type\":\"ready\",\"pid\":"<<getpid()<<",\"parameters\":"<<llama_model_n_params(model)
+             <<",\"matrix_tiles\":"<<matrix->tiles<<",\"workers\":"<<matrix->workers<<",\"load_ns\":"<<elapsed_ns(begin)<<"}"<<std::endl;
     std::string line;
     while(std::getline(std::cin,line)) {
         if(line=="QUIT")break;
@@ -60,8 +62,8 @@ static int serve(int argc,char **argv) {
         std::cout<<"{\"type\":\"started\",\"id\":\""<<id<<"\",\"prompt_tokens\":"<<n<<"}"<<std::endl;
         for(int index=0;index<limit && !cancelled;++index) {
             std::memset(coverage[0],0,sizeof coverage[0]);
-            uint64_t old_matrix[8],old_rope[4];
-            for(int t=0;t<8;++t)old_matrix[t]=matrix->count(t);
+            std::vector<uint64_t> old_matrix(matrix->tiles);uint64_t old_rope[4];
+            for(unsigned t=0;t<matrix->tiles;++t)old_matrix[t]=matrix->count(t);
             for(int t=0;t<4;++t)old_rope[t]=limb->completed(t);
             auto old_ops=matrix->operations,old_hits=matrix->hits,old_misses=matrix->misses;
             const auto eval_start=Clock::now();int result=llama_decode(ctx,llama_batch_get_one(ids.data(),n));
@@ -80,7 +82,7 @@ static int serve(int argc,char **argv) {
             std::cout<<"{\"type\":\"token\",\"id\":\""<<id<<"\",\"index\":"<<index<<",\"token\":"<<next
                      <<",\"eog\":"<<(eog?"true":"false")<<",\"hex\":\""<<hex(std::string(piece.data(),count))
                      <<"\",\"eval_ns\":"<<elapsed_ns(eval_start)<<",\"matrix_tiles\":[";
-            for(int t=0;t<8;++t)std::cout<<(t?",":"")<<matrix->count(t)-old_matrix[t];
+            for(unsigned t=0;t<matrix->tiles;++t)std::cout<<(t?",":"")<<matrix->count(t)-old_matrix[t];
             std::cout<<"],\"rope_tiles\":[";
             for(int t=0;t<4;++t)std::cout<<(t?",":"")<<limb->completed(t)-old_rope[t];
             std::cout<<"],\"cache_bytes\":"<<matrix->cache_bytes()<<",\"cache_hits\":"<<matrix->hits-old_hits

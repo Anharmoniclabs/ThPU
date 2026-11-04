@@ -35,6 +35,7 @@ def main():
     for name,source in [('resident-worker',ROOT.parent/'resident/worker.cpp'),('matrix-test',ROOT.parent/'operator_test.cpp'),('packed-isa-test',ROOT/'isa_test.cpp')]:
         subprocess.run([*flags,str(source),*link,'-o',str(runtime/name)],check=True)
     report={'parent_runtime':parent,'original_matrix_header_sha256':digest(ROOT.parent/'packed_backend.hpp'),
+        'fabric180_sha256':digest(ROOT.parents[2]/'fabric180/fabric180.hpp'),
         'generated_matrix_header_sha256':digest(a.out/'packed_backend.hpp'),
         'source_sha256':{p.name:digest(p) for p in ROOT.iterdir() if p.is_file()},
         'files':{p.relative_to(runtime).as_posix():digest(p) for p in runtime.rglob('*') if p.is_file() and p.name!='build.json'}}

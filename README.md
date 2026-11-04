@@ -2,6 +2,8 @@
 
 ## Run the ThPU or inspect the results
 
+The opt-in [180-endpoint CPU fabric](research/applications/thpu-runtime/fabric180/README.md) connects the Blender rasterizer and AI matrix operators to 18 groups of eight compute owners and two controllers. The same scheduler also runs selected draws in the Vulkan and OpenArena adapters. Start it without model weights using `python3 .devcontainer/thpu-cloud.py start --fabric 180`. [Rendered frame, operator checks and timings](research/evidence/fabric180/)
+
 For the Windows OptiPlex, start with the [always-on Blender dispatcher](research/applications/always-on-thpu/README.md) and [local Codex deployment instructions](research/applications/always-on-thpu/LOCAL-CODEX.md). The [offline distribution in this checkout](research/distributions/runtime-offline/README.md) restores the tested graphics and language runtime, including native libraries and the private Mesa display provider.
 
 The [November 4 OptiPlex deployment](research/optiplex-always-on-2026-11-04/README.md) records completed Selftests, two-project viewport navigation, exact pixel controls, a measured bulk-transfer improvement, and the unresolved Blender selection crash. The [earlier local source and findings](research/optiplex-2026-11-03/README.md) are reconciled in this branch too.
@@ -37,4 +39,3 @@ Read the [mathematics and results](docs/findings.md) and [exploratory research l
 ## Colab CUDA validation journal (ThPU)
 
 The [self-contained CUDA Green-Gram Colab notebook](notebooks/ThPU_CUDA_GreenGram_Journal.ipynb) tests identical complex128 torus systems across CPU sparse LU, CPU Green-Gram, PyTorch CUDA Green-Gram, CUDA explicit Woodbury, and CUDA dense LU. Select a GPU runtime. It saves setup, synchronized solve, transfer, numerical error and hardware metadata to a downloadable journal. The project uses **ThPU** going forward; earlier WARP experiment data remains unchanged for reproducibility.
-

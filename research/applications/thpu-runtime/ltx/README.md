@@ -8,6 +8,18 @@ The adapter replaces `transformer_blocks.0.attn1.to_q.weight` multiplication wit
 
 This is software running on the OptiPlex CPU. Prompt encoding, other transformer layers and projections, attention, sampling, video/audio VAE decoding and MP4 encoding remain in native host code. This release makes no GPU, SSD-controller, full-model offload or speedup claim. More logical tiles do not add physical compute capacity.
 
+
+## Opt-in 180-endpoint matrix layout
+
+The updated native library accepts `THPU_FABRIC=180` at process start. This gives the same selected query projection 144 row owners, 36 four-address arithmetic banks and 18 pairs of dispatch/completion controllers. The 8-owner path remains the default. Set `THPU_WORKERS=1` through `4` for either matrix layout (default 3). The parent diffusion graph retains its independently configured CPU thread count. Rebuild from this checkout: the original published video runtime predates the 180-endpoint profile. No model weights are needed for either test below.
+
+```sh
+THPU_FABRIC=180 THPU_WORKERS=3 /path/to/new-build/bin/thpu-ltx-matrix-test
+python3 benchmark_fabric180.py --bin /path/to/new-build/bin/thpu-ltx-matrix-test --out results/ltx-180.json
+```
+
+Run the native test in a fresh results folder. The expanded suite checks Q4_K/Q5_K, uneven row partitions, legitimate idle owners when there are fewer than 144 rows, total/per-owner arithmetic, and an isolated fault on owner 143. The comparator also uses the unchanged native GGML operation as oracle and saves paired callback/graph timing samples at one and three workers. Logged bytes refer to weight buffer size, copied packed weights, activation packing and the output write; no cache-line or physical-bus measurement is inferred. In the optional live worker, the ready event reports its actual compute count and the job's native receipt includes every owner. The published 17-frame video was produced by the original eight-owner worker.
+
 ## Install on the OptiPlex
 
 The model files total approximately 24.1 GiB and are kept on E:, outside Git. `models.json` pins every upstream revision, size and SHA-256. The downloader resumes independent ranges and verifies each complete file. Read the upstream LTX and Gemma model terms before using or redistributing their weights.

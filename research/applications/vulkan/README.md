@@ -4,6 +4,37 @@ The executable path is a Linux Vulkan installable client driver (ICD). A Vulkan 
 
 ## Reproduce
 
+### Shared 180-endpoint functional CPU backend
+
+The optional Linux CPU ICD runs the same offscreen `vkCmdDraw` client and
+supported shader pair on the shared Blender/LTX scheduler. Each device owns
+18 dispatch and 18 completion controllers plus 144 compute addresses in 36
+four-address banks. A 12×12 grid partitions the framebuffer. Triangle bounds
+determine which bins receive each primitive; ordered draws are retained inside
+each bin. Output is published only after all 18 group completions. Three CPU
+workers service the groups.
+
+From repository root on x86-64 Linux with `g++`, Python 3, Vulkan headers and
+the Vulkan loader (Ubuntu: `libvulkan-dev`):
+
+    python3 research/applications/vulkan/fabric180.py --out /tmp/new-thpu-vulkan-run
+
+Use a fresh output path. The command builds the CPU ICD and client, checks the
+four-address control and 180-endpoint layouts against the archived RTL
+readbacks for both accepted shaders, and verifies pipeline rejection for the
+unsupported shader. It prints the manifest path. Set `VK_DRIVER_FILES` to
+that file and `THPU_VK_LAYOUT=180` in an application's environment to select
+the expanded backend. Only the existing offscreen triangle subset is supported.
+The expanded path rejects UIO and legacy quadrant remapping. The original
+RTL/UIO ICD below retains its four-endpoint implementation. Neither driver
+registers system-wide.
+
+The [CPU draw report](evidence/fabric180-vulkan.json) records exact pixel
+parity for the two shader variants. In the 64×64 scene, 103 of the 144
+owners performed arithmetic: 25,206 products total and 18 successful group
+publications. Empty bins legitimately retire without arithmetic. This test
+measures functional routing and readback; it establishes no speedup.
+
 On x86-64 Debian or Ubuntu with Python 3 and pip, install the distribution packages `g++ make libvulkan-dev mesa-vulkan-drivers`. From this directory run:
 
     python3 run.py --cache ./thpu_vulkan_cache --tile-map 0,1,2,3

@@ -144,7 +144,7 @@ def ensure_worker(cmd, home):
     raise TimeoutError(f"Graphics dispatcher did not report a heartbeat; inspect {log_path}")
 
 
-def start(root, runtime, state):
+def start(root, runtime, state, *, fabric="classic"):
     home = state / "graphics"
     home.mkdir(mode=0o700, parents=True, exist_ok=True)
     cmd = command(root, home)
@@ -152,7 +152,7 @@ def start(root, runtime, state):
     with (home / "startup.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         config = invoke(cmd, "configure", "--runtime", str(runtime / "graphics"),
-                        "--blender", str(blender))
+                        "--blender", str(blender), "--fabric", fabric)
         ensure_worker(cmd, home)
         marker = home / "startup-selftest.json"
         previous = json.loads(marker.read_text()) if marker.is_file() else {}

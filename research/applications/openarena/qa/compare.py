@@ -30,9 +30,10 @@ def window_stats(folder):
     start,end=[json.loads((folder/f).read_text()) for f in ['before_stats.json','final_stats.json']]
     if (start['mode'],start['perturbation']) != (end['mode'],end['perturbation']):
         raise ValueError('Driver mode changed in capture.')
-    out={'mode':end['mode'], 'perturbation':end['perturbation']}
+    out={'mode':end['mode'], 'perturbation':end['perturbation'],
+         'grouped_fabric':end.get('grouped_fabric',False), 'workers':end.get('workers',1)}
     for key,value in end.items():
-        if type(value) is int:
+        if type(value) is int and key not in ('workers','submitted_vertex_hash'):
             out[key]=value-start[key]
             if out[key]<0: raise ValueError(f'Non-monotonic counter: {key}')
     out['qmuls_by_tile']=[y-x for x,y in zip(start['qmuls_by_tile'],end['qmuls_by_tile'])]
@@ -92,6 +93,9 @@ def compare(baseline, tile, perturb, out, native_repeat=None, host=None, mp4=Fal
             w['nontrivial_products']<=0 or not all(x>0 for x in w['qmuls_by_tile']) or
             w['transformed_draws']<=0 or w['original_draws']+w['transformed_draws']!=w['draw_elements_calls']):
             raise ValueError(f'Invalid tile-rendering trace in {k}.')
+        if w['grouped_fabric'] and (len(w['qmuls_by_tile'])!=144 or
+                                    w['group_publications']!=18*w['transformed_draws']):
+            raise ValueError(f'Incomplete Fabric180 controller receipts in {k}.')
     if windows['tile']['perturbed_draws'] or windows['perturb']['perturbed_draws']!=windows['perturb']['transformed_draws']:
         raise ValueError('Causal control did not modify exactly its transformed draws.')
     w,h=frames[0]['width'],frames[0]['height']
@@ -115,7 +119,7 @@ def compare(baseline, tile, perturb, out, native_repeat=None, host=None, mp4=Fal
             'distinct_thpu_frames':len(set(hashes['tile'])),'matched_game_time_and_camera':True,
             'metric':'All displayed RGB samples; each channel ranges 0..255.',
             'comparisons':stats,'driver_counters_in_capture_window':windows,'frame_hashes_rgba':hashes,
-            'scope':'CPU-hosted functional four-tile vertex transform; Mesa llvmpipe handles remaining OpenGL.',
+            'scope':'CPU-hosted tile vertex transforms; Mesa llvmpipe handles remaining OpenGL.',
             'platform':platform.platform()}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     canvas=Image.new('RGB',(3*w,h+28),(25,28,33)); draw=ImageDraw.Draw(canvas)

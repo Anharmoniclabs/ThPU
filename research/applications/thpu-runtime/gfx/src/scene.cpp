@@ -3,6 +3,7 @@
 #include "scene.h"
 #include "fabric.h"
 #include "matrix.h"
+#include "../../fabric180/fabric180.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -96,13 +97,78 @@ tgpu_wire_inputs qmul(int a, int b) {
 }
 uint8_t unorm(int value) { return uint8_t((value * 255 + 16384) / 32768); }
 
+struct Bounds { int left, right, top, bottom; }; // exclusive upper bounds
+struct Triangle {
+    Bounds bounds;
+    DepthPlane plane;
+    TexturePlanes texture;
+    Edge edges[3];
+    int16_t rgb[3];
+    int light;
+};
+
+struct Bins {
+    int w, h, nx, ny;
+    std::vector<Triangle> triangles;
+    std::array<std::vector<uint32_t>,144> lists;
+    uint64_t references = 0;
+    Bins(int width, int height, unsigned owners)
+        : w(width), h(height), nx(owners == 144 ? 12 : (owners == 8 ? 4 : 2)), ny(int(owners) / nx) {}
+
+    Bounds bounds(int owner) const {
+        auto cut = [](int i, int extent, int n) { return (i * extent + n - 1) / n; };
+        const int x = owner % nx, y = owner / nx;
+        return {cut(x,w,nx), cut(x+1,w,nx), cut(y,h,ny), cut(y+1,h,ny)};
+    }
+    void append(const Triangle &t) {
+        const Bounds &b = t.bounds;
+        if (b.left >= b.right || b.top >= b.bottom) return;
+        if (triangles.size() >= std::numeric_limits<uint32_t>::max())
+            throw std::length_error("too many raster triangles");
+        const auto index = static_cast<uint32_t>(triangles.size());
+        triangles.push_back(t);
+        // Inverse of ceil-div boundaries. No scan of all regions per triangle.
+        const int x0 = b.left * nx / w, x1 = (b.right-1) * nx / w;
+        const int y0 = b.top * ny / h, y1 = (b.bottom-1) * ny / h;
+        for (int y = y0; y <= y1; ++y)
+            for (int x = x0; x <= x1; ++x) {
+                const int owner = y * nx + x;
+                const auto region = bounds(owner);
+                if (region.left == region.right || region.top == region.bottom) continue;
+                lists[owner].push_back(index);
+                ++references;
+            }
+    }
+};
+
+struct FabricDeleter { void operator()(void *f) const { thpu_fabric_destroy(f); } };
+using Bank = std::unique_ptr<void, FabricDeleter>;
+struct RasterFabric {
+    const unsigned workers;
+    std::array<Bank,36> banks;
+    thpu180::Fabric scheduler;
+    explicit RasterFabric(unsigned count) : workers(count), scheduler(count) {
+        for (auto &bank : banks) {
+            bank.reset(thpu_fabric_create());
+            if (!bank) throw std::runtime_error("four-address fabric unavailable");
+        }
+    }
+};
+RasterFabric &fabric_for(unsigned workers) {
+    // Per caller: repeated frames reuse workers and banks; concurrent callers
+    // neither share retirement counters nor reconfigure each other's pool.
+    thread_local std::unique_ptr<RasterFabric> cached;
+    if (!cached || cached->workers != workers) cached = std::make_unique<RasterFabric>(workers);
+    return *cached;
+}
+
 struct Renderer {
     void *fabric;
     int w, h, perturb;
     bool reference;
     uint8_t *rgba;
     float *depth;
-    SceneStats &stats;
+    TileStats *tiles;
     uint64_t *texture_counts;
     std::vector<tgpu_wire_inputs> in;
     std::vector<tgpu_wire_outputs> out;
@@ -111,12 +177,15 @@ struct Renderer {
         int edge, shift, sign;
     };
     std::vector<Term> terms;
+    // Legacy v1 travels through a single bank using the quadrant ID directly.
+    unsigned bank_port = 4;
 
     void execute(int tile) {
         if (in.empty())
             return;
         out.resize(in.size());
-        if (thpu_fabric_batch(fabric, tile, in.data(), out.data(), uint32_t(in.size())))
+        if (thpu_fabric_batch(fabric, bank_port < 4 ? bank_port : unsigned(tile), in.data(),
+                              out.data(), uint32_t(in.size())))
             throw std::runtime_error("ThPU rejected submitted batch");
         for (const auto &value : out) {
             if (!value.out_valid || value.illegal || value.saturation || value.result < 0)
@@ -131,7 +200,7 @@ struct Renderer {
             return;
         }
         execute(tile);
-        stats.tiles[tile].shade_qmuls += in.size();
+        tiles[tile].shade_qmuls += in.size();
     }
     void product(int a, int b, int sign, int which) {
         if ((a < 0) != (b < 0))
@@ -162,7 +231,7 @@ struct Renderer {
     }
     void row(int tile, int left, int right, int y, const DepthPlane &plane, const Edge (&e)[3],
              const int16_t (&rgb)[3], int light, const TexturePlanes &texture) {
-        TileStats &t = stats.tiles[tile];
+        TileStats &t = tiles[tile];
         int64_t weight[3]{};
         const int px = left * Subpixel + Subpixel / 2, py = y * Subpixel + Subpixel / 2;
         if (reference) {
@@ -222,12 +291,21 @@ struct Renderer {
             dst[3] = 255;
         }
     }
-    void triangle(Point a, Point b, Point c, const int16_t (&rgb)[3], int light,
-                  const Texture2D *image) {
+    void draw(int tile, const Bounds &region, const Triangle &t) {
+        const int left = std::max(t.bounds.left, region.left);
+        const int right = std::min(t.bounds.right, region.right);
+        if (left >= right) return;
+        const int top = std::max(t.bounds.top, region.top);
+        const int bottom = std::min(t.bounds.bottom, region.bottom);
+        const int gain = tile == perturb ? t.light / 2 : t.light;
+        for (int y = top; y < bottom; ++y)
+            row(tile, left, right, y, t.plane, t.edges, t.rgb, gain, t.texture);
+    }
+    bool triangle(Point a, Point b, Point c, const int16_t (&rgb)[3], int light,
+                  const Texture2D *image, Bins *bins) {
         int64_t area = eval(edge(a, b), c.x, c.y);
         if (!area) {
-            ++stats.degenerate;
-            return;
+            return false;
         }
         if (area < 0) {
             std::swap(b, c);
@@ -236,8 +314,7 @@ struct Renderer {
         const double cx = c.exact_x - a.exact_x, cy = c.exact_y - a.exact_y;
         const double area_exact = bx * cy - by * cx;
         if (area_exact == 0.0) {
-            ++stats.degenerate;
-            return;
+            return false;
         }
         auto plane_of = [&](double av, double bv, double cv) {
             return DepthPlane{a.exact_x, a.exact_y, av, ((bv - av) * cy - (cv - av) * by) / area_exact,
@@ -249,25 +326,20 @@ struct Renderer {
             texture = {plane_of(a.inv_w, b.inv_w, c.inv_w), plane_of(a.u_over_w, b.u_over_w, c.u_over_w),
                        plane_of(a.v_over_w, b.v_over_w, c.v_over_w), image};
         }
-        ++stats.raster_triangles;
-        Edge e[3] = {edge(b, c), edge(c, a), edge(a, b)};
         const int xmin = std::min({a.x, b.x, c.x}) / Subpixel,
                   ymin = std::min({a.y, b.y, c.y}) / Subpixel;
         const int xmax = (std::max({a.x, b.x, c.x}) + Subpixel - 1) / Subpixel;
         const int ymax = (std::max({a.y, b.y, c.y}) + Subpixel - 1) / Subpixel;
-        for (int tile = 0; tile < 4; tile++) {
+        const Triangle t{{xmin,xmax,ymin,ymax}, plane, texture, {edge(b,c),edge(c,a),edge(a,b)},
+                         {rgb[0],rgb[1],rgb[2]},light};
+        if (bins) bins->append(t);
+        else {
             const int sx = (w + 1) / 2, sy = (h + 1) / 2;
-            const int left = std::max(xmin, (tile & 1) ? sx : 0),
-                      right = std::min(xmax, (tile & 1) ? w : sx);
-            const int top = std::max(ymin, (tile & 2) ? sy : 0),
-                      bottom = std::min(ymax, (tile & 2) ? h : sy);
-            if (left >= right)
-                continue;
-            // Controlled fault modifies a real shading instruction's light operand.
-            int gain = tile == perturb ? light / 2 : light;
-            for (int y = top; y < bottom; y++)
-                row(tile, left, right, y, plane, e, rgb, gain, texture);
+            for (int tile = 0; tile < 4; ++tile)
+                draw(tile, {(tile & 1) ? sx : 0, (tile & 1) ? w : sx,
+                            (tile & 2) ? sy : 0, (tile & 2) ? h : sy}, t);
         }
+        return true;
     }
 };
 } // namespace
@@ -295,14 +367,14 @@ extern "C" int thpu_scene_frame(const float *v, uint32_t nv, const uint32_t *ind
     return thpu_scene_frame_textured(v, nv, indices, rgb, light, nt, w, h, background, perturb,
                                      reference, rgba, depth, stats, nullptr);
 }
-extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint32_t *indices,
-                                         const float *rgb, const float *light, uint32_t nt, uint32_t w,
-                                         uint32_t h, const uint8_t *background, int perturb,
-                                         int reference, uint8_t *rgba, float *depth, SceneStats *stats,
-                                         const TextureSet *textures) {
+static int frame_impl(const float *v, uint32_t nv, const uint32_t *indices,
+                      const float *rgb, const float *light, uint32_t nt, uint32_t w,
+                      uint32_t h, const uint8_t *background, int perturb, int reference,
+                      uint8_t *rgba, float *depth, SceneStats *legacy, const TextureSet *textures,
+                      SceneStatsV2 *extended, unsigned owners, unsigned workers) {
     try {
         if ((!v && nv) || ((!indices || !rgb || !light) && nt) || !background || !rgba || !depth ||
-            !stats || !w || !h || w > 4096 || h > 4096 || perturb < -1 || perturb > 3 ||
+            (!legacy && !extended) || !w || !h || w > 4096 || h > 4096 || perturb < -1 || perturb >= int(owners) ||
             (reference != 0 && reference != 1))
             throw std::invalid_argument("invalid dimensions, pointers or mode");
         for (size_t i = 0; i < size_t(nv) * 4; i++)
@@ -310,11 +382,11 @@ extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint
                 throw std::invalid_argument("invalid vertex");
         auto bounded = [](float x) { return std::isfinite(x) && x >= 0 && x <= 1; };
         if (textures) {
-            if (!textures->samples_per_tile ||
+            if ((!extended && !textures->samples_per_tile) ||
                 ((!textures->corner_uv || !textures->face_images) && nt) ||
                 (textures->count && !textures->images) || textures->count > INT32_MAX)
                 throw std::invalid_argument("invalid texture input");
-            std::fill_n(textures->samples_per_tile, 4, 0);
+            if (!extended) std::fill_n(textures->samples_per_tile, 4, 0);
             for (uint32_t i = 0; i < textures->count; i++) {
                 const Texture2D &im = textures->images[i];
                 if (!im.rgb || !im.width || !im.height || im.width > 16384 || im.height > 16384)
@@ -338,15 +410,21 @@ extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint
         for (size_t i = 0; i < nt; i++)
             if (!bounded(light[i]))
                 throw std::invalid_argument("invalid face light");
-        std::unique_ptr<void, decltype(&thpu_fabric_destroy)> fabric(
-            reference ? nullptr : thpu_fabric_create(), thpu_fabric_destroy);
-        if (!reference && !fabric)
+        Bank fabric(reference || extended ? nullptr : thpu_fabric_create());
+        if (!reference && !extended && !fabric)
             throw std::runtime_error("four-address fabric unavailable");
         for (size_t i = 0; i < size_t(w) * h; i++)
             std::memcpy(rgba + 4 * i, background, 4);
         std::fill(depth, depth + size_t(w) * h, std::numeric_limits<float>::infinity());
-        *stats = {};
-        stats->input_triangles = nt;
+        if (extended) *extended = {};
+        else *legacy = {};
+        auto tiles = extended ? extended->tiles : legacy->tiles;
+        auto texture_counts = extended ? extended->texture_samples : (textures ? textures->samples_per_tile : nullptr);
+        auto &raster_triangles = extended ? extended->raster_triangles : legacy->raster_triangles;
+        auto &clipped_out = extended ? extended->clipped_out : legacy->clipped_out;
+        auto &degenerate = extended ? extended->degenerate : legacy->degenerate;
+        (extended ? extended->input_triangles : legacy->input_triangles) = nt;
+        auto bins = extended ? std::make_unique<Bins>(int(w),int(h),owners) : nullptr;
         Renderer r{fabric.get(),
                    int(w),
                    int(h),
@@ -354,8 +432,8 @@ extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint
                    bool(reference),
                    rgba,
                    depth,
-                   *stats,
-                   textures ? textures->samples_per_tile : nullptr,
+                   tiles,
+                   texture_counts,
                    {},
                    {},
                    {},
@@ -380,17 +458,50 @@ extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint
             for (int j = 0; j < 7 && poly.count >= 3; j++)
                 clip_polygon(poly, j);
             if (poly.count < 3) {
-                ++stats->clipped_out;
+                ++clipped_out;
                 continue;
             }
             auto first = r.project(poly.p[0]);
-            for (int k = 1; k + 1 < poly.count; k++)
-                r.triangle(first, r.project(poly.p[k]), r.project(poly.p[k + 1]), color, q15(light[i]),
-                           image);
+            for (int k = 1; k + 1 < poly.count; k++) {
+                if (r.triangle(first, r.project(poly.p[k]), r.project(poly.p[k + 1]), color,
+                               q15(light[i]), image, bins.get())) ++raster_triangles;
+                else ++degenerate;
+            }
         }
-        if (!reference)
+        if (extended) {
+            auto &runtime = fabric_for(workers);
+            // Each bin's destination pixels, scratch and stats have one writer.
+            // Bin references preserve submission order, including equal-depth ties.
+            runtime.scheduler.run([&](unsigned endpoint) {
+                // With small comparison layouts spread bins across groups so
+                // several workers may render simultaneously, as in 12x12.
+                const unsigned id = owners == 144 ? endpoint : endpoint / 8;
+                if ((owners < 144 && endpoint % 8 != 0) || id >= owners || bins->lists[id].empty()) return;
+                auto bank = runtime.banks[endpoint / 4].get();
+                const auto before = thpu_fabric_completed(bank, endpoint % 4);
+                Renderer lane{bank,int(w),int(h),perturb,false,rgba,depth,tiles,
+                              texture_counts,{},{},{},{}};
+                lane.bank_port = endpoint % 4;
+                const Bounds region = bins->bounds(id);
+                for (auto index : bins->lists[id]) lane.draw(id,region,bins->triangles[index]);
+                TileStats &s = tiles[id];
+                s.completed = thpu_fabric_completed(bank,endpoint % 4) - before;
+                if (s.completed != s.edge_qmuls + s.shade_qmuls)
+                    throw std::runtime_error("binned instruction count mismatch");
+            });
+            const auto &command = runtime.scheduler.last();
+            for (unsigned g=0; g<18; ++g) {
+                const auto &receipt = command.groups[g];
+                extended->groups[g] = {receipt.dispatched,receipt.completed,receipt.published};
+            }
+            extended->bin_references = bins->references;
+            extended->bin_index_bytes = bins->references * sizeof(uint32_t);
+            uint64_t writes = uint64_t(w) * h; // clears included
+            for (unsigned id=0; id<owners; ++id) writes += tiles[id].color_writes;
+            extended->framebuffer_write_bytes = writes * (4 + sizeof(float));
+        } else if (!reference)
             for (int t = 0; t < 4; t++) {
-                auto &s = stats->tiles[t];
+                auto &s = tiles[t];
                 s.completed = thpu_fabric_completed(fabric.get(), t);
                 if (s.completed != s.edge_qmuls + s.shade_qmuls)
                     throw std::runtime_error("instruction count mismatch");
@@ -401,4 +512,24 @@ extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint
         std::snprintf(error_text, sizeof(error_text), "%s", e.what());
         return -1;
     }
+}
+
+extern "C" int thpu_scene_frame_textured(const float *v, uint32_t nv, const uint32_t *idx,
+                                         const float *rgb, const float *light, uint32_t nt, uint32_t w,
+                                         uint32_t h, const uint8_t *bg, int perturb, int reference,
+                                         uint8_t *rgba, float *depth, SceneStats *stats, const TextureSet *tex) {
+    return frame_impl(v,nv,idx,rgb,light,nt,w,h,bg,perturb,reference,rgba,depth,stats,tex,nullptr,4,1);
+}
+extern "C" int thpu_scene_frame_textured_v2(const float *v, uint32_t nv, const uint32_t *idx,
+                                            const float *rgb, const float *light, uint32_t nt, uint32_t w,
+                                            uint32_t h, const uint8_t *bg, int perturb, int reference,
+                                            uint8_t *rgba, float *depth, SceneStatsV2 *stats,
+                                            const TextureSet *tex, uint32_t stats_bytes,
+                                            uint32_t owners, uint32_t workers) {
+    if (!stats || stats_bytes != sizeof(SceneStatsV2) || reference != 0 ||
+        (owners != 4 && owners != 8 && owners != 144) || workers < 1 || workers > 4) {
+        std::snprintf(error_text,sizeof(error_text),"invalid raster v2 layout, workers or receipt size");
+        return -1;
+    }
+    return frame_impl(v,nv,idx,rgb,light,nt,w,h,bg,perturb,reference,rgba,depth,nullptr,tex,stats,owners,workers);
 }

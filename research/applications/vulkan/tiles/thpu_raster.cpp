@@ -2,6 +2,9 @@
 #include "thpu_raster.h"
 #include "tgpu_host.h"
 #include "fabric.h"
+#ifdef THPU_VK180
+#include "fabric180.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -22,6 +25,7 @@ struct Point {
     int x, y;
     std::array<float, 3> color;
 };
+struct Rect { int left, right, top, bottom; };
 struct Edge {
     int x, y, dx, dy;
     bool inclusive;
@@ -69,7 +73,7 @@ public:
         for (int i = 0; i < 3; ++i) gain_[i] = to_q15(gain[i]);
     }
 
-    void triangle(const ThpuVertex *v) {
+    void triangle(const ThpuVertex *v, const Rect *region=nullptr, unsigned local=0) {
         std::array<Point,3> p;
         for (int i=0; i<3; ++i)
             p[i] = {to_screen(v[i].x, w_), to_screen(v[i].y, h_), {v[i].r, v[i].g, v[i].b}};
@@ -84,6 +88,13 @@ public:
         const int xmax = (std::max({p[0].x, p[1].x, p[2].x}) + Subpixel-1) / Subpixel;
         const int ymin = std::min({p[0].y, p[1].y, p[2].y}) / Subpixel;
         const int ymax = (std::max({p[0].y, p[1].y, p[2].y}) + Subpixel-1) / Subpixel;
+        if (region) {
+            const int left=std::max(xmin,region->left), right=std::min(xmax,region->right);
+            if (left < right)
+                for (int y=std::max(ymin,region->top); y<std::min(ymax,region->bottom); ++y)
+                    draw_row(local,left,right,y,p,e,twice_area);
+            return;
+        }
         for (int quadrant=0; quadrant<4; ++quadrant) {
             const int split_x = (w_+1)/2, split_y = (h_+1)/2;
             const int left = std::max(xmin, (quadrant & 1) ? split_x : 0);
@@ -183,6 +194,21 @@ private:
     std::vector<int64_t> weights_;
     std::vector<int> hits_;
 };
+
+void validate_draw(uint8_t *rgba, uint32_t width, uint32_t height, const ThpuVertex *vertices,
+                   uint32_t vertex_count, const float *gain) {
+    if (!rgba || !gain || (!vertices && vertex_count) ||
+        !width || !height || width > 1024 || height > 1024 || vertex_count%3)
+        throw std::invalid_argument("unsupported draw extent or triangle count");
+    for (int c=0; c<3; ++c)
+        if (!in_range(gain[c],0,1)) throw std::invalid_argument("fragment gain outside supported range");
+    for (uint32_t i=0; i<vertex_count; ++i) {
+        const auto &v = vertices[i];
+        if (!in_range(v.x,-1,1) || !in_range(v.y,-1,1) || !in_range(v.r,0,1) ||
+            !in_range(v.g,0,1) || !in_range(v.b,0,1))
+            throw std::invalid_argument("vertex outside supported clip or colour range");
+    }
+}
 }
 
 extern "C" const char *thpu_raster_error() { return last_error; }
@@ -192,21 +218,12 @@ extern "C" int thpu_draw_rgba8(uint8_t *rgba, uint32_t width, uint32_t height, c
                               ThpuRasterStats *stats) {
     last_error[0] = 0;
     try {
-        if (!rgba || !gain || !map || !stats || (!vertices && vertex_count) ||
-            !width || !height || width > 1024 || height > 1024 || vertex_count%3)
-            throw std::invalid_argument("unsupported draw extent or triangle count");
+        validate_draw(rgba,width,height,vertices,vertex_count,gain);
+        if (!map || !stats) throw std::invalid_argument("missing map or statistics");
         unsigned ids = 0;
         for (int i=0; i<4; ++i) {
             if (map[i] > 3 || (ids & (1u << map[i]))) throw std::invalid_argument("invalid tile map");
             ids |= 1u << map[i];
-        }
-        for (int c=0; c<3; ++c)
-            if (!in_range(gain[c],0,1)) throw std::invalid_argument("fragment gain outside supported range");
-        for (uint32_t i=0; i<vertex_count; ++i) {
-            const auto &v = vertices[i];
-            if (!in_range(v.x,-1,1) || !in_range(v.y,-1,1) || !in_range(v.r,0,1) ||
-                !in_range(v.g,0,1) || !in_range(v.b,0,1))
-                throw std::invalid_argument("vertex outside supported clip or colour range");
         }
 
         std::unique_ptr<void,decltype(&thpu_fabric_destroy)> fabric(thpu_fabric_create(),thpu_fabric_destroy);
@@ -231,3 +248,84 @@ extern "C" int thpu_draw_rgba8(uint8_t *rgba, uint32_t width, uint32_t height, c
         return -1;
     }
 }
+
+#ifdef THPU_VK180
+namespace {
+struct FreeBank { void operator()(void *p) const { thpu_fabric_destroy(p); } };
+struct VulkanFabric {
+    thpu180::Fabric scheduler{3};
+    std::array<std::unique_ptr<void,FreeBank>,36> banks;
+    VulkanFabric() {
+        for (auto &bank:banks) {
+            bank.reset(thpu_fabric_create());
+            if (!bank) throw std::runtime_error("cannot create Vulkan software ISA bank");
+        }
+    }
+};
+constexpr unsigned grid=12;
+static_assert(grid*grid==thpu180::compute_tiles);
+// Cell boundaries are floor(i*size/12). This inverse maps an integer pixel
+// correctly even for odd extents and images smaller than the ownership grid.
+unsigned cell(unsigned pixel,unsigned size) { return ((pixel+1)*grid-1)/size; }
+}
+extern "C" void *thpu_vk180_create() {
+    try { return new VulkanFabric; }
+    catch (const std::exception &e) {
+        std::snprintf(last_error,sizeof(last_error),"%s",e.what());return nullptr;
+    }
+}
+extern "C" void thpu_vk180_destroy(void *context) { delete static_cast<VulkanFabric*>(context); }
+extern "C" int thpu_draw_rgba8_180(void *context, uint8_t *rgba, uint32_t width, uint32_t height,
+                       const ThpuVertex *vertices, uint32_t vertex_count, const float gain[3],
+                       ThpuRaster180Stats *stats) {
+    last_error[0]=0;
+    try {
+        validate_draw(rgba,width,height,vertices,vertex_count,gain);
+        if (!context || !stats) throw std::invalid_argument("missing 180 context or statistics");
+        auto &fabric=*static_cast<VulkanFabric*>(context);
+        ThpuRaster180Stats measured{};
+        std::array<std::vector<uint32_t>,thpu180::compute_tiles> bins;
+        for (uint32_t i=0;i<vertex_count;i+=3) {
+            const auto *v=vertices+i;
+            int x[3],y[3];
+            for (unsigned k=0;k<3;++k) { x[k]=to_screen(v[k].x,width);y[k]=to_screen(v[k].y,height); }
+            auto xx=std::minmax_element(x,x+3), yy=std::minmax_element(y,y+3);
+            const unsigned left=*xx.first/Subpixel, right=(*xx.second+Subpixel-1)/Subpixel;
+            const unsigned top=*yy.first/Subpixel, bottom=(*yy.second+Subpixel-1)/Subpixel;
+            if (left>=right || top>=bottom) continue;
+            for (unsigned by=cell(top,height);by<=cell(bottom-1,height);++by)
+                for (unsigned bx=cell(left,width);bx<=cell(right-1,width);++bx) {
+                    bins[by*grid+bx].push_back(i);
+                    ++measured.bin_entries;
+                }
+        }
+        std::vector<uint8_t> staging(rgba,rgba+size_t(width)*height*4);
+        fabric.scheduler.run([&](unsigned owner){
+            const unsigned bx=owner%grid,by=owner/grid,local=owner%4;
+            const Rect region{int(bx*width/grid),int((bx+1)*width/grid),
+                              int(by*height/grid),int((by+1)*height/grid)};
+            auto bank=fabric.banks[owner/4].get();
+            const auto before=thpu_fabric_completed(bank,local);
+            ThpuRasterStats local_stats{};
+            Raster raster(bank,staging.data(),width,height,gain,nullptr,local_stats);
+            for (uint32_t i:bins[owner]) raster.triangle(vertices+i,&region,local);
+            auto &s=measured.tile[owner];
+            s=local_stats.tile[local];s.mmio_completed=thpu_fabric_completed(bank,local)-before;
+            if (s.mmio_completed!=s.edge_qmuls+s.shade_qmuls)
+                throw std::runtime_error("180 owner completion mismatch");
+        });
+        const auto receipt=fabric.scheduler.last();
+        measured.command=receipt.command_id;measured.elapsed_ns=receipt.elapsed_ns;
+        for (unsigned g=0;g<thpu180::group_count;++g) {
+            measured.dispatched[g]=receipt.groups[g].dispatched;
+            measured.completed[g]=receipt.groups[g].completed;
+            measured.published[g]=receipt.groups[g].published;
+        }
+        std::memcpy(rgba,staging.data(),staging.size());
+        measured.framebuffer_copy_bytes=2u*staging.size();
+        *stats=measured;return 0;
+    } catch(const std::exception &e) {
+        std::snprintf(last_error,sizeof(last_error),"%s",e.what());return -1;
+    }
+}
+#endif

@@ -95,6 +95,8 @@ def configure(db, args):
         if not path.is_file():
             raise ValueError(f"Required file missing: {path}")
     cfg = {"runtime": str(runtime), "blender": str(blender)}
+    if getattr(args, "fabric", "classic") == "180":
+        cfg["fabric"] = "180"
     with db:
         db.execute("BEGIN IMMEDIATE")
         if cfg != get(db, "config") and db.execute(
@@ -187,20 +189,30 @@ def start_job(cfg, folder, job):
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     with (folder / ("audio.log" if job["kind"] == "toeplitz-filter" else "blender.log")).open("xb") as log:
         return subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log,
-                                stderr=subprocess.STDOUT, creationflags=flags)
+                                stderr=subprocess.STDOUT, creationflags=flags,
+                                env={**os.environ, "THPU_FABRIC": cfg.get("fabric", "classic")})
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def validate_frame(frame, kind, require_work=False):
+def validate_frame(frame, kind, require_work=False, fabric="classic"):
     native = frame["native"]
     tiles = native["tiles"]
-    if (frame["kind"] != kind or native["mode"] != "four_tile_isa" or len(tiles) != 4
+    grouped = fabric == "180"
+    if (frame["kind"] != kind or native["mode"] != ("grouped_tile_isa" if grouped else "four_tile_isa")
+            or len(tiles) != (144 if grouped else 4)
             or not re.fullmatch(r"[0-9a-f]{64}", frame["rgba_sha256"])):
-        raise ValueError("Invalid four-tile frame receipt.")
-    if require_work and any(t["completed"] <= 0 or t["color_writes"] <= 0 for t in tiles):
+        raise ValueError(f"Invalid {fabric} fabric frame receipt.")
+    if grouped:
+        groups = native.get("groups", [])
+        if len(groups) != 18 or any((g["dispatched"],g["completed"],g["published"]) != (8,8,1)
+                                    for g in groups):
+            raise ValueError("Incomplete Fabric180 groups in frame receipt.")
+        if require_work and not any(t["completed"] > 0 and t["color_writes"] > 0 for t in tiles):
+            raise ValueError("Calibration scene has no visible Fabric180 work.")
+    elif require_work and any(t["completed"] <= 0 or t["color_writes"] <= 0 for t in tiles):
         raise ValueError("Calibration scene did not exercise every tile.")
 
 
@@ -220,7 +232,7 @@ def finish_job(cfg, folder, job, code):
                 or status.get("file_generation", 0) < 2
                 or not frame or frame.get("kind") != "viewport"):
             raise ValueError("Viewport closed without a current native viewport frame receipt.")
-        validate_frame(frame, "viewport")
+        validate_frame(frame, "viewport", fabric=cfg.get("fabric", "classic"))
         if not any(t["completed"] > 0 and t["color_writes"] > 0 for t in frame["native"]["tiles"]):
             raise ValueError("Viewport receipt contains no completed tile color writes.")
         return f"Viewport closed; verified frame for {status.get('file')!r} in view.json"
@@ -229,7 +241,7 @@ def finish_job(cfg, folder, job, code):
         header = file.read(24)
     frame = read_json(folder / "frame.png.json")
     calibrate = job["kind"] == "selftest"
-    validate_frame(frame, "final", calibrate)
+    validate_frame(frame, "final", calibrate, cfg.get("fabric", "classic"))
     if (len(header) != 24 or header[:16] != b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR"
             or struct.unpack(">II", header[16:24]) != (frame["width"], frame["height"])):
         raise ValueError("PNG dimensions or signature do not match frame receipt.")
@@ -238,7 +250,7 @@ def finish_job(cfg, folder, job, code):
         for key in ("width", "height", "vertices", "triangles", "rgba_sha256"):
             if frame[key] != ref[key]:
                 raise ValueError(f"Calibration frame differs from released reference in {key}.")
-    return "Native four-tile frame in frame.png.json"
+    return "Native Fabric180 frame in frame.png.json" if cfg.get("fabric") == "180" else "Native four-tile frame in frame.png.json"
 
 
 def finish(db, job, state, detail):
@@ -328,6 +340,7 @@ def main():
     ap.add_argument("--state-dir", type=Path, default=default_state())
     subs = ap.add_subparsers(dest="command", required=True)
     p = subs.add_parser("configure")
+    p.add_argument("--fabric", choices=("classic", "180"), default="classic")
     p.add_argument("--runtime", required=True, type=Path)
     p.add_argument("--blender", required=True, type=Path)
     for c in ("render", "viewport"):
