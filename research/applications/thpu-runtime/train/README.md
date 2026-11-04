@@ -13,3 +13,11 @@ The corpus sampler reads bounded Parquet batches from deduplicated FineWeb-Edu a
 - [FineWeb-Edu deduplicated dataset card](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus)
 - [CPython source, tests and license](https://github.com/python/cpython/tree/v3.12.8)
 - [SWE-smith trajectories dataset card](https://huggingface.co/datasets/SWE-bench/SWE-smith-trajectories)
+
+## 7B from-scratch coding and conversation profile
+
+Use `THPU_TRAIN_PROFILE=chat7b bash research/applications/thpu-runtime/train/run.sh --plan` to inspect size and resources. Use the same prefix with `--steps 2000` for a bounded initial run on a sufficiently provisioned CPU host with the ThPU runtime. The default pilot command still resumes existing 5M checkpoints. The 7B run creates a separate `chat-code-7b-v1` folder under the configured rclone destination. Use the same destination and step target to resume.
+
+This dense model initializes 7,008,385,284 trainable parameters across 38 width-4,800 blocks and the embedding/output layers. It shares the native causal Toeplitz forward and input-adjoint implementation. Up to 2,048 UTF-8 bytes or role/end symbols fit in each input. The trainer draws complete exchanges from SmolTalk everyday-conversations, smol-magpie-ultra and self-oss-instruct (coding). It scores the final assistant reply and end marker, includes earlier turns as context where they fit, and evaluates the upstream test splits separately. The bounded instruction corpus and update target are for validating the training path. Conversational quality and coding accuracy have not been measured for this model.
+
+FP32 AdamW weights, gradients and moments total 104.43 GiB before activations. The CPU launcher requires 176 GiB available RAM and 84 GiB free for local checkpoint staging before downloads or allocation. These are conservative admission thresholds, not measured peaks. On a remote destination also allow roughly 265 GiB for three simultaneous populated snapshots and a final weights export, plus headroom for the corpus and provider version history. If staging and destination share a disk, budget for both. A 16 GB Codespace can inspect the profile. No 7B weights are bundled.

@@ -2,7 +2,16 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 runtime_src=$(dirname "$here")
-drive=${THPU_DRIVE:-gdrive:AnharmonicLabs/ThPU-Training/knowledge-code-v1}
+profile=${THPU_TRAIN_PROFILE:-pilot}
+case "$profile" in
+  chat7b)
+    if [[ ${1:-} == --plan ]]; then exec python3 "$here/chat7b.py" --plan; fi
+    python3 "$here/chat7b.py"
+    drive=${THPU_DRIVE:-gdrive:AnharmonicLabs/ThPU-Training}
+    ;;
+  pilot) drive=${THPU_DRIVE:-gdrive:AnharmonicLabs/ThPU-Training/knowledge-code-v1} ;;
+  *) echo "Unknown ThPU training profile: $profile" >&2; exit 2 ;;
+esac
 if ! command -v rclone >/dev/null || ! rclone listremotes | grep -Fxq "${drive%%:*}:"; then
   echo "Connect Google Drive first: sudo apt-get update && sudo apt-get install -y rclone; then rclone config (new remote: gdrive, type: drive)." >&2
   exit 2
@@ -33,4 +42,4 @@ if ! "$py" -c 'import torch,numpy,pyarrow,huggingface_hub' 2>/dev/null; then
   "$py" -m pip install --no-cache-dir numpy==2.2.6 pyarrow==20.0.0 huggingface_hub==0.33.4
 fi
 export OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=3
-exec "$py" -u "$here/train.py" --drive "$drive" --lib "$lib" "$@"
+exec "$py" -u "$here/train.py" --drive "$drive" --lib "$lib" "$@" --profile "$profile"

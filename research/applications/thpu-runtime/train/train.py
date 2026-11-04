@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import chat7b
 import numpy as np
 import torch
 from torch import nn
@@ -54,7 +55,7 @@ class Block(nn.Module):
 
     def forward(self, x, engine):
         z = self.norm(x).transpose(1, 2).contiguous()
-        x = x + Mix.apply(z, self.taps, engine).transpose(1, 2)
+        x = x + Mix.apply(z, self.taps[:z.shape[-1]], engine).transpose(1, 2)
         return x + self.channels(x)
 
 
@@ -121,16 +122,25 @@ def snapshots(remote):
 
 
 def train(args, tmp):
+    large = args.profile == "chat7b"
+    cfg = chat7b.CONFIG if large else CONFIG
+    fmt = "thpu-chat-code-7b-v1" if large else FORMAT
+    tokenizer = chat7b.TOKENIZER if large else "UTF-8 bytes, ids 0..255"
+    objective = chat7b.loss if large else loss
+    if large:
+        chat7b.check()
     remote = args.drive.rstrip("/") + "/"
     rclone("mkdir", remote)
     marks = snapshots(remote)
     torch.set_num_threads(3)
-    torch.manual_seed(CONFIG["seed"])
+    torch.manual_seed(cfg["seed"])
     engine = Engine(args.lib)
     verify(engine)
     check_autograd(engine)
     engine.calls = engine.max_owners = 0
-    model = Model(CONFIG)
+    model = Model(cfg)
+    if large and sum(p.numel() for p in model.parameters()) != chat7b.parameter_count(cfg):
+        raise RuntimeError("7B architecture parameter count mismatch")
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0003)
     path = tmp/"checkpoint.pt"
     if marks:
@@ -139,7 +149,7 @@ def train(args, tmp):
         if checksum(path, "sha256") != PATTERN.fullmatch(marks[-1])[2]:
             raise IOError("Resume checkpoint digest mismatch")
         state = torch.load(path, map_location="cpu", weights_only=True)
-        if (state["format"], state["config"]) != (FORMAT, CONFIG):
+        if (state["format"], state["config"]) != (fmt, cfg):
             raise ValueError("Incompatible run directory or model configuration")
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
@@ -147,15 +157,15 @@ def train(args, tmp):
         del state
         print("Resumed verified step", step, flush=True)
     else:
-        docs, step = prepare(), 0
+        docs, step = (chat7b.prepare() if large else prepare()), 0
 
     saved_step = step if marks else -1
 
     def save_step():
         nonlocal saved_step
-        torch.save(dict(format=FORMAT, config=CONFIG, step=step, model=model.state_dict(),
+        torch.save(dict(format=fmt, config=cfg, step=step, model=model.state_dict(),
                         optimizer=optimizer.state_dict(), corpus=docs,
-                        tokenizer="UTF-8 bytes, ids 0..255", torch_version=str(torch.__version__)), path)
+                        tokenizer=tokenizer, torch_version=str(torch.__version__)), path)
         name = f"step-{step:09d}-{checksum(path,'sha256')}.pt"
         checked_upload(path, remote+name)
         marker = tmp/"ok"
@@ -175,9 +185,9 @@ def train(args, tmp):
         signal.signal(sig, lambda *_: stop.append(True))
     print("Parameters:", sum(p.numel() for p in model.parameters()), flush=True)
     while step < args.steps and not stop:
-        rng = random.Random(CONFIG["seed"] + step)
+        rng = random.Random(cfg["seed"] + step)
         optimizer.zero_grad(set_to_none=True)
-        value = loss(model, engine, docs["train"], rng)
+        value = objective(model, engine, docs["train"], rng)
         if not torch.isfinite(value):
             raise ArithmeticError(f"Nonfinite training loss at {step}")
         value.backward()
@@ -189,16 +199,17 @@ def train(args, tmp):
                                   native_calls=engine.calls, max_owners=engine.max_owners)), flush=True)
         if step % 50 == 0 or step == args.steps or stop:
             with torch.no_grad():
-                for domain in sorted(set(DOMAINS)):
+                for domain in sorted(docs["valid"]):
                     valid_rng = random.Random(53)
-                    values = [float(loss(model, engine, docs["valid"], valid_rng, domain)) for _ in range(4)]
-                    print(f"step {step} held-out {domain} bits/byte {sum(values)/4/math.log(2):.4f}", flush=True)
+                    values = [float(objective(model, engine, docs["valid"], valid_rng, domain)) for _ in range(4)]
+                    unit = "bits/target-symbol" if large else "bits/byte"
+                    print(f"step {step} held-out {domain} {unit} {sum(values)/4/math.log(2):.4f}", flush=True)
             save_step()
     if step != saved_step:
         save_step()
     if step >= args.steps:
-        torch.save(dict(format=FORMAT, config=CONFIG, step=step, model=model.state_dict(),
-                        tokenizer="UTF-8 bytes, ids 0..255"), path)
+        torch.save(dict(format=fmt, config=cfg, step=step, model=model.state_dict(),
+                        tokenizer=tokenizer), path)
         checked_upload(path, remote+"finished.pt")
         print("Verified finished model on Drive:", remote+"finished.pt", flush=True)
 
@@ -208,7 +219,10 @@ if __name__ == "__main__":
     parser.add_argument("--drive", required=True)
     parser.add_argument("--lib", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--profile", choices=("pilot", "chat7b"), default="pilot")
     args = parser.parse_args()
+    if args.profile == "chat7b":
+        args.drive = args.drive.rstrip("/") + "/chat-code-7b-v1"
     if args.steps < 1 or ":" not in args.drive:
         parser.error("Specify a positive target and an rclone Drive destination")
     lock = Path.home()/".cache"/("thpu-train-"+hashlib.sha256(args.drive.rstrip("/").encode()).hexdigest()[:16]+".lock")
