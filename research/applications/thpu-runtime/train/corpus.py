@@ -11,11 +11,11 @@ def digest(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def parquet_stream(repo, directory, prefix, columns):
+def parquet_stream(repo, directory, prefix, columns, revision=None):
     from huggingface_hub import HfApi, HfFileSystem
     import pyarrow.parquet as pq
     api = HfApi()
-    rev = api.dataset_info(repo).sha
+    rev = revision or api.dataset_info(repo).sha
     fs = HfFileSystem()
     for entry in api.list_repo_tree(repo, path_in_repo=directory, revision=rev, repo_type="dataset"):
         if not Path(entry.path).name.startswith(prefix) or not entry.path.endswith(".parquet"):

@@ -78,16 +78,16 @@ def examples(messages, context):
             yield tuple(item for ex in history for item in ex)
 
 
-def prepare():
+def prepare(context=CONFIG["context"], subsets=None, train_bytes=32*2**20, revision=None):
     from corpus import parquet_stream
     docs = {"train": {}, "valid": {}}
     seen = set()
-    for split, prefix, budget in (("valid", "test-", 512*1024), ("train", "train-", 32*2**20)):
-        for domain, subset in SUBSETS.items():
+    for split, prefix, budget in (("valid", "test-", 512*1024), ("train", "train-", train_bytes)):
+        for domain, subset in (subsets or SUBSETS).items():
             records = []
             total = 0
-            for uri, row in parquet_stream("HuggingFaceTB/smoltalk", "data/"+subset, prefix, ["messages"]):
-                for turns in examples(row["messages"], CONFIG["context"]):
+            for uri, row in parquet_stream("HuggingFaceTB/smoltalk", "data/"+subset, prefix, ["messages"], revision=revision):
+                for turns in examples(row["messages"], context):
                     # Prevent repeating the same supervised question/answer across splits.
                     question = next(b for r, b in reversed(turns) if r == USER)
                     key = hashlib.sha256(question + b"\x00" + turns[-1][1]).hexdigest()
