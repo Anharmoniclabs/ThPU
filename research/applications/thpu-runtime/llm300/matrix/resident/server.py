@@ -5,12 +5,13 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent.parent))
 from locking import acquire, atomic_json
+from compute_lease import acquire_compute
 from run import verify, digest
 
 class Resident:
     def __init__(self,config):
         self.config=config;self.lock=threading.RLock();self.stop=threading.Event()
-        self.csrf=secrets.token_hex(32);self.process=None;self.jobs={};self.active=None
+        self.csrf=secrets.token_hex(32);self.process=None;self.jobs={};self.active=None;self.compute_lease=None
         self.directory=Path(config['state']);self.directory.mkdir(parents=True,exist_ok=True)
         self.state={'application':'thpu-resident-v1','state':'starting','started':time.time(),'server_pid':os.getpid(),
                     'model':'Grok-1 314B · IQ2_XXS','tiles':8,'workers':3,'cache_limit_mib':512,
@@ -51,6 +52,7 @@ class Resident:
         with self.lock:
             if self.state['state']!='ready' or self.active:raise RuntimeError('The model is loading or already working')
             if not self.process or self.process.poll() is not None:raise RuntimeError('The model worker is restarting')
+            self.compute_lease=acquire_compute(self.config.get('compute_lock'))
             ident=uuid.uuid4().hex
             job={'id':ident,'state':'running','prompt':prompt,'text':'','created':time.time(),'events':[],
                  'max_tokens':limit,'worker_pid':self.process.pid,'worker_session':self.state['worker_session']}
@@ -58,11 +60,13 @@ class Resident:
             self._persist(job)
             try:self.process.stdin.write(f'{ident} {limit} {prompt.encode().hex()}\n');self.process.stdin.flush()
             except (BrokenPipeError,OSError) as e:
-                job.update(state='failed',error=str(e));self._persist(job);self.active=None;self.state['state']='restarting'
+                job.update(state='failed',error=str(e));self._persist(job);self.active=None;self.state['state']='restarting';self.release_compute()
                 raise RuntimeError('Worker disconnected; restarting') from e
             while len(self.jobs)>32:self.jobs.pop(next(iter(self.jobs)))
             self.save();return copy.deepcopy(job)
     def _persist(self,job):atomic_json(self.directory/(job['id']+'.json'),job)
+    def release_compute(self):
+        if self.compute_lease:self.compute_lease.close();self.compute_lease=None
     def cancel(self):
         with self.lock:
             if self.active and self.process and self.process.poll() is None:
@@ -88,7 +92,7 @@ class Resident:
                     job.update(state='completed' if kind=='done' else 'failed',finished=time.time())
                     if kind=='error':job['error']=bytes.fromhex(event['hex']).decode('utf-8',errors='replace')
                     else:job.update(reason=event['reason'],elapsed_ns=event['elapsed_ns'],tokens=event['tokens'])
-                    self.active=None;self.state['state']='ready';self.state['last_job']=ident
+                    self.active=None;self.state['state']='ready';self.state['last_job']=ident;self.release_compute()
                 self._persist(job)
             self.save()
     def supervise(self):
@@ -123,13 +127,14 @@ class Resident:
                 with self.lock:
                     if self.active:
                         job=self.jobs[self.active];job.update(state='failed',error=f'Model worker exited ({child.returncode})',finished=time.time());self._persist(job);self.active=None
-                    self.process=None
+                    self.process=None;self.release_compute()
                     self.state.update(state='stopped' if self.stop.is_set() else 'restarting',last_exit=child.returncode)
                     self.state['restart_count']+=not self.stop.is_set();self.save()
                 if self.stop.wait(min(60,5*max(1,self.state['restart_count']))):break
         except Exception as e:
             with self.lock:self.state.update(state='failed',error=str(e));self.save()
         finally:
+            self.release_compute()
             if model_lock:model_lock.close()
     def close(self):
         self.stop.set()

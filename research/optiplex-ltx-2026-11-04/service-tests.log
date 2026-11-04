@@ -1,0 +1,10 @@
+test_bounds (__main__.Tests.test_bounds) ... ok
+test_chat_video_exclusion (__main__.Tests.test_chat_video_exclusion) ... ok
+test_http_and_media_boundaries (__main__.Tests.test_http_and_media_boundaries) ... ok
+test_job_attribution_and_recovery (__main__.Tests.test_job_attribution_and_recovery) ... ok
+test_short_audio_keeps_all_video_frames (__main__.Tests.test_short_audio_keeps_all_video_frames) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.801s
+
+OK

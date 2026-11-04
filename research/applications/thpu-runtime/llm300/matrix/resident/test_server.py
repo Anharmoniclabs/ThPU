@@ -8,9 +8,9 @@ class Child:
     def poll(self):return None
 class Tests(unittest.TestCase):
     def setUp(self):
-        self.temp=tempfile.TemporaryDirectory();self.app=Resident({'state':self.temp.name})
+        self.temp=tempfile.TemporaryDirectory();self.app=Resident({'state':self.temp.name,'compute_lock':str(Path(self.temp.name)/'compute.lock')})
         self.app.process=Child();self.app.state.update(state='ready',worker_session='test')
-    def tearDown(self):self.temp.cleanup()
+    def tearDown(self):self.app.release_compute();self.temp.cleanup()
     def test_requests_retain_worker_and_cache_metadata(self):
         pid=self.app.process.pid
         first=self.app.submit('Hello',2)
@@ -47,7 +47,8 @@ class Tests(unittest.TestCase):
             r=urllib.request.Request(base+path,data=data,headers=headers or {})
             try:
                 with urllib.request.urlopen(r,timeout=3) as response:return response.status,response.read()
-            except urllib.error.HTTPError as e:return e.code,e.read()
+            except urllib.error.HTTPError as e:
+                with e:return e.code,e.read()
         try:
             code,data=request('/api/status');self.assertEqual(code,200);token=json.loads(data)['csrf']
             self.assertEqual(request('/api/status',headers={'Host':'evil.example'})[0],403)

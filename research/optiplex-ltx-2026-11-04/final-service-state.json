@@ -1,0 +1,15 @@
+{
+  "video": {
+    "state": "generating",
+    "worker_pid": 17823,
+    "active_request_present": true,
+    "startup_enabled": true
+  },
+  "chat": {
+    "state": "ready",
+    "worker_pid": 14490,
+    "active_request_present": false,
+    "startup_enabled": true
+  },
+  "subsequent_request_left_undisturbed": true
+}
