@@ -22,6 +22,15 @@ int thpu_toeplitz_apply(thpu_toeplitz *, const double *input,
                        double *output, size_t n);
 int thpu_toeplitz_get_stats(thpu_toeplitz *, thpu_toeplitz_stats *);
 void thpu_toeplitz_destroy(thpu_toeplitz *);
+// Opt-in real-input backend. Same Toeplitz operator, real arrays, half-spectrum.
+// Coefficients must have exactly zero imaginary parts; no projection is done.
+typedef struct thpu_real_toeplitz thpu_real_toeplitz;
+thpu_real_toeplitz *thpu_real_toeplitz_prepare(size_t n, const thpu_complex64 *column,
+                                            const thpu_complex64 *row, int measure_plan);
+int thpu_real_toeplitz_apply(thpu_real_toeplitz *, const double *input,
+                            double *output, size_t n);
+int thpu_real_toeplitz_get_stats(thpu_real_toeplitz *, thpu_toeplitz_stats *);
+void thpu_real_toeplitz_destroy(thpu_real_toeplitz *);
 const char *thpu_compute_error(void);
 const char *thpu_compute_backend(void);
 

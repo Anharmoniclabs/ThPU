@@ -16,6 +16,15 @@ typedef struct {
 // col,row describe the actual Toeplitz matrix G. With edge edits, G must
 // be the symmetric positive definite inverse of the clean operator.
 thpu_structured *thpu_structured_create(int n,const double *col,const double *row,int workers);
+// Explicit opt-in: same equations, scheduling and correction logic; real FFT.
+// Build with THPU_STRUCTURED_REAL_FFT and the updated compute library.
+// Otherwise create_real returns NULL with an explanatory error.
+// The legacy create() continues to select the complex implementation.
+thpu_structured *thpu_structured_create_real(int n,const double *col,const double *row,int workers);
+const char *thpu_structured_backend(const thpu_structured *);
+// Tracked array capacities only: excludes opaque FFTW plans, allocator metadata,
+// worker stacks, caller arrays and library/process residency.
+int thpu_structured_owned_array_bytes(thpu_structured *, uint64_t *bytes);
 void thpu_structured_destroy(thpu_structured *);
 // Without edits returns G*rhs. With edits solves (G^-1 + B D B^T)x=rhs.
 // offsets has batch+1 entries into edits, or is NULL when count==0.
