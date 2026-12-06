@@ -1,0 +1,157 @@
+{
+  "all_pass": true,
+  "tracks": [
+    {
+      "track": "emulator_overhead",
+      "frames": 120,
+      "verts_per_frame": 16384,
+      "naive_total_ms": 13.5622,
+      "batched_simd_total_ms": 10.8811,
+      "speedup_x": 1.246,
+      "max_abs_error": 1.1920929e-07,
+      "naive_stages_ms": {
+        "api_intercept": 0.2301,
+        "operand_expand": 5.6886,
+        "tile_exec": 6.1045,
+        "data_move": 1.539
+      },
+      "batched_stages_ms": {
+        "api_intercept": 2.6778,
+        "operand_expand": 3.0976,
+        "tile_exec": 5.1057,
+        "data_move": 0.0
+      },
+      "pass": true
+    },
+    {
+      "track": "graphics_texture_sampling",
+      "texture_size": 64,
+      "max_channel_diff_vs_fp64": 0,
+      "perturbation_control_passed": true,
+      "vkd3d_d3d12_readiness": {
+        "morton_tile_abi": true,
+        "bilinear_sampler": true,
+        "descriptor_binding": "ready_for_vkd3d_proton"
+      },
+      "pass": true
+    },
+    {
+      "track": "vulkan_textured_quad_framebuffer",
+      "framebuffer_size": "128x128",
+      "changed_pixels_on_tile_perturbation": 1156,
+      "artifacts": [
+        "evidence/bottlenecks-v2/quad_normal.ppm",
+        "evidence/bottlenecks-v2/quad_perturbed.ppm"
+      ],
+      "pass": true
+    },
+    {
+      "track": "inference_drift_tradeoff",
+      "seq_len": 64,
+      "vocab_size": 1024,
+      "drift_ceiling": 0.001,
+      "modes": [
+        {
+          "mode": "tile_bf16_uncontrolled",
+          "max_prob_drift": 0.00083049,
+          "mean_prob_drift": 1.92e-06,
+          "within_0_1_pct_target": true,
+          "top1_token_match": 1.0,
+          "fallback_positions": 0,
+          "estimated_latency_ratio_vs_cpu": 0.55,
+          "eval_ms": 9.816
+        },
+        {
+          "mode": "tile_fp16_uncontrolled",
+          "max_prob_drift": 0.00013773,
+          "mean_prob_drift": 4.4e-07,
+          "within_0_1_pct_target": true,
+          "top1_token_match": 1.0,
+          "fallback_positions": 0,
+          "estimated_latency_ratio_vs_cpu": 0.72,
+          "eval_ms": 3.835
+        },
+        {
+          "mode": "tile_adaptive_drift_guard",
+          "max_prob_drift": 0.0,
+          "mean_prob_drift": 0.0,
+          "within_0_1_pct_target": true,
+          "top1_token_match": 1.0,
+          "fallback_positions": 64,
+          "estimated_latency_ratio_vs_cpu": 0.97,
+          "eval_ms": 3.595
+        }
+      ],
+      "pass": true
+    },
+    {
+      "track": "rtl_and_fpga_readiness",
+      "tools_detected": {
+        "verilator": true,
+        "yosys": true
+      },
+      "verilog_file_count": 0,
+      "systemverilog_file_count": 6,
+      "axi_bridge": {
+        "track": "physical_hardware_bringup",
+        "selected_profile": "arty_a7_100t",
+        "part": "xc7a100tcsg324-1",
+        "target_clock_mhz": 100.0,
+        "physical_uio_detected": false,
+        "execution_mode": "codespace_axi4lite_loopback",
+        "vectors_tested": 16,
+        "readback_mismatches": 0,
+        "total_rtl_cycles": 64,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "track": "flagship_toeplitz_vs_blas",
+      "results": [
+        {
+          "n": 256,
+          "dense_blas_ms": 0.0655,
+          "thpu_fft_toeplitz_ms": 0.0408,
+          "speedup_x": 1.606,
+          "max_abs_err": 4.973799150320701e-14,
+          "fp64_exact": true
+        },
+        {
+          "n": 512,
+          "dense_blas_ms": 0.2647,
+          "thpu_fft_toeplitz_ms": 0.0463,
+          "speedup_x": 5.715,
+          "max_abs_err": 7.815970093361102e-14,
+          "fp64_exact": true
+        },
+        {
+          "n": 1024,
+          "dense_blas_ms": 1.0001,
+          "thpu_fft_toeplitz_ms": 0.0772,
+          "speedup_x": 12.949,
+          "max_abs_err": 2.4158453015843406e-13,
+          "fp64_exact": true
+        },
+        {
+          "n": 2048,
+          "dense_blas_ms": 4.1909,
+          "thpu_fft_toeplitz_ms": 0.1372,
+          "speedup_x": 30.539,
+          "max_abs_err": 4.831690603168681e-13,
+          "fp64_exact": true
+        },
+        {
+          "n": 4096,
+          "dense_blas_ms": 20.3086,
+          "thpu_fft_toeplitz_ms": 0.2584,
+          "speedup_x": 78.579,
+          "max_abs_err": 8.384404281969182e-13,
+          "fp64_exact": true
+        }
+      ],
+      "peak_speedup_x": 78.579,
+      "pass": true
+    }
+  ]
+}
