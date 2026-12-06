@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "profiles": {
+    "alveo_u250": {
+      "vendor": "AMD/Xilinx",
+      "part": "xcu250-figd2104-2L-e",
+      "target_clock_mhz": 250.0,
+      "host_interface": "PCIe Gen3 x16 + AXI4-Lite MMIO",
+      "axi_base_addr": "0x40000000",
+      "dsp_budget": 12288,
+      "bram_mb": 54.0
+    },
+    "arty_a7_100t": {
+      "vendor": "Digilent/Xilinx",
+      "part": "xc7a100tcsg324-1",
+      "target_clock_mhz": 100.0,
+      "host_interface": "UART/JTAG + AXI4-Lite MMIO",
+      "axi_base_addr": "0x40000000",
+      "dsp_budget": 240,
+      "bram_mb": 0.6
+    },
+    "ecp5_85f": {
+      "vendor": "Lattice",
+      "part": "LFE5U-85F-6BG381C",
+      "target_clock_mhz": 80.0,
+      "host_interface": "USB-FIFO / Wishbone-to-AXI4-Lite bridge",
+      "axi_base_addr": "0x40000000",
+      "dsp_budget": 156,
+      "bram_mb": 0.45
+    }
+  }
+}
