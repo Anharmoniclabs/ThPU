@@ -145,5 +145,6 @@ int tgpu_run_program(void* handle, const uint32_t* instructions, uint32_t count,
         max_steps, steps, status);
 }
 void tgpu_destroy(void* handle) { delete static_cast<TgpuHost*>(handle); }
-const char* tgpu_abi_version(void) { return "anharmoniclabs.tgpu.host.1"; }\nconst char* tgpu_program_abi_version(void) { return "anharmoniclabs.tgpu.program.1"; }
+const char* tgpu_abi_version(void) { return "anharmoniclabs.tgpu.host.1"; }
+const char* tgpu_program_abi_version(void) { return "anharmoniclabs.tgpu.program.1"; }
 }
