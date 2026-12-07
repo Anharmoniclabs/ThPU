@@ -80,11 +80,11 @@ module tgpu_compute_tile(
  );
 
  always_comb begin
-   supported=((opcode>=6'h01)&&(opcode<=6'h05))||(opcode==6'h12);
+   supported=((opcode>=6'h01)&&(opcode<=6'h05))||(opcode==6'h0b)||(opcode==6'h12);
    if(opcode==6'h12) begin candidate_result=graph_result;candidate_sat=graph_sat;end
    else begin candidate_result=alu_result;candidate_sat=alu_sat;end
 
-   program_alu_supported=(program_opcode>=6'h01)&&(program_opcode<=6'h05);
+   program_alu_supported=((program_opcode>=6'h01)&&(program_opcode<=6'h05))||(program_opcode==6'h0b);
    program_writeback=program_alu_result;
    program_writeback_valid=program_alu_supported;
    if(program_opcode==6'h0a) begin
