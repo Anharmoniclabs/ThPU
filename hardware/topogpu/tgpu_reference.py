@@ -2,7 +2,7 @@
 from __future__ import annotations
 import math
 import numpy as np
-OPS={'NOP':0,'QADD':1,'QSUB':2,'QMUL':3,'GDIFF':4,'GACC':5,'QSHL9':0x0b,
+OPS={'NOP':0,'QADD':1,'QSUB':2,'QMUL':3,'GDIFF':4,'GACC':5,'QSHL7':0x0b,
      'STENCIL4':0x12,'RFT8':0x18,'BRAID1':0x20,'BRAID2':0x21,'HALT':0x3f}
 
 def sat16(x:int)->tuple[int,bool]:
@@ -21,7 +21,7 @@ def alu(op:int,a:int,b:int,acc:int=0)->tuple[int,bool]:
         v,flag=qmul(a,b)
         out,overflow=sat16(acc+v)
         return out,flag or overflow
-    if op==OPS['QSHL9']: return sat16(int(a)<<7)
+    if op==OPS['QSHL7']: return sat16(int(a)<<7)
     raise ValueError('Illegal scalar ALU opcode')
 
 def qmul_diff_wide(d:int,w:int)->int:
