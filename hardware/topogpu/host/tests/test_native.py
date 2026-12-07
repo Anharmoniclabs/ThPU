@@ -77,15 +77,17 @@ class NativeTgpuTests(unittest.TestCase):
         program = [
             rr(0x03, 3, 1, 2),  # r3 = Q15_MUL(r1, r2)
             rr(0x01, 4, 3, 3),  # r4 = Q15_ADD(r3, r3)
+            (0x0B << 26) | (5 << 22) | (4 << 18),  # r5 = QSHL7(r4), saturating
             (0x3F << 26),       # HALT
         ]
         result = self.tile.run_program(
             program, initial_registers=[0, 16384, 16384] + [0] * 13
         )
         self.assertEqual(result.status, 1)
-        self.assertEqual(result.steps, 3)
+        self.assertEqual(result.steps, 4)
         self.assertEqual(result.registers[3], 8192)
         self.assertEqual(result.registers[4], 16384)
+        self.assertEqual(result.registers[5], 32767)
 
     def test_program_immediate_and_illegal_trap(self):
         # LDI14 r2, -123; HALT
