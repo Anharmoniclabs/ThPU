@@ -32,7 +32,8 @@ int tgpu_run_program(void* handle, const uint32_t* instructions, uint32_t count,
                      const int16_t* initial_registers, int16_t* output_registers,
                      uint32_t max_steps, uint32_t* steps, uint8_t* status);
 void tgpu_destroy(void* handle);
-const char* tgpu_abi_version(void);\nconst char* tgpu_program_abi_version(void);
+const char* tgpu_abi_version(void);
+const char* tgpu_program_abi_version(void);
 #ifdef __cplusplus
 }
 #endif
