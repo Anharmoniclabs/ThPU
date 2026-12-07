@@ -2,8 +2,10 @@
 #include "tgpu_host.h"
 #include "Vtgpu_compute_tile.h"
 #include "verilated.h"
+#include <algorithm>
 #include <cstdint>
 #include <new>
+#include <vector>
 
 static_assert(sizeof(tgpu_wire_inputs) == 28, "host input ABI layout changed");
 static_assert(sizeof(tgpu_wire_outputs) == 16, "host output ABI layout changed");
@@ -13,7 +15,8 @@ public:
     VerilatedContext context;
     Vtgpu_compute_tile dut;
     uint64_t cycles;
-    TgpuHost() : context(), dut(&context), cycles(0) { reset(); }
+    std::vector<uint32_t> cached_program;
+    TgpuHost() : context(), dut(&context), cycles(0), cached_program() { reset(); }
 
     void clock_edge() {
         dut.clk = 0; dut.eval();
@@ -72,13 +75,18 @@ public:
             count == 0 || count > 256 || max_steps == 0) return -1;
         reset();
         dut.valid = 0;
-        dut.program_load = 1;
-        for (uint32_t i = 0; i < count; ++i) {
-            dut.program_address = static_cast<uint8_t>(i);
-            dut.program_instruction = instructions[i];
-            clock_edge();
+        const bool same_program = cached_program.size() == count &&
+            std::equal(cached_program.begin(), cached_program.end(), instructions);
+        if (!same_program) {
+            dut.program_load = 1;
+            for (uint32_t i = 0; i < count; ++i) {
+                dut.program_address = static_cast<uint8_t>(i);
+                dut.program_instruction = instructions[i];
+                clock_edge();
+            }
+            dut.program_load = 0;
+            cached_program.assign(instructions, instructions + count);
         }
-        dut.program_load = 0;
         dut.program_reg_write = 1;
         for (uint32_t i = 0; i < 16; ++i) {
             dut.program_reg_address = static_cast<uint8_t>(i);
