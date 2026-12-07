@@ -107,6 +107,8 @@ class TgpuTile:
         self._lib.tgpu_step_batch.restype = C.c_int
         self._lib.tgpu_abi_version.argtypes = []
         self._lib.tgpu_abi_version.restype = C.c_char_p
+        self._lib.tgpu_program_abi_version.argtypes = []
+        self._lib.tgpu_program_abi_version.restype = C.c_char_p
         self._lib.tgpu_run_program.argtypes = [
             C.c_void_p, C.POINTER(C.c_uint32), C.c_uint32,
             C.POINTER(C.c_int16), C.POINTER(C.c_int16),
@@ -114,8 +116,11 @@ class TgpuTile:
         ]
         self._lib.tgpu_run_program.restype = C.c_int
         version = self._lib.tgpu_abi_version().decode("ascii")
-        if version != "anharmoniclabs.tgpu.host.2":
-            raise RuntimeError("Incompatible TGPU ABI: " + version)
+        if version != "anharmoniclabs.tgpu.host.1":
+            raise RuntimeError("Incompatible TGPU wire ABI: " + version)
+        program_version = self._lib.tgpu_program_abi_version().decode("ascii")
+        if program_version != "anharmoniclabs.tgpu.program.1":
+            raise RuntimeError("Incompatible TGPU program ABI: " + program_version)
         self._handle = self._lib.tgpu_create()
         if not self._handle:
             raise RuntimeError("Failed to create Verilated TGPU tile")
