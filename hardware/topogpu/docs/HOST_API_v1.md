@@ -2,7 +2,7 @@
 
 ## What the runtime implements
 
-The source of truth is the existing tgpu_compute_tile SystemVerilog. host/rtl_jit.py calls Verilator only when the generated library does not match the local RTL and host ABI fingerprints; the native C++ library exposes a fixed C ABI. This is on-demand model compilation (JIT-style), not an instruction-level LLVM JIT. ABI v2 adds an RTL-resident 256-word program store, fetch/decode sequencing, a 16 x 16-bit register file, scalar writeback, and a bounded program-run C entry point.
+The source of truth is the existing tgpu_compute_tile SystemVerilog. host/rtl_jit.py calls Verilator only when the generated library does not match the local RTL and host ABI fingerprints; the native C++ library exposes a fixed C ABI. This is on-demand model compilation (JIT-style), not an instruction-level LLVM JIT. The host API revision adds an RTL-resident 256-word program store, fetch/decode sequencing, a 16 x 16-bit register file, scalar writeback, and a bounded program-run C entry point. The original wire ABI remains `anharmoniclabs.tgpu.host.1`; the additive program interface is identified separately as `anharmoniclabs.tgpu.program.1`.
 
 ## Mapping from RTL pins to functions
 
@@ -56,9 +56,9 @@ TgpuTile.step_many takes a sequence of WireInputs and invokes tgpu_step_batch th
 
 Use make bench-host to measure single-step Python calls versus batched native calls on the same workload and verify bit-for-bit output equality. This is a host API overhead benchmark, never a comparison to CUDA or a physical GPU.
 
-## ABI v2 program execution
+## Program API v1 (host API revision 2)
 
-The existing pin-driven `tgpu_step` and `tgpu_step_batch` interfaces remain available. New `tgpu_run_program` loads 1..256 32-bit instructions, initializes sixteen signed Q1.15 registers, starts the in-RTL program counter, and returns all sixteen registers after completion.
+The existing pin-driven `tgpu_step` and `tgpu_step_batch` interfaces remain available. New `tgpu_run_program` (identified by `tgpu_program_abi_version`) loads 1..256 32-bit instructions, initializes sixteen signed Q1.15 registers, starts the in-RTL program counter, and returns all sixteen registers after completion.
 
 Instruction format:
 - `[31:26]`: opcode
