@@ -39,7 +39,7 @@ class NativeTgpuTests(unittest.TestCase):
                    rng.randrange(-32768, 32768)) for _ in range(500)]
         cycle = 0
         for op in (OPS["QADD"], OPS["QSUB"], OPS["QMUL"],
-                   OPS["GDIFF"], OPS["GACC"], OPS["QSHL9"]):
+                   OPS["GDIFF"], OPS["GACC"], OPS["QSHL7"]):
             for a, b, acc in cases:
                 cycle += 1
                 out = self.tile.step(
