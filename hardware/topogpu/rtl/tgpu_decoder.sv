@@ -9,7 +9,7 @@ module tgpu_decoder(
  always_comb begin
    opcode=instruction[31:26];rd=instruction[25:22];
    rs1=instruction[21:18];rs2=instruction[17:14];imm=instruction[13:0];
-   is_scalar_alu=(opcode==6'h01||opcode==6'h02||opcode==6'h03||opcode==6'h04||opcode==6'h05);
+   is_scalar_alu=(opcode==6'h01||opcode==6'h02||opcode==6'h03||opcode==6'h04||opcode==6'h05||opcode==6'h0b);
    is_graph=(opcode==6'h04||opcode==6'h05||opcode==6'h06||opcode==6'h07||opcode==6'h10||opcode==6'h11||opcode==6'h12);
    is_spectral=(opcode==6'h18||opcode==6'h19);
    is_braid=(opcode==6'h20||opcode==6'h21);
