@@ -41,6 +41,11 @@ module tgpu_alu(
        add_tmp=$signed({{16{acc[15]}},acc})+$signed({{16{mul_sat16[15]}},mul_sat16});
        result=sat16(add_tmp);saturation=mul_sat_flag|saturated(add_tmp);
      end
+     4'hb: begin
+       // QSHL7 restores one Q1.15 multiply's /128 physical scaling.
+       add_tmp=$signed({{16{a[15]}},a}) <<< 7;
+       result=sat16(add_tmp);saturation=saturated(add_tmp);
+     end
      default:illegal_op=1'b1;
    endcase
  end

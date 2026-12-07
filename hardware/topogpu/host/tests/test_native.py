@@ -39,7 +39,7 @@ class NativeTgpuTests(unittest.TestCase):
                    rng.randrange(-32768, 32768)) for _ in range(500)]
         cycle = 0
         for op in (OPS["QADD"], OPS["QSUB"], OPS["QMUL"],
-                   OPS["GDIFF"], OPS["GACC"]):
+                   OPS["GDIFF"], OPS["GACC"], OPS["QSHL7"]):
             for a, b, acc in cases:
                 cycle += 1
                 out = self.tile.step(
@@ -68,6 +68,36 @@ class NativeTgpuTests(unittest.TestCase):
             self.assertEqual((out.result, out.saturation,
                               out.out_valid, out.illegal, out.cycle),
                              (result, saturated, True, False, count))
+
+    def test_instruction_fetch_register_file_and_program_writeback(self):
+        # Encoding: opcode[31:26], rd[25:22], rs1[21:18], rs2[17:14], imm[13:0].
+        def rr(op, rd, rs1, rs2):
+            return (op << 26) | (rd << 22) | (rs1 << 18) | (rs2 << 14)
+
+        program = [
+            rr(0x03, 3, 1, 2),  # r3 = Q15_MUL(r1, r2)
+            rr(0x01, 4, 3, 3),  # r4 = Q15_ADD(r3, r3)
+            (0x0B << 26) | (5 << 22) | (4 << 18),  # r5 = QSHL7(r4), saturating
+            (0x3F << 26),       # HALT
+        ]
+        result = self.tile.run_program(
+            program, initial_registers=[0, 16384, 16384] + [0] * 13
+        )
+        self.assertEqual(result.status, 1)
+        self.assertEqual(result.steps, 4)
+        self.assertEqual(result.registers[3], 8192)
+        self.assertEqual(result.registers[4], 16384)
+        self.assertEqual(result.registers[5], 32767)
+
+    def test_program_immediate_and_illegal_trap(self):
+        # LDI14 r2, -123; HALT
+        ldi_negative_123 = (0x0A << 26) | (2 << 22) | ((-123) & 0x3FFF)
+        loaded = self.tile.run_program([ldi_negative_123, 0x3F << 26])
+        self.assertEqual((loaded.registers[2], loaded.status), (-123, 1))
+
+        illegal = self.tile.run_program([0x20 << 26])
+        self.assertEqual(illegal.status, 2)
+        self.assertEqual(illegal.steps, 1)
 
     def test_invalid_hold_reset_and_illegal(self):
         first = self.tile.step(WireInputs(instruction=encode(OPS["QADD"]),

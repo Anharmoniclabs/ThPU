@@ -6,24 +6,28 @@
 - bits 21:18: source register 1
 - bits 17:14: source register 2
 - bits 13:0: signed 14-bit immediate
-- Sixteen logical 16-bit Q1.15 scalar registers per proposed tile; **register file is not yet implemented in RTL**.
+- Sixteen 16-bit signed Q1.15 scalar registers are implemented in the tile RTL for program mode.
 
 ## Decode allocation
 | Opcode | Name | Scope |
 |---|---|---|
-| 0x01 | QADD | RTL scalar ALU |
-| 0x02 | QSUB | RTL scalar ALU |
-| 0x03 | QMUL | RTL scalar ALU |
-| 0x04 | GDIFF | RTL scalar ALU (subtract) |
-| 0x05 | GACC | RTL scalar ALU with intermediate Q15 saturation (not suitable for wide graph sums) |
+| 0x00 | NOP | RTL program sequencer |
+| 0x01 | QADD | RTL scalar ALU + program writeback |
+| 0x02 | QSUB | RTL scalar ALU + program writeback |
+| 0x03 | QMUL | RTL scalar ALU + program writeback |
+| 0x04 | GDIFF | RTL scalar ALU + program writeback (subtract) |
+| 0x05 | GACC | RTL scalar ALU + program writeback with intermediate Q15 saturation |
+| 0x0B | QSHL7 | Saturating signed left shift by seven; restores one Q1.15 product scale |
+| 0x0A | LDI14 | RTL program sequencer; sign-extended immediate writeback |
+| 0x3F | HALT | RTL program sequencer; retires and completes program |
 | 0x12 | STENCIL4 | RTL graph ALU within registered tile |
 | 0x18 | RFT8 | Reserved; Python spectral oracle is NOT an RTL RFT core |
 | 0x20,0x21 | BRAID1, BRAID2 | Reserved; Python braid algebra is NOT an RTL braid core |
 | 0x28,0x29,0x2a | SEND, RECV, BARRIER | Reserved; NoC RTL handles flits but is NOT instruction driven |
 | 0x30,0x31 | PARITY_CHECK, TRACE | Reserved; parity implemented in standalone SRAM |
-| 0x3f | HALT | Reserved in RTL |
 
-**Important:** The registered `tgpu_compute_tile` does not implement fetch/decode/execute of a complete program; it accepts decoded input operands externally. The `illegal` flag is asserted for unsupported opcodes.
+
+**Program engine:** The registered `tgpu_compute_tile` now has a bounded 256-word instruction store, an in-tile program counter/fetch path, opcode/register/immediate decode, sixteen 16-bit registers, scalar ALU execution, and register writeback. Host ports load instructions and initial register values and read back the final register file. The original pin-driven single-operation interface remains available while the sequencer is idle. Programs execute sequentially; there are no branches, load/store instructions, interrupts, or global scheduling. Unsupported opcodes terminate with an illegal-instruction status.
 
 ## Mathematical ALU semantics
 - Q1.15 operands are signed 16-bit.
@@ -41,4 +45,4 @@
 5. OpenROAD uses 20ns initial constraint as a target, not an achieved Fmax.
 
 ## Explicit gaps
-Hardware scheduler, register file, credit-based full NoC, coherence, braiding physical semantics, actual RFT RTL, SRAM ECC, instruction fetch, physical timing, and full-GPU power/area measurements are **not** included in v0.2.
+Global hardware scheduler, branch/control-flow unit, general load/store datapath, credit-based full NoC, coherence, braiding physical semantics, actual RFT RTL, SRAM ECC, physical timing, and full-GPU power/area measurements are **not** included. The new single-tile sequencer is not a claim of a complete general-purpose GPU.

@@ -1,8 +1,8 @@
-# AnharmonicLabs Topological GPU native host API v1
+# AnharmonicLabs Topological GPU native host API v2
 
 ## What the runtime implements
 
-The source of truth is the existing tgpu_compute_tile SystemVerilog. host/rtl_jit.py calls Verilator only when the generated library does not match the local RTL and host ABI fingerprints; the native C++ library exposes a fixed C ABI. This is on-demand model compilation (JIT-style), not an instruction-level LLVM JIT.
+The source of truth is the existing tgpu_compute_tile SystemVerilog. host/rtl_jit.py calls Verilator only when the generated library does not match the local RTL and host ABI fingerprints; the native C++ library exposes a fixed C ABI. This is on-demand model compilation (JIT-style), not an instruction-level LLVM JIT. The host API revision adds an RTL-resident 256-word program store, fetch/decode sequencing, a 16 x 16-bit register file, scalar writeback, and a bounded program-run C entry point. The original wire ABI remains `anharmoniclabs.tgpu.host.1`; the additive program interface is identified separately as `anharmoniclabs.tgpu.program.1`.
 
 ## Mapping from RTL pins to functions
 
@@ -20,7 +20,7 @@ ABI input structure: 28 bytes (32-bit instruction, eleven signed 16-bit operands
 
 ## Run from a Codespace
 
-    cd /workspaces/warp/hardware/topogpu
+    cd /workspaces/ThPU/hardware/topogpu
     make setup
     make host
     make demo
@@ -34,7 +34,7 @@ Example Python API:
         print(tile.step(WireInputs(instruction=encode(OPS['QADD']), a=8192, b=4096)))
         print(tile.graph_step([8192,0,0,0,0,8192,8192,8192,8192]))
 
-graph_step unpacks nine values from an ordered buffer to the nine RTL ports. A contiguous numpy int16 array is accepted, but this is not zero-copy DMA or direct SRAM. No instruction fetch, register file, or global scheduler is simulated.
+graph_step unpacks nine values from an ordered buffer to the nine RTL ports. A contiguous numpy int16 array is accepted, but this is not zero-copy DMA or direct SRAM. The v2 program interface implements instruction fetch, decode, a 16-register scalar Q1.15 file, host register initialization/readback, and bounded sequential execution. It is a single-tile sequencer: no branch unit, interrupt system, global scheduler, or multi-tile program dispatch is claimed.
 
 ## Meaning of simulated cycles
 
@@ -55,3 +55,18 @@ Neither a fast software model nor a Wasm build establishes quantum speedup, GPU 
 TgpuTile.step_many takes a sequence of WireInputs and invokes tgpu_step_batch through one C ABI boundary. Each element still produces one **sequential** rising edge; output includes per-element cycle index. Full input range-checking happens before any input executes. Batching reduces Python FFI cost, not combinational RTL work or logical cycle count.
 
 Use make bench-host to measure single-step Python calls versus batched native calls on the same workload and verify bit-for-bit output equality. This is a host API overhead benchmark, never a comparison to CUDA or a physical GPU.
+
+## Program API v1 (host API revision 2)
+
+The existing pin-driven `tgpu_step` and `tgpu_step_batch` interfaces remain available. New `tgpu_run_program` (identified by `tgpu_program_abi_version`) loads 1..256 32-bit instructions, initializes sixteen signed Q1.15 registers, starts the in-RTL program counter, and returns all sixteen registers after completion.
+
+Instruction format:
+- `[31:26]`: opcode
+- `[25:22]`: destination register
+- `[21:18]`: source register 1
+- `[17:14]`: source register 2
+- `[13:0]`: signed immediate
+
+Program execution currently supports NOP (0x00), QADD (0x01), QSUB (0x02), QMUL (0x03), GDIFF (0x04), GACC (0x05), LDI14 (0x0A), QSHL7 (0x0B), and HALT (0x3F). Each fetched instruction retires in one registered tile clock. Unsupported opcodes terminate with an illegal-instruction status. Program size is bounded at 256 words and host execution is bounded by a caller-supplied maximum step count.
+
+Status values: 0=normal end-of-buffer, 1=HALT, 2=illegal opcode, 3=invalid program length. This is a small in-tile scalar processor, not a complete general-purpose CPU: no branches, loads/stores, interrupts, privilege model, cache hierarchy, or OS are implemented.
