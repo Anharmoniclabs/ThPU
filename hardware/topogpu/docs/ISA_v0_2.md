@@ -17,7 +17,7 @@
 | 0x03 | QMUL | RTL scalar ALU + program writeback |
 | 0x04 | GDIFF | RTL scalar ALU + program writeback (subtract) |
 | 0x05 | GACC | RTL scalar ALU + program writeback with intermediate Q15 saturation |
-| 0x0B | QSHL7 | Saturating signed left shift by seven; restores one Q1.15 product scale |
+| 0x0B | QSHL9 | Saturating signed left shift by nine; restores one Q1.15 product scale |
 | 0x0A | LDI14 | RTL program sequencer; sign-extended immediate writeback |
 | 0x3F | HALT | RTL program sequencer; retires and completes program |
 | 0x12 | STENCIL4 | RTL graph ALU within registered tile |
