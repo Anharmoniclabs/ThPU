@@ -12,7 +12,7 @@ async def q15_crosscheck(dut):
     cases += [(rng.randrange(-32768,32768),rng.randrange(-32768,32768),
                rng.randrange(-32768,32768)) for _ in range(1000)]
     for a,b,acc in cases:
-        for name in ('QADD','QSUB','QMUL','GDIFF','GACC'):
+        for name in ('QADD','QSUB','QMUL','GDIFF','GACC','QSHL7'):
             dut.op.value=OPS[name];dut.a.value=a&65535
             dut.b.value=b&65535;dut.acc.value=acc&65535
             await Timer(1,unit='ns')
