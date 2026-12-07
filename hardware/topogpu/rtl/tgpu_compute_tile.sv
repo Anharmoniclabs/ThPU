@@ -135,11 +135,21 @@ module tgpu_compute_tile(
          program_status <= 2'd1;
        end else if(program_opcode==6'h00) begin
          pc <= pc + 9'd1; // NOP
-       end else if(program_writeback_valid && !program_alu_illegal) begin
+         if(pc + 9'd1 >= active_length) begin
+           program_active <= 1'b0;
+           program_done <= 1'b1;
+           program_status <= 2'd0;
+         end
+       end else if(program_writeback_valid && ((program_opcode==6'h0a) || !program_alu_illegal)) begin
          program_registers[program_rd] <= program_writeback;
          result <= program_writeback;
          saturation <= program_opcode==6'h0a ? 1'b0 : program_alu_sat;
          pc <= pc + 9'd1;
+         if(pc + 9'd1 >= active_length) begin
+           program_active <= 1'b0;
+           program_done <= 1'b1;
+           program_status <= 2'd0;
+         end
        end else begin
          result <= '0;
          illegal <= 1'b1;
