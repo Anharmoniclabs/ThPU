@@ -67,6 +67,6 @@ Instruction format:
 - `[17:14]`: source register 2
 - `[13:0]`: signed immediate
 
-Program execution currently supports NOP (0x00), QADD (0x01), QSUB (0x02), QMUL (0x03), GDIFF (0x04), GACC (0x05), LDI14 (0x0A), and HALT (0x3F). Each fetched instruction retires in one registered tile clock. Unsupported opcodes terminate with an illegal-instruction status. Program size is bounded at 256 words and host execution is bounded by a caller-supplied maximum step count.
+Program execution currently supports NOP (0x00), QADD (0x01), QSUB (0x02), QMUL (0x03), GDIFF (0x04), GACC (0x05), LDI14 (0x0A), QSHL7 (0x0B), and HALT (0x3F). Each fetched instruction retires in one registered tile clock. Unsupported opcodes terminate with an illegal-instruction status. Program size is bounded at 256 words and host execution is bounded by a caller-supplied maximum step count.
 
 Status values: 0=normal end-of-buffer, 1=HALT, 2=illegal opcode, 3=invalid program length. This is a small in-tile scalar processor, not a complete general-purpose CPU: no branches, loads/stores, interrupts, privilege model, cache hierarchy, or OS are implemented.
