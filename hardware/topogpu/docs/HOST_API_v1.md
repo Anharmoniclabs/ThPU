@@ -20,7 +20,7 @@ ABI input structure: 28 bytes (32-bit instruction, eleven signed 16-bit operands
 
 ## Run from a Codespace
 
-    cd /workspaces/warp/hardware/topogpu
+    cd /workspaces/ThPU/hardware/topogpu
     make setup
     make host
     make demo
