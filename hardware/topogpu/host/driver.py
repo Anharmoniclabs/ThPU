@@ -54,6 +54,13 @@ class WireInputs:
 
 
 @dataclass(frozen=True)
+class ProgramResult:
+    registers: tuple[int, ...]
+    steps: int
+    status: int  # 0=completed, 1=HALT, 2=illegal opcode, 3=invalid length
+
+
+@dataclass(frozen=True)
 class TileOutput:
     result: int
     out_valid: bool
@@ -100,8 +107,14 @@ class TgpuTile:
         self._lib.tgpu_step_batch.restype = C.c_int
         self._lib.tgpu_abi_version.argtypes = []
         self._lib.tgpu_abi_version.restype = C.c_char_p
+        self._lib.tgpu_run_program.argtypes = [
+            C.c_void_p, C.POINTER(C.c_uint32), C.c_uint32,
+            C.POINTER(C.c_int16), C.POINTER(C.c_int16),
+            C.c_uint32, C.POINTER(C.c_uint32), C.POINTER(C.c_uint8)
+        ]
+        self._lib.tgpu_run_program.restype = C.c_int
         version = self._lib.tgpu_abi_version().decode("ascii")
-        if version != "anharmoniclabs.tgpu.host.1":
+        if version != "anharmoniclabs.tgpu.host.2":
             raise RuntimeError("Incompatible TGPU ABI: " + version)
         self._handle = self._lib.tgpu_create()
         if not self._handle:
@@ -148,6 +161,36 @@ class TgpuTile:
                        int(value.cycle))
             for value in output_buffer
         ]
+
+    def run_program(self, instructions: Sequence[int], *,
+                    initial_registers: Sequence[int] | None = None,
+                    max_steps: int = 10000) -> ProgramResult:
+        """Fetch/decode/execute a bounded program in the RTL tile's 16-register file."""
+        self._ensure_open()
+        words = list(instructions)
+        if not 1 <= len(words) <= 256:
+            raise ValueError("program must contain 1..256 32-bit instructions")
+        if any(not isinstance(word, int) or not 0 <= word <= 0xFFFFFFFF for word in words):
+            raise ValueError("each instruction must be a 32-bit unsigned word")
+        if not 1 <= max_steps <= 1000000:
+            raise ValueError("max_steps must be 1..1000000")
+        regs = list(initial_registers) if initial_registers is not None else [0] * 16
+        if len(regs) != 16 or any(not isinstance(v, int) or not -32768 <= v <= 32767 for v in regs):
+            raise ValueError("initial_registers must contain sixteen signed Q1.15 values")
+        code = (C.c_uint32 * len(words))(*words)
+        initial = (C.c_int16 * 16)(*regs)
+        output = (C.c_int16 * 16)()
+        steps = C.c_uint32(0)
+        status = C.c_uint8(0)
+        rc = self._lib.tgpu_run_program(
+            self._handle, code, len(words), initial, output,
+            max_steps, C.byref(steps), C.byref(status)
+        )
+        if rc == -3:
+            raise TimeoutError("TopoGPU program exceeded max_steps")
+        if rc:
+            raise RuntimeError(f"tgpu_run_program failed with status {rc}")
+        return ProgramResult(tuple(int(v) for v in output), int(steps.value), int(status.value))
 
     def graph_step(self, flat_q15: Sequence[int], *,
                    opcode: int = 0x12) -> TileOutput:
