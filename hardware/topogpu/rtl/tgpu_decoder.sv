@@ -14,7 +14,7 @@ module tgpu_decoder(
    is_spectral=(opcode==6'h18||opcode==6'h19);
    is_braid=(opcode==6'h20||opcode==6'h21);
    is_noc=(opcode==6'h28||opcode==6'h29||opcode==6'h2a);
-   is_memory=(opcode==6'h08||opcode==6'h09||opcode==6'h0a);
+   is_memory=(opcode==6'h08||opcode==6'h09);
    is_reliability=(opcode==6'h30||opcode==6'h31);
  end
 endmodule
