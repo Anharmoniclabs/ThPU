@@ -13,9 +13,9 @@
 |---|---|---|
 | 0x00 | NOP | RTL program sequencer |
 | 0x01 | QADD | RTL scalar ALU + program writeback |
-| 0x02 | QSUB | RTL scalar ALU |
-| 0x03 | QMUL | RTL scalar ALU |
-| 0x04 | GDIFF | RTL scalar ALU (subtract) |
+| 0x02 | QSUB | RTL scalar ALU + program writeback |
+| 0x03 | QMUL | RTL scalar ALU + program writeback |
+| 0x04 | GDIFF | RTL scalar ALU + program writeback (subtract) |
 | 0x05 | GACC | RTL scalar ALU + program writeback with intermediate Q15 saturation |
 | 0x0A | LDI14 | RTL program sequencer; sign-extended immediate writeback |
 | 0x3F | HALT | RTL program sequencer; retires and completes program |
@@ -24,7 +24,7 @@
 | 0x20,0x21 | BRAID1, BRAID2 | Reserved; Python braid algebra is NOT an RTL braid core |
 | 0x28,0x29,0x2a | SEND, RECV, BARRIER | Reserved; NoC RTL handles flits but is NOT instruction driven |
 | 0x30,0x31 | PARITY_CHECK, TRACE | Reserved; parity implemented in standalone SRAM |
-| 0x3f | HALT | Reserved in RTL |
+
 
 **Program engine:** The registered `tgpu_compute_tile` now has a bounded 256-word instruction store, an in-tile program counter/fetch path, opcode/register/immediate decode, sixteen 16-bit registers, scalar ALU execution, and register writeback. Host ports load instructions and initial register values and read back the final register file. The original pin-driven single-operation interface remains available while the sequencer is idle. Programs execute sequentially; there are no branches, load/store instructions, interrupts, or global scheduling. Unsupported opcodes terminate with an illegal-instruction status.
 
